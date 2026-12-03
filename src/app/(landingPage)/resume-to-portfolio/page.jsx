@@ -13,11 +13,8 @@ import {
   Laptop,
   Briefcase,
   ExternalLink,
-  Terminal,
   Cpu,
   Layout,
-  FileText,
-  Lock,
 } from "lucide-react";
 import ProductScreenshot from "@/shared/components/products/ProductScreenshot";
 import ProductBreadcrumbs from "@/shared/components/products/ProductBreadcrumbs";
@@ -236,7 +233,7 @@ export default function ResumeToPortfolioPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8F7F3] text-[#17201C]">
+    <div className="min-h-screen bg-[#FFFEF9] text-[#171714]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -245,22 +242,22 @@ export default function ResumeToPortfolioPage() {
       />
 
       {/* Hero */}
-      <section className="border-b border-[#E3E2DC] pb-16 pt-28 sm:pb-20 sm:pt-32">
+      <section className="border-b border-[#DCD9D0] pb-16 pt-28 sm:pb-20 sm:pt-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <ProductBreadcrumbs items={breadcrumbItems} />
 
           <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
-              <div className="inline-flex items-center gap-2 border border-[#465B9E]/20 bg-[#EEF0F7] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#465B9E]">
+              <div className="inline-flex items-center gap-2 border border-[#DCD9D0] px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] text-[#66655E]">
                 <Crown className="h-3.5 w-3.5" />
                 Elite Portfolio Suite
               </div>
 
-              <h1 className="mt-4 font-serif text-3xl font-medium leading-[1.1] text-[#17201C] sm:text-4xl lg:text-5xl">
+              <h1 className="mt-6 font-display text-3xl font-medium leading-[1.1] text-[#171714] sm:text-4xl lg:text-5xl">
                 Turn Your Resume into a Live Portfolio Website (No Coding)
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-7 text-[#5B625C]">
+              <p className="mt-5 max-w-xl text-base leading-7 text-[#66655E]">
                 Convert your existing resume into a structured, mobile-ready personal portfolio
                 website in one click. Showcase projects, live code demos, GitHub repositories, and
                 skills with free SSL hosting.
@@ -269,7 +266,7 @@ export default function ResumeToPortfolioPage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <Link
                   href="/templates?plan=elite"
-                  className="inline-flex h-12 items-center justify-center gap-2 border border-transparent bg-[#465B9E] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#344B93]"
+                  className="inline-flex h-12 items-center justify-center gap-2 bg-[#171714] px-6 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832]"
                 >
                   Create Your Portfolio
                   <ArrowRight className="h-4 w-4" />
@@ -277,23 +274,25 @@ export default function ResumeToPortfolioPage() {
 
                 <Link
                   href="/pricing"
-                  className="inline-flex h-12 items-center justify-center gap-2 border border-[#E3E2DC] bg-white px-5 text-sm font-semibold text-[#17201C] transition-colors hover:bg-[#F1F0EB]"
+                  className="inline-flex h-12 items-center justify-center gap-2 border border-[#DCD9D0] px-5 text-sm font-medium text-[#171714] transition-colors hover:bg-[#F5F3EC]"
                 >
                   View Elite Plan (₹399 One-Time)
                 </Link>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#5B625C]">
-                <span className="flex items-center gap-1.5 font-medium">
-                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-[#66655E]">
+                <span className="flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 text-[#171714]" />
                   100% No coding required
                 </span>
-                <span className="flex items-center gap-1.5 font-medium">
-                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+
+                <span className="flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 text-[#171714]" />
                   Free SSL cloud hosting
                 </span>
-                <span className="flex items-center gap-1.5 font-medium">
-                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+
+                <span className="flex items-center gap-1.5">
+                  <Check className="h-3.5 w-3.5 text-[#171714]" />
                   Personalized public URL
                 </span>
               </div>
@@ -313,41 +312,41 @@ export default function ResumeToPortfolioPage() {
       </section>
 
       {/* Auto-Generated Portfolio Anatomy */}
-      <section className="border-b border-[#E3E2DC] bg-[#FAF9F6] py-16 sm:py-20">
+      <section className="border-b border-[#DCD9D0] bg-[#F5F3EC] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#465B9E]">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#77766E]">
               Portfolio Architecture
             </p>
 
-            <h2 className="mt-3 font-serif text-3xl text-[#17201C] sm:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-medium text-[#171714] sm:text-4xl">
               What Gets Auto-Generated on Your Portfolio Website
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-[#5B625C]">
-              Your resume data is automatically structured into 5 beautiful, recruiter-optimized
-              web sections without requiring a single line of code.
+            <p className="mt-3 text-sm leading-6 text-[#66655E]">
+              Your resume data is automatically structured into 5 beautiful, recruiter-optimized web
+              sections without requiring a single line of code.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-10 grid gap-0 sm:grid-cols-2 lg:grid-cols-5">
             {portfolioSections.map(section => {
               const Icon = section.icon;
 
               return (
                 <div
                   key={section.title}
-                  className="border border-[#E3E2DC] bg-white p-5 shadow-xs transition-colors hover:border-[#465B9E]/50"
+                  className="border-t border-[#DCD9D0] p-5 transition-colors hover:border-[#171714] sm:border-r sm:last:border-r-0"
                 >
-                  <div className="flex h-9 w-9 items-center justify-center bg-[#EEF0F7] text-[#465B9E]">
+                  <div className="flex h-9 w-9 items-center justify-center border border-[#DCD9D0] text-[#171714]">
                     <Icon className="h-4 w-4" />
                   </div>
 
-                  <h3 className="mt-4 font-serif text-base font-medium text-[#17201C]">
+                  <h3 className="mt-5 font-display text-base font-medium text-[#171714]">
                     {section.title}
                   </h3>
 
-                  <p className="mt-2 text-xs leading-5 text-[#5B625C]">{section.desc}</p>
+                  <p className="mt-3 text-xs leading-5 text-[#66655E]">{section.desc}</p>
                 </div>
               );
             })}
@@ -356,68 +355,68 @@ export default function ResumeToPortfolioPage() {
       </section>
 
       {/* Resume vs Portfolio Comparison */}
-      <section className="border-b border-[#E3E2DC] bg-white py-16 sm:py-20">
+      <section className="border-b border-[#DCD9D0] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#465B9E]">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#77766E]">
               Understand the Difference
             </p>
 
-            <h2 className="mt-3 font-serif text-3xl text-[#17201C] sm:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-medium text-[#171714] sm:text-4xl">
               Resume PDF vs. Portfolio Website: Why Modern Recruiters Want Both
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-[#5B625C]">
+            <p className="mt-3 text-sm leading-6 text-[#66655E]">
               Your resume passes automated ATS filters; your online portfolio convinces hiring
               managers to schedule the interview.
             </p>
           </div>
 
-          <div className="mt-10 overflow-x-auto border border-[#E3E2DC]">
+          <div className="mt-10 overflow-x-auto border-y border-[#DCD9D0]">
             <table className="w-full min-w-140 text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E3E2DC] bg-[#FAF9F6] font-mono uppercase tracking-wider text-[#8A908B]">
+                <tr className="border-b border-[#DCD9D0] font-mono uppercase tracking-wider text-[#77766E]">
                   <th className="p-4 sm:p-5">Feature</th>
                   <th className="p-4 sm:p-5">Resume PDF</th>
-                  <th className="p-4 text-[#465B9E] sm:p-5">NextCV Portfolio</th>
+                  <th className="p-4 text-[#171714] sm:p-5">NextCV Portfolio</th>
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-[#E3E2DC] text-[#5B625C]">
+              <tbody className="divide-y divide-[#DCD9D0] text-[#66655E]">
                 <tr>
-                  <td className="p-4 font-semibold text-[#17201C] sm:p-5">Format</td>
+                  <td className="p-4 font-medium text-[#171714] sm:p-5">Format</td>
                   <td className="p-4 sm:p-5">Downloadable 1-page PDF document</td>
-                  <td className="p-4 text-[#17201C] sm:p-5">Interactive, responsive website</td>
+                  <td className="p-4 text-[#171714] sm:p-5">Interactive, responsive website</td>
                 </tr>
 
                 <tr>
-                  <td className="p-4 font-semibold text-[#17201C] sm:p-5">Project Showcase</td>
+                  <td className="p-4 font-medium text-[#171714] sm:p-5">Project Showcase</td>
                   <td className="p-4 sm:p-5">Concise bullet points (space-limited)</td>
-                  <td className="p-4 text-[#17201C] sm:p-5">
+                  <td className="p-4 text-[#171714] sm:p-5">
                     Live demo links, GitHub source repositories, and screenshots
                   </td>
                 </tr>
 
                 <tr>
-                  <td className="p-4 font-semibold text-[#17201C] sm:p-5">Distribution</td>
+                  <td className="p-4 font-medium text-[#171714] sm:p-5">Distribution</td>
                   <td className="p-4 sm:p-5">Uploaded to company ATS portals</td>
-                  <td className="p-4 text-[#17201C] sm:p-5">
+                  <td className="p-4 text-[#171714] sm:p-5">
                     Featured on LinkedIn, GitHub, email signatures & WhatsApp
                   </td>
                 </tr>
 
                 <tr>
-                  <td className="p-4 font-semibold text-[#17201C] sm:p-5">Hosting & Cost</td>
+                  <td className="p-4 font-medium text-[#171714] sm:p-5">Hosting & Cost</td>
                   <td className="p-4 sm:p-5">Stored locally on your device</td>
-                  <td className="p-4 text-[#17201C] sm:p-5">
+                  <td className="p-4 text-[#171714] sm:p-5">
                     Free cloud SSL hosting included (No ₹999/mo domain fees)
                   </td>
                 </tr>
 
                 <tr>
-                  <td className="p-4 font-semibold text-[#17201C] sm:p-5">Best Suited For</td>
+                  <td className="p-4 font-medium text-[#171714] sm:p-5">Best Suited For</td>
                   <td className="p-4 sm:p-5">Initial screening & ATS keyword matching</td>
-                  <td className="p-4 text-[#17201C] sm:p-5">
+                  <td className="p-4 text-[#171714] sm:p-5">
                     Proving technical competence in technical & interview loops
                   </td>
                 </tr>
@@ -428,53 +427,49 @@ export default function ResumeToPortfolioPage() {
       </section>
 
       {/* How It Works */}
-      <section className="border-b border-[#E3E2DC] py-16 sm:py-20">
+      <section className="border-b border-[#DCD9D0] bg-[#F5F3EC] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#465B9E]">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#77766E]">
               Simple 4-Step Process
             </p>
 
-            <h2 className="mt-3 font-serif text-3xl text-[#17201C] sm:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-medium text-[#171714] sm:text-4xl">
               How to Convert Your Resume to a Portfolio in 4 Simple Steps
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-[#5B625C]">
+            <p className="mt-3 text-sm leading-6 text-[#66655E]">
               Reuse your resume information without entering data twice. Review your details and
               publish a high-impact website in minutes.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-0 sm:grid-cols-2 lg:grid-cols-4">
             {workflowSteps.map(item => {
               const Icon = item.icon;
 
               return (
                 <div
                   key={item.step}
-                  className="flex flex-col justify-between border border-[#E3E2DC] bg-white p-5 shadow-xs transition-colors duration-200 hover:border-[#465B9E]/50"
+                  className="border-t border-[#DCD9D0] p-5 transition-colors hover:border-[#171714]"
                 >
-                  <div>
-                    <div className="flex items-center justify-between border-b border-[#E3E2DC] pb-3">
-                      <span className="font-mono text-base font-bold text-[#465B9E]">
-                        {item.step}
-                      </span>
+                  <div className="flex items-center justify-between border-b border-[#DCD9D0] pb-4">
+                    <span className="font-mono text-sm text-[#77766E]">{item.step}</span>
 
-                      <div className="flex h-7 w-7 items-center justify-center bg-[#EEF0F7] text-[#465B9E]">
-                        <Icon className="h-3.5 w-3.5" />
-                      </div>
+                    <div className="flex h-7 w-7 items-center justify-center text-[#171714]">
+                      <Icon className="h-4 w-4" />
                     </div>
-
-                    <span className="mt-3 inline-block font-mono text-[9px] font-semibold uppercase text-[#5B625C]">
-                      {item.badge}
-                    </span>
-
-                    <h3 className="mt-1 font-serif text-base font-medium text-[#17201C]">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-2 text-xs leading-5 text-[#5B625C]">{item.desc}</p>
                   </div>
+
+                  <span className="mt-4 inline-block font-mono text-[9px] font-medium uppercase tracking-[0.12em] text-[#77766E]">
+                    {item.badge}
+                  </span>
+
+                  <h3 className="mt-2 font-display text-base font-medium text-[#171714]">
+                    {item.title}
+                  </h3>
+
+                  <p className="mt-3 text-xs leading-5 text-[#66655E]">{item.desc}</p>
                 </div>
               );
             })}
@@ -483,18 +478,18 @@ export default function ResumeToPortfolioPage() {
       </section>
 
       {/* Product Screenshots */}
-      <section className="border-b border-[#E3E2DC] bg-white py-16 sm:py-20">
+      <section className="border-b border-[#DCD9D0] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#465B9E]">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#77766E]">
               Portfolio Studio
             </p>
 
-            <h2 className="mt-3 font-serif text-3xl text-[#17201C] sm:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-medium text-[#171714] sm:text-4xl">
               Explore the Portfolio Creation Experience
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-[#5B625C]">
+            <p className="mt-3 text-sm leading-6 text-[#66655E]">
               See how your resume content is transformed into an elegant personal website.
             </p>
           </div>
@@ -508,13 +503,13 @@ export default function ResumeToPortfolioPage() {
                 label="Portfolio Studio"
               />
 
-              <h3 className="mt-4 font-serif text-lg font-medium text-[#17201C]">
+              <h3 className="mt-5 font-display text-lg font-medium text-[#171714]">
                 Instant Data Synchronization
               </h3>
 
-              <p className="mt-1 text-xs leading-5 text-[#5B625C]">
-                Your skills, work milestones, and project descriptions populate automatically with zero
-                manual retyping.
+              <p className="mt-2 text-xs leading-5 text-[#66655E]">
+                Your skills, work milestones, and project descriptions populate automatically with
+                zero manual retyping.
               </p>
             </div>
 
@@ -526,13 +521,13 @@ export default function ResumeToPortfolioPage() {
                 label="Live Customization"
               />
 
-              <h3 className="mt-4 font-serif text-lg font-medium text-[#17201C]">
+              <h3 className="mt-5 font-display text-lg font-medium text-[#171714]">
                 Tailor Live Links & Repositories
               </h3>
 
-              <p className="mt-1 text-xs leading-5 text-[#5B625C]">
-                Add custom GitHub links, live app deployments, and design files to show real evidence
-                of your work.
+              <p className="mt-2 text-xs leading-5 text-[#66655E]">
+                Add custom GitHub links, live app deployments, and design files to show real
+                evidence of your work.
               </p>
             </div>
           </div>
@@ -540,38 +535,41 @@ export default function ResumeToPortfolioPage() {
       </section>
 
       {/* Who It's For */}
-      <section className="border-b border-[#E3E2DC] py-16 sm:py-20">
+      <section className="border-b border-[#DCD9D0] bg-[#F5F3EC] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#465B9E]">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#77766E]">
               Target Audience
             </p>
 
-            <h2 className="mt-3 font-serif text-3xl text-[#17201C] sm:text-4xl">
+            <h2 className="mt-4 font-display text-3xl font-medium text-[#171714] sm:text-4xl">
               Who Needs an Online Portfolio? (Developers, Freshers & Designers)
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-[#5B625C]">
+            <p className="mt-3 text-sm leading-6 text-[#66655E]">
               A personal website helps candidates in competitive fields showcase real, verifiable
               proof of their work.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-0 sm:grid-cols-2 lg:grid-cols-3">
             {useCases.map(item => {
               const Icon = item.icon;
 
               return (
-                <div key={item.title} className="border border-[#E3E2DC] bg-white p-6 shadow-xs">
-                  <div className="flex h-10 w-10 items-center justify-center bg-[#EEF0F7] text-[#465B9E]">
+                <div
+                  key={item.title}
+                  className="border-t border-[#DCD9D0] p-6 sm:border-r sm:last:border-r-0"
+                >
+                  <div className="flex h-10 w-10 items-center justify-center border border-[#DCD9D0] text-[#171714]">
                     <Icon className="h-5 w-5" />
                   </div>
 
-                  <h3 className="mt-4 font-serif text-lg font-medium text-[#17201C]">
+                  <h3 className="mt-5 font-display text-lg font-medium text-[#171714]">
                     {item.title}
                   </h3>
 
-                  <p className="mt-2 text-xs leading-5 text-[#5B625C]">{item.desc}</p>
+                  <p className="mt-3 text-xs leading-5 text-[#66655E]">{item.desc}</p>
                 </div>
               );
             })}
@@ -580,37 +578,37 @@ export default function ResumeToPortfolioPage() {
       </section>
 
       {/* FAQs */}
-      <section className="border-b border-[#E3E2DC] py-16 sm:py-20">
+      <section className="border-b border-[#DCD9D0] py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <div className="text-center">
-            <div className="mx-auto flex h-10 w-10 items-center justify-center bg-[#EEF0F7] text-[#465B9E]">
+            <div className="mx-auto flex h-10 w-10 items-center justify-center border border-[#DCD9D0] text-[#171714]">
               <HelpCircle className="h-5 w-5" />
             </div>
 
-            <h2 className="mt-4 font-serif text-3xl text-[#17201C]">
+            <h2 className="mt-5 font-display text-3xl font-medium text-[#171714]">
               Frequently Asked Questions About Resume-to-Portfolio Conversion
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-[#5B625C]">
+            <p className="mt-3 text-sm leading-6 text-[#66655E]">
               Learn how to create, host, and share your personal portfolio with NextCV.
             </p>
           </div>
 
-          <div className="mt-10 space-y-3">
+          <div className="mt-10">
             {faqs.map(faq => (
               <details
                 key={faq.question}
-                className="group border border-[#E3E2DC] bg-white p-5 shadow-xs transition-colors hover:border-[#465B9E]/40"
+                className="group border-t border-[#DCD9D0] py-5 transition-colors last:border-b hover:border-[#171714]"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-[#17201C]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-[#171714]">
                   <span>{faq.question}</span>
 
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center bg-[#F1F0EB] text-[#5B625C] transition-transform group-open:rotate-45">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center text-[#66655E] transition-transform group-open:rotate-45">
                     +
                   </span>
                 </summary>
 
-                <p className="mt-3 text-xs leading-6 text-[#5B625C]">{faq.answer}</p>
+                <p className="mt-4 max-w-3xl text-xs leading-6 text-[#66655E]">{faq.answer}</p>
               </details>
             ))}
           </div>

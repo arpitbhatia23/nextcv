@@ -6,87 +6,89 @@ export function CareerSalary({ content, salaryData }) {
   if (!content && !salaryData) return null;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {salaryData && (
-        <div className="grid gap-px overflow-hidden border border-[#E3E3DD] bg-[#E3E3DD] sm:grid-cols-3">
-          {/* Entry Level */}
-          <div className="bg-[#F8F7F3] p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#646A64]">
-              Entry-Level (0-2 Yrs)
-            </p>
+        <div className="overflow-hidden border-y border-[#EAE8E0]">
+          <div className="grid sm:grid-cols-3">
+            {/* Entry Level */}
+            <div className="border-b border-[#EAE8E0] py-6 pr-5 sm:border-b-0 sm:border-r sm:pr-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#777970]">
+                Entry-Level
+              </p>
+              <p className="mt-1 text-xs text-[#777970]">0–2 years</p>
 
-            <p className="mt-3 font-serif text-2xl text-[#17201C]">
-              {salaryData.entryLevel}
-            </p>
+              <p className="mt-4 font-display text-2xl leading-tight tracking-[-0.03em] text-[#24231F] sm:text-3xl">
+                {salaryData.entryLevel}
+              </p>
 
-            <span className="mt-2 inline-block text-xs text-[#777A75]">
-              Freshers & Early Career
-            </span>
-          </div>
+              <p className="mt-2 text-xs leading-5 text-[#777970]">Freshers & early career</p>
+            </div>
 
-          {/* Mid Level */}
-          <div className="bg-white/90 p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#465B9E]">
-              Mid-Level (3-6 Yrs)
-            </p>
+            {/* Mid Level */}
+            <div className="border-b border-[#EAE8E0] py-6 sm:border-b-0 sm:border-r sm:px-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#68769D]">
+                Mid-Level
+              </p>
+              <p className="mt-1 text-xs text-[#777970]">3–6 years</p>
 
-            <p className="mt-3 font-serif text-2xl text-[#344B93]">
-              {salaryData.midLevel}
-            </p>
+              <p className="mt-4 font-display text-2xl leading-tight tracking-[-0.03em] text-[#455781] sm:text-3xl">
+                {salaryData.midLevel}
+              </p>
 
-            <span className="mt-2 inline-block text-xs text-[#465B9E]">
-              Independent Contributors
-            </span>
-          </div>
+              <p className="mt-2 text-xs leading-5 text-[#777970]">Independent contributors</p>
+            </div>
 
-          {/* Senior Level */}
-          <div className="bg-[#F8F7F3] p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#17201C]">
-              Senior / Lead (7+ Yrs)
-            </p>
+            {/* Senior Level */}
+            <div className="py-6 sm:pl-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#777970]">
+                Senior / Lead
+              </p>
+              <p className="mt-1 text-xs text-[#777970]">7+ years</p>
 
-            <p className="mt-3 font-serif text-2xl text-[#17201C]">
-              {salaryData.seniorLevel}
-            </p>
+              <p className="mt-4 font-display text-2xl leading-tight tracking-[-0.03em] text-[#24231F] sm:text-3xl">
+                {salaryData.seniorLevel}
+              </p>
 
-            <span className="mt-2 inline-block text-xs text-[#777A75]">
-              Leads, Managers & Architects
-            </span>
+              <p className="mt-2 text-xs leading-5 text-[#777970]">Leads, managers & architects</p>
+            </div>
           </div>
         </div>
       )}
 
-      {/* Structured Insights Markdown */}
-      <div className="prose-nextcv text-base leading-8 text-[#5B625C]">
-        <ReactMarkdown
-          components={{
-            h3: ({ children }) => (
-              <h3 className="mt-6 mb-3 font-serif text-xl font-medium text-[#17201C]">
-                {children}
-              </h3>
-            ),
+      {/* Salary insights */}
+      {content && (
+        <div className="prose-nextcv text-base leading-8 text-[#62645D]">
+          <ReactMarkdown
+            components={{
+              h3: ({ children }) => (
+                <h3 className="mb-3 mt-8 font-display text-xl font-medium leading-snug tracking-[-0.02em] text-[#24231F] sm:text-2xl">
+                  {children}
+                </h3>
+              ),
 
-            p: ({ children }) => (
-              <p className="mb-4 text-[#5B625C]">{children}</p>
-            ),
+              p: ({ children }) => <p className="mb-5 leading-8 text-[#62645D]">{children}</p>,
 
-            ul: ({ children }) => (
-              <ul className="my-4 space-y-2.5 pl-0">{children}</ul>
-            ),
+              ul: ({ children }) => <ul className="my-5 space-y-1 pl-0">{children}</ul>,
 
-            li: ({ children }) => (
-              <li className="flex items-start gap-3 border-b border-[#E3E3DD] py-2.5 text-sm text-[#4F5650] last:border-b-0">
-                <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#465B9E]" />
+              li: ({ children }) => (
+                <li className="flex items-start gap-3 border-b border-[#EAE8E0] py-3 text-sm leading-6 text-[#62645D] last:border-b-0">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#68769D]"
+                  />
+                  <span className="min-w-0">{children}</span>
+                </li>
+              ),
 
-                <span className="leading-6">{children}</span>
-              </li>
-            ),
-          }}
-        >
-          {content}
-        </ReactMarkdown>
-      </div>
+              strong: ({ children }) => (
+                <strong className="font-semibold text-[#24231F]">{children}</strong>
+              ),
+            }}
+          >
+            {content}
+          </ReactMarkdown>
+        </div>
+      )}
     </div>
   );
 }
-

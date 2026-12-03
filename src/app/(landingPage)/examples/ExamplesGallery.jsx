@@ -331,165 +331,213 @@ export default function ExamplesGallery() {
     }
 
     closePreviewRef.current?.focus();
+
     const handleKeyDown = event => {
       if (event.key === "Escape") setPreviewExample(null);
     };
+
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [previewExample]);
 
   const filteredExamples = EXAMPLES_DATA.filter(item => {
     const matchesCategory = activeCategory === "All" || item.category === activeCategory;
+
+    const query = searchQuery.toLowerCase();
+
     const matchesSearch =
-      item.role.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.skills.some(s => s.toLowerCase().includes(searchQuery.toLowerCase())) ||
-      item.summary.toLowerCase().includes(searchQuery.toLowerCase());
+      item.role.toLowerCase().includes(query) ||
+      item.skills.some(skill => skill.toLowerCase().includes(query)) ||
+      item.summary.toLowerCase().includes(query);
+
     return matchesCategory && matchesSearch;
   });
 
   return (
-    <div className="space-y-8">
-      {/* Search Bar & Category Filters */}
-      <div className="nc-card space-y-6 bg-surface-muted p-5 sm:p-6">
-        {/* Search Input */}
-        <div className="relative max-w-2xl mx-auto">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+    <div className="space-y-10">
+      {/* Search and category filters */}
+      <div className="space-y-6 border-y border-[#DCD9D0] py-6">
+        <div className="relative max-w-2xl">
+          <Search className="absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[#77766E]" />
+
           <label htmlFor="example-search" className="sr-only">
             Search resume examples by role or skill
           </label>
+
           <Input
             id="example-search"
             type="text"
-            placeholder="Search role e.g. BCom Accounts Fresher, Accountant, Marketing Fresher, HR Fresher..."
+            placeholder="Search by role or skill..."
             value={searchQuery}
-            onChange={e => setSearchQuery(e.target.value)}
-            className="h-12 pl-12 rounded-none!"
+            onChange={event => setSearchQuery(event.target.value)}
+            className="h-12 rounded-none! border-0 border-b border-[#DCD9D0] bg-transparent pl-7 text-sm shadow-none placeholder:text-[#99978F] focus-visible:border-[#171714] focus-visible:ring-0"
           />
         </div>
 
-        {/* Category Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {CATEGORIES.map(cat => (
-            <Button
-              key={cat}
-              variant={activeCategory === cat ? "default" : "outline"}
-              size="sm"
+        <div className="flex flex-wrap gap-x-6 gap-y-3">
+          {CATEGORIES.map(category => (
+            <button
+              key={category}
               type="button"
-              aria-pressed={activeCategory === cat}
-              onClick={() => setActiveCategory(cat)}
-              className="h-10 px-4 text-xs font-semibold sm:text-sm rounded-none!"
+              aria-pressed={activeCategory === category}
+              onClick={() => setActiveCategory(category)}
+              className={`border-b pb-2 text-sm transition-colors ${
+                activeCategory === category
+                  ? "border-[#171714] font-medium text-[#171714]"
+                  : "border-transparent text-[#77766E] hover:text-[#171714]"
+              }`}
             >
-              {cat}
-            </Button>
+              {category}
+            </button>
           ))}
+        </div>
+
+        <div className="flex items-center justify-between gap-4 text-xs text-[#77766E]">
+          <span>
+            {filteredExamples.length} examples
+            {searchQuery ? ` matching “${searchQuery}”` : ""}
+          </span>
+
+          {(searchQuery || activeCategory !== "All") && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery("");
+                setActiveCategory("All");
+              }}
+              className="underline underline-offset-4 transition-colors hover:text-[#171714]"
+            >
+              Clear filters
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Grid of Resume Examples with Real Template Catalog Images */}
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* Example gallery */}
+      <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
         {filteredExamples.map(item => (
           <article
             key={item.id}
-            className="nc-card group relative flex flex-col justify-between overflow-hidden transition-all duration-200 hover:border-primary/40 hover:shadow-md"
+            className="group flex min-w-0 flex-col border-t border-[#DCD9D0] pt-5"
           >
-            <div>
-              {/* Template Image Preview */}
-              <div className="relative h-56 bg-slate-100 overflow-hidden border-b border-slate-100">
-                <Image
-                  src={item.templateImg}
-                  alt={`${item.role} template preview`}
-                  fill
-                  className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-white to-transparent pointer-events-none" />
-                <span className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-md text-slate-800 font-bold text-[11px] px-2.5 py-1  border border-slate-200 shadow-xs">
-                  {item.templateName}
-                </span>
+            <div className="relative mb-5 aspect-4/3 overflow-hidden border border-[#DCD9D0] bg-[#F5F3EC]">
+              <Image
+                src={item.templateImg}
+                alt={`${item.role} resume template preview`}
+                fill
+                className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.025]"
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              />
+
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-t from-[#171714]/70 to-transparent p-4 pt-12">
+                <span className="text-xs font-medium text-white">{item.templateName}</span>
+
                 <Link
                   href="/pricing"
-                  className="absolute bottom-3 right-3  bg-primary px-2.5 py-1 text-[11px] font-semibold text-white shadow-xs hover:bg-primary/90"
+                  className="shrink-0 text-xs text-white underline underline-offset-4 transition-opacity hover:opacity-75"
                 >
-                  Compare plans
+                  Plans
                 </Link>
-              </div>
-
-              {/* Card Body */}
-              <div className="p-6 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className=" border border-border bg-accent px-3 py-1 text-xs font-semibold text-primary">
-                    {item.expLevel}
-                  </span>
-                  <span className=" border border-primary/15 bg-accent px-2.5 py-1 text-xs font-medium text-primary">
-                    Example score: {item.atsScore}%
-                  </span>
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
-                    {item.role}
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">{item.category}</p>
-                </div>
-
-                <p className="text-slate-600 text-xs sm:text-sm line-clamp-2 leading-relaxed">
-                  "{item.summary}"
-                </p>
-
-                <div className="space-y-2">
-                  <span className="text-[11px] uppercase tracking-wider font-semibold text-slate-400 block">
-                    Featured ATS Bullets
-                  </span>
-                  <ul className="space-y-1.5">
-                    {item.bullets.slice(0, 2).map((b, i) => (
-                      <li key={i} className="text-xs text-slate-600 flex items-start gap-2">
-                        <span className="w-1.5 h-1.5  bg-indigo-600 mt-1.5 shrink-0" />
-                        <span className="line-clamp-2">{b}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {item.skills.map((skill, idx) => (
-                    <span
-                      key={idx}
-                      className="px-2.5 py-1 bg-slate-100 text-slate-700  text-[11px] font-mono border border-slate-200"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
               </div>
             </div>
 
-            <div className="p-6 pt-0 border-t border-slate-100 flex items-center gap-3">
-              <Button
-                variant="outline"
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[#77766E]">
+              <span>{item.expLevel}</span>
+              <span className="text-[#DCD9D0]">/</span>
+              <span>{item.category}</span>
+            </div>
+
+            <div className="mt-3">
+              <h3 className="font-display text-2xl leading-tight tracking-[-0.025em] text-[#171714]">
+                {item.role}
+              </h3>
+
+              <p className="mt-2 text-sm leading-6 text-[#66655E]">{item.summary}</p>
+            </div>
+
+            <div className="mt-5 border-t border-[#DCD9D0] pt-4">
+              <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#77766E]">
+                Example ATS score
+              </p>
+
+              <p className="mt-1 text-sm text-[#171714]">
+                {item.atsScore}%
+                <span className="ml-2 text-xs text-[#77766E]">Illustrative only</span>
+              </p>
+            </div>
+
+            <div className="mt-5 border-t border-[#DCD9D0] pt-4">
+              <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#77766E]">
+                Example bullet points
+              </p>
+
+              <ul className="mt-3 space-y-3">
+                {item.bullets.slice(0, 2).map((bullet, index) => (
+                  <li
+                    key={index}
+                    className="flex items-start gap-3 text-xs leading-5 text-[#66655E]"
+                  >
+                    <span className="mt-2 h-1 w-1 shrink-0 bg-[#77766E]" />
+                    <span>{bullet}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-5 border-t border-[#DCD9D0] pt-4">
+              <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#77766E]">
+                Skills shown
+              </p>
+
+              <div className="mt-3 flex flex-wrap gap-x-2 gap-y-1.5">
+                {item.skills.map((skill, index) => (
+                  <span key={index} className="text-xs text-[#66655E]">
+                    {skill}
+                    {index < item.skills.length - 1 && (
+                      <span className="ml-2 text-[#DCD9D0]">/</span>
+                    )}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-auto flex items-center gap-5 border-t border-[#DCD9D0] pt-5">
+              <button
                 type="button"
                 onClick={event => {
                   previewTriggerRef.current = event.currentTarget;
                   setPreviewExample(item);
                 }}
-                className="h-11 flex-1 text-xs rounded-none!"
+                className="inline-flex items-center gap-2 text-sm text-[#66655E] transition-colors hover:text-[#171714]"
               >
-                <Eye className="w-3.5 h-3.5 text-indigo-600" /> Quick View
-              </Button>
-              <BuildButton className="h-11 flex-1 px-3 text-xs">Use Template</BuildButton>
+                <Eye className="h-4 w-4" />
+                Quick view
+              </button>
+
+              <span className="text-[#DCD9D0]">/</span>
+
+              <BuildButton className="inline-flex items-center gap-2 bg-transparent! p-0! text-sm font-medium text-[#171714]! shadow-none! hover:bg-transparent! hover:text-[#66655E]!">
+                Use template
+                <ArrowRight className="h-4 w-4" />
+              </BuildButton>
             </div>
           </article>
         ))}
       </div>
 
+      {/* Empty search state */}
       {filteredExamples.length === 0 && (
-        <div className="text-center py-16 bg-slate-50  border border-slate-200">
-          <FileText className="w-12 h-12 text-slate-400 mx-auto mb-4" />
-          <h3 className="text-lg font-bold text-slate-900 mb-2">
-            No examples found for "{searchQuery || "this search"}"
-          </h3>
-          <p className="text-slate-500 text-sm">
-            Try a common role from your target industry or reset the filters to browse more options.
+        <div className="border-y border-[#DCD9D0] py-14">
+          <FileText className="mb-5 h-8 w-8 text-[#77766E]" />
+
+          <h3 className="font-display text-2xl tracking-[-0.025em]">No examples found</h3>
+
+          <p className="mt-3 max-w-md text-sm leading-6 text-[#66655E]">
+            Try a different role or skill, or choose one of these common searches to browse more
+            examples.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+          <div className="mt-6 flex flex-wrap gap-x-5 gap-y-3">
             {EMPTY_SEARCH_SUGGESTIONS.map(suggestion => (
               <button
                 key={suggestion}
@@ -498,52 +546,59 @@ export default function ExamplesGallery() {
                   setSearchQuery(suggestion);
                   setActiveCategory("All");
                 }}
-                className="border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-primary/40 hover:text-primary"
+                className="text-sm text-[#66655E] underline decoration-[#DCD9D0] underline-offset-4 transition-colors hover:text-[#171714] hover:decoration-[#171714]"
               >
                 {suggestion}
               </button>
             ))}
-
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery("");
-                setActiveCategory("All");
-              }}
-              className="border border-primary/20 bg-primary/5 px-3 py-2 text-xs font-semibold text-primary"
-            >
-              Reset filters
-            </button>
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              setSearchQuery("");
+              setActiveCategory("All");
+            }}
+            className="mt-7 inline-flex items-center gap-2 bg-[#171714] px-5 py-3 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832]"
+          >
+            Reset filters
+            <ArrowRight className="h-4 w-4" />
+          </button>
         </div>
       )}
 
-      {/* Quick View Modal */}
+      {/* Quick view modal */}
       {previewExample && (
         <div
-          className="fixed inset-0 z-70 flex items-center justify-center bg-slate-950/65 p-4"
+          className="fixed inset-0 z-70 flex items-center justify-center bg-[#171714]/65 p-4"
           onMouseDown={event => {
-            if (event.target === event.currentTarget) setPreviewExample(null);
+            if (event.target === event.currentTarget) {
+              setPreviewExample(null);
+            }
           }}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="example-preview-title"
-            className="nc-card relative max-h-[90vh] w-full max-w-3xl space-y-6 overflow-y-auto p-6 shadow-xl sm:p-8"
+            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-[#DCD9D0] bg-[#FFFEF9] p-5 sm:p-8"
           >
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div className="flex items-start justify-between gap-5 border-b border-[#DCD9D0] pb-5">
               <div>
-                <span className="text-xs text-primary font-semibold">
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#77766E]">
                   {previewExample.category}
-                </span>
+                </p>
+
                 <h2
                   id="example-preview-title"
-                  className="text-xl sm:text-2xl font-semibold text-foreground"
+                  className="mt-2 font-display text-2xl leading-tight tracking-[-0.03em] sm:text-3xl"
                 >
                   {previewExample.role}
                 </h2>
+
+                <p className="mt-2 text-sm text-[#77766E]">{previewExample.expLevel}</p>
               </div>
+
               <Button
                 ref={closePreviewRef}
                 variant="outline"
@@ -551,88 +606,113 @@ export default function ExamplesGallery() {
                 type="button"
                 onClick={() => setPreviewExample(null)}
                 aria-label="Close resume example preview"
-                className="h-10 px-3 text-xs rounded-none!"
+                className="h-9 rounded-none! border-[#DCD9D0] bg-transparent! px-3 text-xs text-[#171714] shadow-none! hover:bg-[#F5F3EC]!"
               >
                 Close
               </Button>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6">
-              {/* Left Column: Image Preview */}
-              <div className="md:col-span-1">
-                <div className="relative h-72  overflow-hidden border border-slate-200 bg-slate-100 shadow-xs">
+            <div className="grid gap-8 py-6 md:grid-cols-[0.8fr_1.2fr]">
+              {/* Template image */}
+              <div>
+                <div className="relative aspect-3/4 overflow-hidden border border-[#DCD9D0] bg-[#F5F3EC]">
                   <Image
                     src={previewExample.templateImg}
-                    alt={previewExample.templateName}
+                    alt={`${previewExample.templateName} resume preview`}
                     fill
                     className="object-cover object-top"
+                    sizes="(max-width: 768px) 100vw, 320px"
                   />
                 </div>
-                <div className="mt-3 text-center">
-                  <span className="text-xs font-bold text-slate-900 block">
+
+                <div className="mt-4 border-t border-[#DCD9D0] pt-3">
+                  <p className="text-sm font-medium text-[#171714]">
                     {previewExample.templateName}
-                  </span>
+                  </p>
+
                   <Link
                     href="/pricing"
-                    className="text-xs font-semibold text-primary underline underline-offset-4 hover:text-primary/80"
+                    className="mt-2 inline-flex items-center gap-2 text-xs text-[#66655E] underline underline-offset-4 transition-colors hover:text-[#171714]"
                   >
                     Compare plans
+                    <ArrowRight className="h-3 w-3" />
                   </Link>
                 </div>
               </div>
 
-              {/* Right Column: Details */}
-              <div className="md:col-span-2 space-y-4 text-xs sm:text-sm text-slate-600">
-                <div>
-                  <h4 className="font-bold text-slate-900 mb-1">Professional Summary</h4>
-                  <p className="bg-slate-50 p-4  border border-slate-200 leading-relaxed text-slate-700">
-                    "{previewExample.summary}"
+              {/* Example content */}
+              <div className="space-y-7">
+                <section>
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#77766E]">
+                    Professional summary
                   </p>
-                </div>
 
-                <div>
-                  <h4 className="font-bold text-slate-900 mb-2">Work Achievements & Bullets</h4>
-                  <ul className="space-y-2">
-                    {previewExample.bullets.map((b, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-2 bg-slate-50 p-3  border border-slate-200 text-slate-700"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{b}</span>
+                  <p className="mt-3 text-sm leading-7 text-[#66655E]">{previewExample.summary}</p>
+                </section>
+
+                <section className="border-t border-[#DCD9D0] pt-5">
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#77766E]">
+                    Example achievements
+                  </p>
+
+                  <ul className="mt-4 divide-y divide-[#DCD9D0]">
+                    {previewExample.bullets.map((bullet, index) => (
+                      <li key={index} className="flex items-start gap-3 py-3 first:pt-0 last:pb-0">
+                        <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-[#77766E]" />
+                        <span className="text-sm leading-6 text-[#66655E]">{bullet}</span>
                       </li>
                     ))}
                   </ul>
-                </div>
+                </section>
 
-                <div>
-                  <h4 className="font-bold text-slate-900 mb-2">Key Skills</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {previewExample.skills.map((skill, i) => (
+                <section className="border-t border-[#DCD9D0] pt-5">
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#77766E]">
+                    Key skills
+                  </p>
+
+                  <div className="mt-3 flex flex-wrap gap-x-2 gap-y-2">
+                    {previewExample.skills.map((skill, index) => (
                       <span
-                        key={i}
-                        className="px-3 py-1 bg-indigo-50 text-indigo-700 border border-indigo-100  text-xs font-mono"
+                        key={index}
+                        className="border-b border-[#DCD9D0] pb-1 text-xs text-[#66655E]"
                       >
                         {skill}
                       </span>
                     ))}
                   </div>
-                </div>
+                </section>
+
+                <section className="border-t border-[#DCD9D0] pt-5">
+                  <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#77766E]">
+                    Example ATS score
+                  </p>
+
+                  <p className="mt-2 font-display text-3xl text-[#171714]">
+                    {previewExample.atsScore}%
+                  </p>
+
+                  <p className="mt-1 text-xs leading-5 text-[#77766E]">
+                    Illustrative score only. Actual ATS results vary by system and job description.
+                  </p>
+                </section>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex justify-end gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#DCD9D0] pt-5">
               <button
+                type="button"
                 onClick={() => setPreviewExample(null)}
-                className="px-5 py-2.5  bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
+                className="text-sm text-[#66655E] underline underline-offset-4 transition-colors hover:text-[#171714]"
               >
-                Back to List
+                Back to examples
               </button>
+
               <Link
                 href="/"
-                className="px-6 py-2.5  bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold flex items-center gap-2 shadow-md"
+                className="group inline-flex items-center gap-3 bg-[#171714] px-5 py-3 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832]"
               >
-                Create My Resume With This Template <ArrowRight className="w-4 h-4" />
+                Create my resume
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </div>

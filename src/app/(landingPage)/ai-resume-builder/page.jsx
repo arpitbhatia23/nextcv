@@ -148,7 +148,7 @@ export default function AIResumeBuilderPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F7F3] text-[#17201C]">
+    <div className="min-h-screen bg-[#FFFEF9] text-[#24231F]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -157,57 +157,60 @@ export default function AIResumeBuilderPage() {
       />
 
       {/* Hero */}
-      <section className="border-b border-[#E3E2DC] pt-28 sm:pt-32 pb-16 sm:pb-20">
+      <section className="border-b border-[#EAE8E0] bg-[#FFFEF9] pt-28 pb-16 sm:pt-32 sm:pb-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <ProductBreadcrumbs items={breadcrumbItems} />
 
-          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+          <div className="mt-8 grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
             <div>
-              <div className="inline-flex items-center gap-2 border border-[#465B9E]/20 bg-[#EEF0F7] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[#465B9E]">
+              <div className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[#68769D]">
                 <Sparkles className="h-3.5 w-3.5" />
                 AI-Powered Career Toolkit
               </div>
 
-              <h1 className="mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.1] text-[#17201C]">
+              <h1 className="mt-5 max-w-2xl font-serif text-4xl font-medium leading-[1.08] tracking-tight text-[#24231F] sm:text-5xl lg:text-6xl">
                 Build an ATS-Friendly Resume with AI
               </h1>
 
-              <p className="mt-5 max-w-xl text-base leading-7 text-[#5B625C]">
+              <p className="mt-6 max-w-xl text-base leading-7 text-[#62645D]">
                 Create a recruiter-ready resume with Gemini AI assistance. Turn rough experience
                 into quantified STAR bullet points, pick an ATS-verified layout, and export vector
                 PDFs starting at ₹49 one-time via UPI.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <BuildButton className="h-12 bg-[#465B9E] px-6 text-sm font-semibold text-white hover:bg-[#344B93]">
+                <BuildButton className="h-12 bg-black px-6 text-sm font-semibold text-white transition-colors hover:bg-[#333333]">
                   Build Your Resume
                 </BuildButton>
+
                 <Link
                   href="/templates"
-                  className="inline-flex h-12 items-center justify-center gap-2 border border-[#E3E2DC] bg-white px-5 text-sm font-semibold text-[#17201C] transition-colors hover:bg-[#F1F0EB]"
+                  className="inline-flex h-12 items-center justify-center gap-2 border border-[#EAE8E0] bg-transparent px-5 text-sm font-medium text-[#24231F] transition-colors hover:bg-[#F5F3EC]"
                 >
                   Explore Resume Templates
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#5B625C]">
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-[#62645D]">
                 <span className="flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                  <Check className="h-3.5 w-3.5 text-[#68769D]" />
                   Free to edit &amp; preview
                 </span>
+
                 <span className="flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                  <Check className="h-3.5 w-3.5 text-[#68769D]" />
                   One-time UPI plans from ₹49
                 </span>
+
                 <span className="flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                  <Check className="h-3.5 w-3.5 text-[#68769D]" />
                   Zero recurring subscriptions
                 </span>
               </div>
             </div>
 
-            <div>
+            <div className="lg:pl-2">
               <ProductScreenshot
                 src="/products/resume-builder/resume-editor.png"
                 alt="NextCV AI Resume Editor live preview"
@@ -221,34 +224,41 @@ export default function AIResumeBuilderPage() {
       </section>
 
       {/* The Problem & Solution */}
-      <section className="bg-white py-16 sm:py-20 border-b border-[#E3E2DC]">
+      <section className="border-b border-[#EAE8E0] bg-[#FFFEF9] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="grid gap-10 md:grid-cols-2">
-            <div className="border border-[#E3E2DC] bg-[#FAF9F6] p-8">
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-rose-700">
+          <div className="grid grid-cols-1 md:grid-cols-2">
+            <div className="border-t border-[#EAE8E0] py-7 md:py-8 md:pr-10">
+              <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#777970]">
                 The Job Seeker Dilemma
               </span>
-              <h2 className="mt-3 font-serif text-2xl text-[#17201C]">
+
+              <h2 className="mt-4 font-serif text-2xl font-medium leading-snug text-[#24231F] sm:text-3xl">
                 Writer&apos;s block, ATS rejections &amp; ₹2,000/mo paywalls
               </h2>
-              <p className="mt-3 text-sm leading-6 text-[#5B625C]">
+
+              <p className="mt-4 text-sm leading-7 text-[#62645D]">
                 Most candidates struggle to turn coursework or daily tasks into quantified STAR
                 bullets. Worse, graphic tools like Canva break ATS parsers like Darwinbox and
                 Workday, while foreign builders trap users in $24/month credit-card subscriptions.
               </p>
             </div>
 
-            <div className="border border-[#465B9E]/30 bg-[#EEF0F7]/40 p-8">
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#465B9E]">
+            <div className="border-t border-[#EAE8E0] py-7 md:border-l md:py-8 md:pl-10">
+              <span className="text-xs font-medium uppercase tracking-[0.14em] text-[#68769D]">
                 The NextCV Approach
               </span>
-              <h2 className="mt-3 font-serif text-2xl text-[#17201C]">
+
+              <h2 className="mt-4 font-serif text-2xl font-medium leading-snug text-[#24231F] sm:text-3xl">
                 Guided Gemini AI drafting, verified ATS layouts &amp; ₹49 UPI export
               </h2>
-              <p className="mt-3 text-sm leading-6 text-[#5B625C]">
+
+              <p className="mt-4 text-sm leading-7 text-[#62645D]">
                 Type rough notes and let Gemini AI refine them into strong action-verb bullets with
                 measurable impact. Preview your exact PDF for free, check your score on our{" "}
-                <Link href="/ats-resume-checker" className="font-semibold text-[#465B9E] underline">
+                <Link
+                  href="/ats-resume-checker"
+                  className="font-medium text-[#68769D] underline decoration-[#C8C6BC] underline-offset-4 transition-colors hover:text-[#455781] hover:decoration-[#68769D]"
+                >
                   ATS Resume Checker
                 </Link>
                 , and pay once via UPI only when downloading.
@@ -259,22 +269,24 @@ export default function AIResumeBuilderPage() {
       </section>
 
       {/* How it Works - Guided Builder Workflow */}
-      <section className="py-16 sm:py-20 border-b border-[#E3E2DC]">
+      <section className="border-b border-[#EAE8E0] bg-[#FFFEF9] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#465B9E]">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#68769D]">
               Guided Creation Flow
             </p>
-            <h2 className="mt-3 font-serif text-3xl text-[#17201C] sm:text-4xl">
+
+            <h2 className="mt-4 font-serif text-3xl font-medium leading-tight text-[#24231F] sm:text-4xl">
               Step-by-step: How to build your resume in NextCV
             </h2>
-            <p className="mt-2 text-sm text-[#5B625C]">
+
+            <p className="mt-3 text-sm leading-7 text-[#62645D]">
               A structured 9-step studio designed to take you from blank screen or existing PDF to a
               clean, recruiter-ready resume in minutes.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 step: "01",
@@ -348,35 +360,42 @@ export default function AIResumeBuilderPage() {
                 outcome: "Vector PDF Ready",
                 icon: Download,
               },
-            ].map(item => {
+            ].map((item, index) => {
               const Icon = item.icon;
+
               return (
                 <div
                   key={item.step}
-                  className="border border-[#E3E2DC] bg-white p-6 shadow-xs flex flex-col justify-between transition-all duration-200 hover:border-[#465B9E]/50"
+                  className={`flex flex-col justify-between border-t border-[#EAE8E0] py-7 sm:px-5 lg:px-7 ${
+                    index % 3 === 0 ? "sm:pl-0" : "sm:border-l sm:border-[#EAE8E0]"
+                  } ${index % 3 === 2 ? "lg:pr-0" : ""}`}
                 >
                   <div>
-                    <div className="flex items-center justify-between border-b border-[#E3E2DC] pb-4">
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-lg font-bold text-[#465B9E]">
-                          {item.step}
-                        </span>
-                        <span className="border border-[#E3E2DC] bg-[#FAF9F6] px-2 py-0.5 font-mono text-[9px] font-semibold uppercase text-[#5B625C]">
-                          {item.badge}
-                        </span>
-                      </div>
-                      <div className="flex h-8 w-8 items-center justify-center bg-[#EEF0F7] text-[#465B9E]">
-                        <Icon className="h-4 w-4" />
-                      </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-mono text-2xl font-medium tracking-tight text-[#68769D]">
+                        {item.step}
+                      </span>
+
+                      <Icon className="h-5 w-5 shrink-0 text-[#777970]" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-4 font-serif text-lg font-medium text-[#17201C]">
+
+                    <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.12em] text-[#777970]">
+                      {item.badge}
+                    </p>
+
+                    <h3 className="mt-2 font-serif text-xl font-medium leading-snug text-[#24231F]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-xs leading-5 text-[#5B625C]">{item.desc}</p>
+
+                    <p className="mt-3 text-sm leading-6 text-[#62645D]">{item.desc}</p>
                   </div>
-                  <div className="mt-5 pt-3 border-t border-[#F1F0EB] flex items-center justify-between">
-                    <span className="font-mono text-[10px] text-[#8A908B]">{item.outcome}</span>
-                    <span className="text-[10px] font-semibold text-[#465B9E]">Included Free →</span>
+
+                  <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#EAE8E0] pt-4">
+                    <span className="font-mono text-[10px] text-[#777970]">{item.outcome}</span>
+
+                    <span className="shrink-0 bg-black px-2.5 py-1.5 text-[10px] font-medium text-white">
+                      Included Free
+                    </span>
                   </div>
                 </div>
               );
@@ -386,65 +405,73 @@ export default function AIResumeBuilderPage() {
       </section>
 
       {/* Visual Workflow Proof / Screenshots */}
-      <section className="bg-white py-16 sm:py-20 border-b border-[#E3E2DC]">
+      <section className="border-b border-[#EAE8E0] bg-[#FFFEF9] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#465B9E]">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#68769D]">
               Visual Tour
             </p>
-            <h2 className="mt-3 font-serif text-3xl text-[#17201C] sm:text-4xl">
+
+            <h2 className="mt-4 font-serif text-3xl font-medium leading-tight text-[#24231F] sm:text-4xl">
               Inside the NextCV Resume Studio
             </h2>
-            <p className="mt-2 text-sm text-[#5B625C]">
+
+            <p className="mt-3 text-sm leading-7 text-[#62645D]">
               Built for speed, clean typography, and effortless ATS readability across Indian hiring
               portals.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-12 md:grid-cols-2">
-            <div>
+          <div className="mt-10 grid gap-x-10 md:grid-cols-2">
+            <div className="border-t border-[#EAE8E0] py-7">
               <ProductScreenshot
                 src="/products/resume-builder/template-selection.png"
                 alt="NextCV Template Selection grid"
                 caption="Browse single-column and recruiter-preferred templates with live previews."
                 label="Template Selection"
               />
-              <h3 className="mt-4 font-serif text-lg font-medium text-[#17201C]">
+
+              <h3 className="mt-5 font-serif text-xl font-medium text-[#24231F]">
                 Tailored Template Selection
               </h3>
-              <p className="mt-1 text-xs leading-5 text-[#5B625C]">
+
+              <p className="mt-3 text-sm leading-6 text-[#62645D]">
                 Filter layouts tuned for MNC campus placements, software development, data
                 analytics, or non-technical roles.
               </p>
             </div>
 
-            <div>
+            <div className="border-t border-[#EAE8E0] py-7">
               <ProductScreenshot
                 src="/products/resume-builder/ai-writing.png"
                 alt="NextCV AI bullet generator modal"
                 caption="Generate achievement bullets tailored to your target job title."
                 label="AI Writing Assistance"
               />
-              <h3 className="mt-4 font-serif text-lg font-medium text-[#17201C]">
+
+              <h3 className="mt-5 font-serif text-xl font-medium text-[#24231F]">
                 Contextual AI Writing
               </h3>
-              <p className="mt-1 text-xs leading-5 text-[#5B625C]">
+
+              <p className="mt-3 text-sm leading-6 text-[#62645D]">
                 Turn simple project descriptions into strong, action-oriented STAR bullet points
                 with Gemini AI.
               </p>
             </div>
 
-            <div className="md:col-span-2">
+            <div className="border-t border-[#EAE8E0] py-7 md:col-span-2">
               <ProductScreenshot
                 src="/products/resume-builder/pdf-preview.png"
                 alt="NextCV PDF real-time previewer"
                 caption="Inspect exact print margins and page break layouts before downloading."
                 label="Live PDF Preview"
               />
-              <h3 className="mt-4 font-serif text-lg font-medium text-[#17201C]">
+
+              <h3 className="mt-5 font-serif text-xl font-medium text-[#24231F]">
                 Exact Print &amp; PDF Preview
               </h3>
-              <p className="mt-1 text-xs leading-5 text-[#5B625C]">
+
+              <p className="mt-3 max-w-3xl text-sm leading-6 text-[#62645D]">
                 Review line-by-line formatting to ensure your resume fits naturally onto a single
                 page without accidental spillover.
               </p>
@@ -454,18 +481,19 @@ export default function AIResumeBuilderPage() {
       </section>
 
       {/* Who is this for */}
-      <section className="py-16 sm:py-20 border-b border-[#E3E2DC]">
+      <section className="border-b border-[#EAE8E0] bg-[#FFFEF9] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#465B9E]">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#68769D]">
               Audience
             </p>
-            <h2 className="mt-3 font-serif text-3xl text-[#17201C] sm:text-4xl">
+
+            <h2 className="mt-4 font-serif text-3xl font-medium leading-tight text-[#24231F] sm:text-4xl">
               Who is NextCV built for?
             </h2>
           </div>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 icon: GraduationCap,
@@ -488,25 +516,31 @@ export default function AIResumeBuilderPage() {
                 href: "/resume-builder-comparison",
                 linkLabel: "Compare Resume Builders →",
               },
-            ].map(aud => {
+            ].map((aud, index) => {
               const Icon = aud.icon;
+
               return (
                 <div
                   key={aud.title}
-                  className="border border-[#E3E2DC] bg-white p-6 shadow-xs flex flex-col justify-between"
+                  className={`flex flex-col justify-between border-t border-[#EAE8E0] py-7 sm:px-5 lg:px-7 ${
+                    index === 0 ? "sm:pl-0" : "sm:border-l sm:border-[#EAE8E0]"
+                  } ${index === 2 ? "lg:pr-0" : ""}`}
                 >
                   <div>
-                    <div className="flex h-10 w-10 items-center justify-center bg-[#EEF0F7] text-[#465B9E]">
-                      <Icon className="h-5 w-5" />
+                    <div className="flex h-10 w-10 items-center justify-center text-[#68769D]">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
                     </div>
-                    <h3 className="mt-4 font-serif text-lg font-medium text-[#17201C]">
+
+                    <h3 className="mt-5 font-serif text-xl font-medium leading-snug text-[#24231F]">
                       {aud.title}
                     </h3>
-                    <p className="mt-2 text-xs leading-5 text-[#5B625C]">{aud.desc}</p>
+
+                    <p className="mt-3 text-sm leading-6 text-[#62645D]">{aud.desc}</p>
                   </div>
+
                   <Link
                     href={aud.href}
-                    className="mt-4 inline-block text-xs font-semibold text-[#465B9E] hover:underline"
+                    className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#24231F] underline decoration-[#C8C6BC] underline-offset-4 transition-colors hover:text-[#68769D] hover:decoration-[#68769D]"
                   >
                     {aud.linkLabel}
                   </Link>
@@ -514,26 +548,30 @@ export default function AIResumeBuilderPage() {
               );
             })}
           </div>
+
+          <div className="border-t border-[#EAE8E0]" />
         </div>
       </section>
 
       {/* Pricing & Access Rules */}
-      <section className="bg-white py-16 sm:py-20 border-b border-[#E3E2DC]">
+      <section className="border-b border-[#EAE8E0] bg-[#FFFEF9] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#465B9E]">
+            <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#68769D]">
               Transparent Pricing
             </p>
-            <h2 className="mt-3 font-serif text-3xl text-[#17201C] sm:text-4xl">
+
+            <h2 className="mt-4 font-serif text-3xl font-medium leading-tight text-[#24231F] sm:text-4xl">
               How NextCV pricing works
             </h2>
-            <p className="mt-2 text-sm text-[#5B625C]">
+
+            <p className="mt-3 text-sm leading-7 text-[#62645D]">
               Pay once via Google Pay, PhonePe, Paytm UPI, or RuPay—zero recurring subscriptions or
               credit card traps.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 name: "Basic",
@@ -557,63 +595,74 @@ export default function AIResumeBuilderPage() {
                 detail:
                   "Resume, sharing link, and portfolio website. Cover letters are a separate ₹79 purchase.",
               },
-            ].map(p => (
+            ].map((p, index) => (
               <div
                 key={p.name}
-                className="border border-[#E3E2DC] bg-[#FAF9F6] p-6 flex flex-col justify-between"
+                className={`flex flex-col justify-between border-t border-[#EAE8E0] py-7 sm:px-5 lg:px-6 ${
+                  index === 0 ? "sm:pl-0" : "sm:border-l sm:border-[#EAE8E0]"
+                } ${index === 3 ? "lg:pr-0" : ""}`}
               >
                 <div>
-                  <span className="text-xs font-semibold text-[#8A908B] uppercase tracking-wider">
+                  <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#777970]">
                     {p.name}
                   </span>
-                  <p className="mt-2 font-mono text-2xl font-bold text-[#17201C]">{p.price}</p>
-                  <p className="mt-3 text-xs leading-5 text-[#5B625C]">{p.detail}</p>
+
+                  <p className="mt-4 font-serif text-3xl font-medium tracking-tight text-[#24231F]">
+                    {p.price}
+                  </p>
+
+                  <p className="mt-4 text-sm leading-6 text-[#62645D]">{p.detail}</p>
                 </div>
-                <div className="mt-6 pt-4 border-t border-[#E3E2DC] text-[11px] text-[#8A908B]">
+
+                <div className="mt-7 border-t border-[#EAE8E0] pt-4 text-xs text-[#777970]">
                   One-time UPI / Card payment
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="mt-8 text-center">
+          <div className="mt-8 border-t border-[#EAE8E0] pt-6">
             <Link
               href="/pricing"
-              className="inline-flex items-center gap-2 text-xs font-semibold text-[#465B9E] hover:underline"
+              className="group inline-flex items-center gap-2 text-sm font-medium text-[#24231F] underline decoration-[#C8C6BC] underline-offset-4 transition-colors hover:text-[#68769D] hover:decoration-[#68769D]"
             >
-              View detailed plan comparison and apply FIRST20 coupon{" "}
-              <ArrowRight className="h-3.5 w-3.5" />
+              View detailed plan comparison and apply FIRST20 coupon
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* FAQs */}
-      <section className="py-16 sm:py-20 border-b border-[#E3E2DC]">
+      <section className="border-b border-[#EAE8E0] py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <div className="text-center">
-            <div className="mx-auto flex h-10 w-10 items-center justify-center bg-[#EEF0F7] text-[#465B9E]">
+            <div className="mx-auto flex h-10 w-10 items-center justify-center bg-[#F0F1F6] text-black">
               <HelpCircle className="h-5 w-5" />
             </div>
-            <h2 className="mt-4 font-serif text-3xl text-[#17201C]">Frequently Asked Questions</h2>
-            <p className="mt-2 text-sm text-[#5B625C]">
+            <h2 className="mt-4 font-serif text-3xl font-medium text-[#24231F]">
+              Frequently Asked Questions
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-[#62645D]">
               Answers about Gemini AI drafting, ATS compliance, UPI checkout, and one-time pricing.
             </p>
           </div>
 
-          <div className="mt-10 space-y-3">
+          <div className="mt-10 border-y border-[#EAE8E0]">
             {faqs.map(faq => (
               <details
                 key={faq.question}
-                className="group border border-[#E3E2DC] bg-white p-5 shadow-xs transition-colors hover:border-[#465B9E]/40"
+                className="group border-b border-[#EAE8E0] py-5 last:border-b-0"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-sm text-[#17201C]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-sm font-medium text-[#24231F] marker:hidden">
                   <span>{faq.question}</span>
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center bg-[#F1F0EB] text-[#5B625C] transition-transform group-open:rotate-45">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center  text-black  transition-transform group-open:rotate-45">
                     +
                   </span>
                 </summary>
-                <p className="mt-3 text-xs leading-6 text-[#5B625C]">{faq.answer}</p>
+                <p className="mt-4 max-w-3xl pr-10 text-sm leading-7 text-[#62645D]">
+                  {faq.answer}
+                </p>
               </details>
             ))}
           </div>

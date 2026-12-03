@@ -1,6 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowUpRight, Check, Minus, DollarSign, HelpCircle } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Check,
+  Minus,
+  DollarSign,
+  HelpCircle,
+  ChevronDown,
+} from "lucide-react";
 
 import {
   comparisonPages,
@@ -26,12 +34,12 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-
   const page = getComparisonBySlug(slug);
 
   if (!page) {
     return {};
   }
+
   return createSeoMetadata({
     title: page.seo.title,
     description: page.seo?.description,
@@ -47,12 +55,12 @@ function FeatureValue({ value }) {
   const status = featureStatusLabels[value];
 
   if (!status) {
-    return <span className="text-sm text-[#646A64]">{String(value)}</span>;
+    return <span className="text-sm text-[#66655E]">{String(value)}</span>;
   }
 
   if (value === "available") {
     return (
-      <span className="inline-flex items-center gap-2 text-sm font-medium text-[#344B93]">
+      <span className="inline-flex items-center gap-2 text-sm font-medium text-[#171714]">
         <Check className="h-4 w-4 shrink-0" />
         {status.label}
       </span>
@@ -61,7 +69,7 @@ function FeatureValue({ value }) {
 
   if (value === "paid") {
     return (
-      <span className="inline-flex items-center gap-2 text-sm font-medium text-[#344B93]">
+      <span className="inline-flex items-center gap-2 text-sm text-[#66655E]">
         <DollarSign className="h-4 w-4 shrink-0" />
         Paid
       </span>
@@ -69,12 +77,12 @@ function FeatureValue({ value }) {
   }
 
   if (value === "limited") {
-    return <span className="text-sm font-medium text-[#646A64]">Limited</span>;
+    return <span className="text-sm text-[#66655E]">Limited</span>;
   }
 
   if (value === "not_verified") {
     return (
-      <span className="inline-flex items-center gap-2 text-sm text-[#777A75]">
+      <span className="inline-flex items-center gap-2 text-sm text-[#77766E]">
         <HelpCircle className="h-4 w-4 shrink-0" />
         Not verified
       </span>
@@ -82,8 +90,8 @@ function FeatureValue({ value }) {
   }
 
   return (
-    <span className="inline-flex items-center gap-2 text-sm text-[#777A75]">
-      <Minus className="h-4 w-4" />
+    <span className="inline-flex items-center gap-2 text-sm text-[#77766E]">
+      <Minus className="h-4 w-4 shrink-0" />
       Not found
     </span>
   );
@@ -118,43 +126,43 @@ function ComparisonTable({ page }) {
   const featureKeys = Object.keys(comparisonFeatureLabels);
 
   return (
-    <div className="overflow-x-auto border border-[#E3E3DD] bg-white/50">
+    <div className="overflow-x-auto">
       <div className="min-w-190">
-        {/* Header */}
-        <div className="grid grid-cols-[1.5fr_1fr_1fr] border-b border-[#E3E3DD] bg-white/70">
-          <div className="p-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#646A64] sm:p-5">
+        <div className="grid grid-cols-[1.5fr_1fr_1fr] border-b border-[#DCD9D0]">
+          <div className="py-4 pr-4 text-xs font-medium uppercase tracking-[0.14em] text-[#66655E] sm:py-5">
             Feature
           </div>
 
-          <div className="border-l border-[#E3E3DD] p-4 font-serif text-lg sm:p-5">NextCV</div>
+          <div className="border-l border-[#DCD9D0] px-4 py-4 font-display text-lg sm:px-5 sm:py-5">
+            NextCV
+          </div>
 
-          <div className="border-l border-[#E3E3DD] p-4 font-serif text-lg sm:p-5">
+          <div className="border-l border-[#DCD9D0] px-4 py-4 font-display text-lg sm:px-5 sm:py-5">
             {page.competitor}
           </div>
         </div>
 
-        {/* Rows */}
         {featureKeys.map((featureKey, index) => {
           const featureName = comparisonFeatureLabels[featureKey];
-
           const nextcvValue = nextcvFeatures[featureKey] || "not_found";
-
           const competitorValue = page.features?.[featureKey] || "not_found";
 
           return (
             <div
               key={featureKey}
               className={`grid grid-cols-[1.5fr_1fr_1fr] ${
-                index !== featureKeys.length - 1 ? "border-b border-[#E3E3DD]" : ""
+                index !== featureKeys.length - 1 ? "border-b border-[#DCD9D0]" : ""
               }`}
             >
-              <div className="p-4 text-sm text-[#5B625C] sm:p-5">{featureName}</div>
+              <div className="py-4 pr-4 text-sm leading-6 text-[#66655E] sm:py-5">
+                {featureName}
+              </div>
 
-              <div className="border-l border-[#E3E3DD] p-4 sm:p-5">
+              <div className="border-l border-[#DCD9D0] px-4 py-4 sm:px-5 sm:py-5">
                 <FeatureValue value={nextcvValue} />
               </div>
 
-              <div className="border-l border-[#E3E3DD] p-4 sm:p-5">
+              <div className="border-l border-[#DCD9D0] px-4 py-4 sm:px-5 sm:py-5">
                 <FeatureValue value={competitorValue} />
               </div>
             </div>
@@ -166,42 +174,40 @@ function ComparisonTable({ page }) {
 }
 
 // ---------------------------------------------------------
-// PRICING TABLE
+// PRICING COMPARISON
 // ---------------------------------------------------------
 
 function PricingComparison({ page }) {
   const pricing = page.pricing || {};
 
   return (
-    <div className="grid gap-px overflow-hidden border border-[#E3E3DD] bg-[#E3E3DD] sm:grid-cols-2">
-      {/* NextCV */}
-      <div className="bg-white/70 p-6 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#465B9E]">NextCV</p>
+    <div className="grid gap-x-12 sm:grid-cols-2">
+      <div className="border-t border-[#DCD9D0] py-7 sm:py-8">
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#66655E]">NextCV</p>
 
-        <h3 className="mt-3 font-serif text-2xl">Built for Indian job seekers</h3>
+        <h3 className="mt-3 font-display text-2xl tracking-[-0.03em] sm:text-3xl">
+          Built for Indian job seekers
+        </h3>
 
-        <div className="mt-6 space-y-3 text-sm text-[#5B625C]">
+        <div className="mt-7 space-y-3 text-sm text-[#66655E]">
           <PricingRow label="Free plan" value="Yes" available />
-
           <PricingRow label="Paid plan" value="Yes" available />
-
           <PricingRow label="Recurring subscription" value="No for core resume purchase" />
-
           <PricingRow label="One-time payment" value="Yes" available />
-
           <PricingRow label="Entry pricing" value="From ₹49" available />
         </div>
       </div>
 
-      {/* Competitor */}
-      <div className="bg-[#F8F7F3] p-6 sm:p-8">
-        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#646A64]">
+      <div className="border-t border-[#DCD9D0] py-7 sm:py-8">
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#66655E]">
           {page.competitor}
         </p>
 
-        <h3 className="mt-3 font-serif text-2xl">Current pricing model</h3>
+        <h3 className="mt-3 font-display text-2xl tracking-[-0.03em] sm:text-3xl">
+          Current pricing model
+        </h3>
 
-        <div className="mt-6 space-y-3 text-sm text-[#5B625C]">
+        <div className="mt-7 space-y-3 text-sm text-[#66655E]">
           <PricingRow label="Model" value={pricing.model} />
 
           <PricingRow
@@ -237,12 +243,12 @@ function PricingComparison({ page }) {
 
 function PricingRow({ label, value, available = false }) {
   return (
-    <div className="flex items-start justify-between gap-6 border-b border-[#E3E3DD] pb-3 last:border-0">
+    <div className="flex items-start justify-between gap-6 border-b border-[#DCD9D0] pb-3 last:border-0">
       <span>{label}</span>
 
       <span
         className={
-          available ? "text-right font-medium text-[#344B93]" : "text-right text-[#646A64]"
+          available ? "text-right font-medium text-[#171714]" : "text-right text-[#66655E]"
         }
       >
         {value}
@@ -259,15 +265,13 @@ function SectionHeading({ eyebrow, heading, description }) {
   return (
     <div className="mb-10 max-w-3xl">
       {eyebrow && (
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#465B9E]">
-          {eyebrow}
-        </p>
+        <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#66655E]">{eyebrow}</p>
       )}
 
-      <h2 className="mt-3 font-serif text-3xl tracking-[-0.025em] sm:text-4xl">{heading}</h2>
+      <h2 className="mt-3 font-display text-3xl tracking-[-0.035em] sm:text-4xl">{heading}</h2>
 
       {description && (
-        <p className="mt-4 max-w-2xl text-sm leading-7 text-[#646A64]">{description}</p>
+        <p className="mt-4 max-w-2xl text-sm leading-7 text-[#66655E]">{description}</p>
       )}
     </div>
   );
@@ -279,16 +283,16 @@ function SectionHeading({ eyebrow, heading, description }) {
 
 function ContentSection({ eyebrow = "Comparison", heading, description, bullets = [] }) {
   return (
-    <section className="border-t border-[#E3E3DD] py-16 sm:py-20">
+    <section className="border-t border-[#DCD9D0] py-16 sm:py-20">
       <SectionHeading eyebrow={eyebrow} heading={heading} description={description} />
 
       {bullets.length > 0 && (
-        <div className="grid gap-x-10 gap-y-0 sm:grid-cols-2">
+        <div className="grid gap-x-10 sm:grid-cols-2">
           {bullets.map(item => (
-            <div key={item} className="flex items-start gap-3 border-b border-[#E3E3DD] py-4">
-              <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#465B9E]" />
+            <div key={item} className="flex items-start gap-3 border-b border-[#DCD9D0] py-4">
+              <Check className="mt-1 h-4 w-4 shrink-0 text-[#171714]" />
 
-              <span className="text-sm leading-6 text-[#4F5650]">{item}</span>
+              <span className="text-sm leading-6 text-[#66655E]">{item}</span>
             </div>
           ))}
         </div>
@@ -298,7 +302,7 @@ function ContentSection({ eyebrow = "Comparison", heading, description, bullets 
 }
 
 // ---------------------------------------------------------
-// SECTIONS
+// DYNAMIC CONTENT SECTIONS
 // ---------------------------------------------------------
 
 function ComparisonContent({ page }) {
@@ -309,15 +313,11 @@ function ComparisonContent({ page }) {
       {sections.map((section, index) => {
         const sectionName = typeof section === "string" ? section.toLowerCase() : "";
 
-        // -----------------------------------------------
-        // PRICING
-        // -----------------------------------------------
-
         if (sectionName.includes("pricing")) {
           return (
             <section
               key={`${section}-${index}`}
-              className="border-t border-[#E3E3DD] py-16 sm:py-20"
+              className="border-t border-[#DCD9D0] py-16 sm:py-20"
             >
               <SectionHeading
                 eyebrow="Pricing"
@@ -329,10 +329,6 @@ function ComparisonContent({ page }) {
             </section>
           );
         }
-
-        // -----------------------------------------------
-        // ATS
-        // -----------------------------------------------
 
         if (sectionName.includes("ats") || sectionName.includes("optimization")) {
           return (
@@ -352,17 +348,13 @@ function ComparisonContent({ page }) {
           );
         }
 
-        // -----------------------------------------------
-        // AI
-        // -----------------------------------------------
-
         if (sectionName.includes("ai") || sectionName.includes("writing")) {
           return (
             <ContentSection
               key={`${section}-${index}`}
               eyebrow="AI Resume Tools"
               heading={`AI resume writing: NextCV vs ${page.competitor}`}
-              description={`AI tools can accelerate resume creation, but the final quality depends on the candidate's actual experience, projects, skills and target role.`}
+              description="AI tools can accelerate resume creation, but the final quality depends on the candidate's actual experience, projects, skills and target role."
               bullets={[
                 "AI-generated professional summaries",
                 "AI-assisted bullet points",
@@ -374,10 +366,6 @@ function ComparisonContent({ page }) {
           );
         }
 
-        // -----------------------------------------------
-        // JOB DESCRIPTION
-        // -----------------------------------------------
-
         if (
           sectionName.includes("job description") ||
           sectionName.includes("job matching") ||
@@ -387,8 +375,8 @@ function ComparisonContent({ page }) {
             <ContentSection
               key={`${section}-${index}`}
               eyebrow="Job Matching"
-              heading={`Job-description matching and keywords`}
-              description={`Job-description matching helps identify the skills and keywords that matter for a specific role. This is especially useful when creating multiple versions of a resume for different applications.`}
+              heading="Job-description matching and keywords"
+              description="Job-description matching helps identify the skills and keywords that matter for a specific role. This is especially useful when creating multiple versions of a resume for different applications."
               bullets={[
                 "Job-description analysis",
                 "Keyword gap identification",
@@ -399,10 +387,6 @@ function ComparisonContent({ page }) {
             />
           );
         }
-
-        // -----------------------------------------------
-        // COVER LETTER
-        // -----------------------------------------------
 
         if (sectionName.includes("cover letter")) {
           return (
@@ -421,17 +405,13 @@ function ComparisonContent({ page }) {
           );
         }
 
-        // -----------------------------------------------
-        // TEMPLATES
-        // -----------------------------------------------
-
         if (sectionName.includes("template")) {
           return (
             <ContentSection
               key={`${section}-${index}`}
               eyebrow="Templates"
-              heading={`Resume templates`}
-              description={`Templates should balance visual quality with readability and ATS compatibility. The best template depends on the type of company and role you are applying to.`}
+              heading="Resume templates"
+              description="Templates should balance visual quality with readability and ATS compatibility. The best template depends on the type of company and role you are applying to."
               bullets={[
                 "Professional resume layouts",
                 "ATS-friendly structure",
@@ -443,17 +423,13 @@ function ComparisonContent({ page }) {
           );
         }
 
-        // -----------------------------------------------
-        // SHARING
-        // -----------------------------------------------
-
         if (sectionName.includes("sharing") || sectionName.includes("portfolio")) {
           return (
             <ContentSection
               key={`${section}-${index}`}
               eyebrow="Online Resume"
               heading="Resume sharing and portfolio"
-              description={`A resume does not have to stop at a PDF. Online resume links and portfolios can give recruiters another way to review a candidate's work.`}
+              description="A resume does not have to stop at a PDF. Online resume links and portfolios can give recruiters another way to review a candidate's work."
               bullets={[
                 "Public resume sharing",
                 "Online professional profile",
@@ -465,17 +441,13 @@ function ComparisonContent({ page }) {
           );
         }
 
-        // -----------------------------------------------
-        // JOB SEARCH / TRACKER
-        // -----------------------------------------------
-
         if (sectionName.includes("job search") || sectionName.includes("job tracker")) {
           return (
             <ContentSection
               key={`${section}-${index}`}
               eyebrow="Career Tools"
-              heading={`Career and job-search tools`}
-              description={`Some resume platforms are also career platforms. Compare whether the additional job-search and application-management features are actually useful for your workflow.`}
+              heading="Career and job-search tools"
+              description="Some resume platforms are also career platforms. Compare whether the additional job-search and application-management features are actually useful for your workflow."
               bullets={[
                 "Job-search capabilities",
                 "Application tracking",
@@ -486,17 +458,13 @@ function ComparisonContent({ page }) {
           );
         }
 
-        // -----------------------------------------------
-        // FRESHER
-        // -----------------------------------------------
-
         if (sectionName.includes("fresher") || sectionName.includes("indian")) {
           return (
             <ContentSection
               key={`${section}-${index}`}
               eyebrow="For Indian Freshers"
-              heading={`Which option is better for Indian students and freshers?`}
-              description={`For Indian students and freshers, affordability, ATS compatibility, projects, education, skills and easy resume customization are particularly important.`}
+              heading="Which option is better for Indian students and freshers?"
+              description="For Indian students and freshers, affordability, ATS compatibility, projects, education, skills and easy resume customization are particularly important."
               bullets={[
                 "Student-friendly resume workflow",
                 "Project-focused sections",
@@ -507,10 +475,6 @@ function ComparisonContent({ page }) {
             />
           );
         }
-
-        // -----------------------------------------------
-        // MOBILE
-        // -----------------------------------------------
 
         if (sectionName.includes("mobile")) {
           return (
@@ -528,10 +492,6 @@ function ComparisonContent({ page }) {
           );
         }
 
-        // -----------------------------------------------
-        // INTERVIEW
-        // -----------------------------------------------
-
         if (sectionName.includes("interview")) {
           return (
             <ContentSection
@@ -548,30 +508,22 @@ function ComparisonContent({ page }) {
           );
         }
 
-        // -----------------------------------------------
-        // COMPARISON
-        // -----------------------------------------------
-
         if (sectionName.includes("comparison")) {
           return (
             <section
               key={`${section}-${index}`}
-              className="border-t border-[#E3E3DD] py-16 sm:py-20"
+              className="border-t border-[#DCD9D0] py-16 sm:py-20"
             >
               <SectionHeading
                 eyebrow="Feature Comparison"
                 heading={`NextCV vs ${page.competitor}`}
-                description={`Compare the major resume and career features available on both platforms.`}
+                description="Compare the major resume and career features available on both platforms."
               />
 
               <ComparisonTable page={page} />
             </section>
           );
         }
-
-        // -----------------------------------------------
-        // DEFAULT
-        // -----------------------------------------------
 
         return null;
       })}
@@ -585,43 +537,41 @@ function ComparisonContent({ page }) {
 
 function StrengthsSection({ page }) {
   return (
-    <section className="border-t border-[#E3E3DD] py-16 sm:py-20">
-      <div className="grid gap-12 lg:grid-cols-2">
-        {/* Competitor */}
+    <section className="border-t border-[#DCD9D0] py-16 sm:py-20">
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#646A64]">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#66655E]">
             {page.competitor}
           </p>
 
-          <h2 className="mt-3 font-serif text-3xl tracking-[-0.025em]">
+          <h2 className="mt-3 font-display text-3xl tracking-[-0.035em]">
             Where {page.competitor} is strong
           </h2>
 
-          <div className="mt-7 space-y-0">
+          <div className="mt-7">
             {(page.competitorStrengths || []).map(item => (
-              <div key={item} className="flex items-start gap-3 border-b border-[#E3E3DD] py-4">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#646A64]" />
+              <div key={item} className="flex items-start gap-3 border-b border-[#DCD9D0] py-4">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-[#66655E]" />
 
-                <span className="text-sm leading-6 text-[#5B625C]">{item}</span>
+                <span className="text-sm leading-6 text-[#66655E]">{item}</span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* NextCV */}
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#465B9E]">NextCV</p>
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#66655E]">NextCV</p>
 
-          <h2 className="mt-3 font-serif text-3xl tracking-[-0.025em]">
+          <h2 className="mt-3 font-display text-3xl tracking-[-0.035em]">
             Where NextCV is different
           </h2>
 
-          <div className="mt-7 space-y-0">
+          <div className="mt-7">
             {(page.nextcvAdvantages || []).map(item => (
-              <div key={item} className="flex items-start gap-3 border-b border-[#E3E3DD] py-4">
-                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#465B9E]" />
+              <div key={item} className="flex items-start gap-3 border-b border-[#DCD9D0] py-4">
+                <Check className="mt-1 h-4 w-4 shrink-0 text-[#171714]" />
 
-                <span className="text-sm leading-6 text-[#4F5650]">{item}</span>
+                <span className="text-sm leading-6 text-[#66655E]">{item}</span>
               </div>
             ))}
           </div>
@@ -637,15 +587,15 @@ function StrengthsSection({ page }) {
 
 function VerdictSection({ page }) {
   return (
-    <section className="border-t border-[#E3E3DD] py-16 sm:py-20">
+    <section className="border-t border-[#DCD9D0] py-16 sm:py-20">
       <SectionHeading
         eyebrow="Our Take"
         heading={`NextCV vs ${page.competitor}: which should you choose?`}
       />
 
-      <div className="border-l-2 border-[#465B9E] pl-6">
-        <p className="max-w-3xl text-base leading-8 text-[#5B625C]">{page.verdict}</p>
-      </div>
+      <p className="max-w-3xl border-l-2 border-[#171714] pl-6 text-base leading-8 text-[#66655E]">
+        {page.verdict}
+      </p>
     </section>
   );
 }
@@ -660,25 +610,33 @@ function FAQSection({ page }) {
   }
 
   return (
-    <section className="border-t border-[#E3E3DD] py-16 sm:py-20">
+    <section className="border-t border-[#DCD9D0] py-16 sm:py-20">
       <SectionHeading
         eyebrow="FAQ"
-        heading={`Frequently asked questions`}
+        heading="Frequently asked questions"
         description={`Common questions about NextCV and ${page.competitor}.`}
       />
 
-      <div className="divide-y divide-[#E3E3DD] border-y border-[#E3E3DD]">
-        {page.faq.map(item => (
-          <details key={item.question} className="group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-medium">
-              <span>{item.question}</span>
+      <div className="border-t border-[#DCD9D0]">
+        {page.faq.map((item, index) => (
+          <details
+            key={item.question}
+            className="group border-b border-[#DCD9D0]"
+            open={index === 0}
+          >
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left marker:hidden [&::-webkit-details-marker]:hidden">
+              <span className="text-base font-medium leading-6 text-[#171714] transition-colors group-hover:text-[#66655E] sm:text-lg">
+                {item.question}
+              </span>
 
-              <span className="shrink-0 text-xl font-normal text-[#465B9E] transition group-open:rotate-45">
-                +
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center text-[#77766E] transition-transform duration-300 group-open:rotate-180">
+                <ChevronDown className="h-5 w-5" />
               </span>
             </summary>
 
-            <p className="max-w-3xl pb-6 text-sm leading-7 text-[#646A64]">{item.answer}</p>
+            <div className="max-w-3xl pb-6 pr-10">
+              <p className="text-sm leading-7 text-[#66655E]">{item.answer}</p>
+            </div>
           </details>
         ))}
       </div>
@@ -692,7 +650,6 @@ function FAQSection({ page }) {
 
 export default async function ComparisonPage({ params }) {
   const { slug } = await params;
-
   const page = getComparisonBySlug(slug);
 
   if (!page) {
@@ -750,41 +707,39 @@ export default async function ComparisonPage({ params }) {
   };
 
   return (
-    <main className="min-h-screen bg-[#F8F7F3] text-[#17201C]">
+    <main className="min-h-screen bg-[#FFFEF9] text-[#171714]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      {/* ------------------------------------------------ */}
-      {/* HERO */}
-      {/* ------------------------------------------------ */}
 
-      <section className="mx-auto max-w-7xl px-6 pb-16 pt-12 sm:px-8 lg:px-12 lg:pb-24 lg:pt-20">
+      {/* HERO */}
+      <section className="mx-auto max-w-7xl px-5 pb-16 pt-12 sm:px-8 lg:px-10 lg:pb-24 lg:pt-20">
         <Link
           href="/resume-builder-comparison"
-          className="inline-flex items-center gap-2 text-sm text-[#646A64] transition hover:text-[#344B93]"
+          className="inline-flex items-center gap-2 text-sm text-[#66655E] transition-colors hover:text-[#171714]"
         >
           <ArrowLeft className="h-4 w-4" />
           All comparisons
         </Link>
 
         <div className="mt-14 max-w-4xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#465B9E]">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#66655E]">
             {page.hero.eyebrow}
           </p>
 
-          <h1 className="mt-5 font-serif text-4xl leading-[1.06] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
+          <h1 className="mt-5 font-display text-4xl leading-[1.06] tracking-[-0.045em] sm:text-5xl lg:text-7xl">
             {page.hero.title}
           </h1>
 
-          <p className="mt-7 max-w-2xl text-base leading-8 text-[#5B625C] sm:text-lg">
+          <p className="mt-7 max-w-2xl text-base leading-8 text-[#66655E] sm:text-lg">
             {page.hero.description}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 bg-[#17201C] px-6 py-3 text-sm font-medium text-white transition hover:bg-[#344B93]"
+              className="inline-flex items-center gap-2 bg-[#171714] px-6 py-3.5 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832]"
             >
               Build Your Resume Free
               <ArrowUpRight className="h-4 w-4" />
@@ -792,7 +747,7 @@ export default async function ComparisonPage({ params }) {
 
             <Link
               href="/pricing"
-              className="inline-flex items-center gap-2 border border-[#DCDDD7] px-6 py-3 text-sm font-medium transition hover:border-[#465B9E]"
+              className="inline-flex items-center gap-2 border border-[#DCD9D0] px-6 py-3.5 text-sm font-medium text-[#171714] transition-colors hover:bg-[#F5F3EC]"
             >
               View NextCV Pricing
             </Link>
@@ -800,14 +755,10 @@ export default async function ComparisonPage({ params }) {
         </div>
       </section>
 
-      {/* ------------------------------------------------ */}
       {/* CONTENT */}
-      {/* ------------------------------------------------ */}
-
-      <section className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
+      <section className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="max-w-6xl">
-          {/* Always show comparison table first */}
-          <section className="border-t border-[#E3E3DD] py-16 sm:py-20">
+          <section className="border-t border-[#DCD9D0] py-16 sm:py-20">
             <SectionHeading
               eyebrow="At a Glance"
               heading={`NextCV vs ${page.competitor}`}
@@ -817,52 +768,48 @@ export default async function ComparisonPage({ params }) {
             <ComparisonTable page={page} />
           </section>
 
-          {/* Dynamic content */}
           <ComparisonContent page={page} />
 
-          {/* Competitor strengths */}
           <StrengthsSection page={page} />
 
-          {/* Verdict */}
           <VerdictSection page={page} />
 
-          {/* FAQ */}
           <FAQSection page={page} />
         </div>
       </section>
 
-      {/* ------------------------------------------------ */}
       {/* CTA */}
-      {/* ------------------------------------------------ */}
+      <section className="mt-10 border-t border-[#DCD9D0]">
+        <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-10">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#66655E]">NextCV</p>
 
-      <section className="mt-10 border-t border-[#E3E3DD]">
-        <div className="mx-auto max-w-7xl px-6 py-20 text-center sm:px-8 lg:px-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#465B9E]">NextCV</p>
+            <h2 className="mx-auto mt-4 max-w-3xl font-display text-4xl leading-tight tracking-[-0.04em] sm:text-5xl">
+              Build your resume
+              <span className="italic text-[#77766E]"> before you pay.</span>
+            </h2>
 
-          <h2 className="mx-auto mt-4 max-w-3xl font-serif text-4xl tracking-[-0.03em] sm:text-5xl">
-            Build your resume before you pay.
-          </h2>
+            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#66655E]">
+              Create, edit and improve your resume with NextCV, then choose the plan that fits your
+              application.
+            </p>
 
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#646A64]">
-            Create, edit and improve your resume with NextCV, then choose the plan that fits your
-            application.
-          </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 bg-[#171714] px-7 py-3.5 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832]"
+              >
+                Create Your Resume
+                <ArrowUpRight className="h-4 w-4" />
+              </Link>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 bg-[#465B9E] px-7 py-3.5 text-sm font-medium text-white transition hover:bg-[#344B93]"
-            >
-              Create Your Resume
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
-
-            <Link
-              href="/resume-builder-comparison"
-              className="inline-flex items-center gap-2 border border-[#DCDDD7] px-7 py-3.5 text-sm font-medium transition hover:border-[#465B9E]"
-            >
-              Compare More Builders
-            </Link>
+              <Link
+                href="/resume-builder-comparison"
+                className="inline-flex items-center gap-2 border border-[#DCD9D0] px-7 py-3.5 text-sm font-medium text-[#171714] transition-colors hover:bg-[#F5F3EC]"
+              >
+                Compare More Builders
+              </Link>
+            </div>
           </div>
         </div>
       </section>

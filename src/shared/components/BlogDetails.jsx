@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useEffect, useState, Suspense } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -24,6 +25,7 @@ import Link from "next/link";
 const estimateReadingTime = text => {
   const wordsPerMinute = 200;
   let wordCount = 0;
+
   if (text) {
     text.forEach(block => {
       if (block.children) {
@@ -35,30 +37,36 @@ const estimateReadingTime = text => {
       }
     });
   }
+
   return Math.max(1, Math.round(wordCount / wordsPerMinute));
 };
 
 const ErrorDisplay = () => (
-  <div className="flex flex-col items-center justify-center py-20 px-4 text-center min-h-[50vh]">
-    <div className="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center mb-6">
-      <LinkIcon className="w-10 h-10 text-red-500" />
+  <div className="flex min-h-[60vh] flex-col items-center justify-center bg-[#FFFEF9] px-5 py-20 text-center">
+    <div className="mb-6 flex h-14 w-14 items-center justify-center border border-[#DCD9D0] text-[#77766E]">
+      <LinkIcon className="h-6 w-6" />
     </div>
-    <h2 className="text-2xl font-bold text-slate-800 mb-2">Unable to load article</h2>
-    <p className="mb-8 text-slate-500 max-w-md">
-      We're having trouble retrieving this content. The article might have been moved or deleted.
+
+    <h2 className="font-display text-3xl tracking-tight text-[#171714]">Unable to load article</h2>
+
+    <p className="mt-4 max-w-md text-sm leading-7 text-[#66655E]">
+      We&apos;re having trouble retrieving this content. The article might have been moved or
+      deleted.
     </p>
-    <div className="flex gap-4">
+
+    <div className="mt-8 flex flex-wrap justify-center gap-5">
       <button
         onClick={() => window.location.reload()}
-        className="px-6 py-2.5 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-all font-medium shadow-lg shadow-indigo-200"
+        className="bg-[#171714] px-6 py-3 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832]"
       >
-        Try Again
+        Try again
       </button>
+
       <Link
         href="/blogs"
-        className="px-6 py-2.5 bg-white text-slate-700 border border-slate-200 rounded-xl hover:bg-slate-50 transition-all font-medium"
+        className="border-b border-[#171714] px-1 py-3 text-sm font-medium text-[#171714] transition-colors hover:text-[#66655E]"
       >
-        Back to Blog
+        Back to journal
       </Link>
     </div>
   </div>
@@ -68,68 +76,93 @@ const ErrorDisplay = () => (
 const ptComponents = {
   types: {
     image: ({ value }) => (
-      <div className="my-10 group">
-        <div className="relative aspect-video w-full overflow-hidden rounded-2xl shadow-lg">
+      <figure className="my-10 sm:my-14">
+        <div className="relative aspect-video w-full overflow-hidden bg-[#F5F3EC]">
           <Image
             src={urlFor(value).width(1200).url()}
             alt={value.alt || "Blog image"}
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="(max-width: 768px) 100vw, 800px"
+            className="object-cover"
           />
         </div>
+
         {value.caption && (
-          <p className="mt-4 text-center text-sm text-slate-500 italic">{value.caption}</p>
+          <figcaption className="mt-4 text-center text-xs leading-6 text-[#77766E]">
+            {value.caption}
+          </figcaption>
         )}
-      </div>
+      </figure>
     ),
   },
+
   block: {
     h2: ({ children = "" }) => {
       const id = String(children[0])?.toLowerCase().replace(/\s+/g, "-") || "";
+
       return (
-        <h2 id={id} className="text-3xl font-bold text-slate-900 mt-16 mb-6 scroll-mt-24">
+        <h2
+          id={id}
+          className="mb-5 mt-14 scroll-mt-24 font-display text-3xl leading-tight tracking-tight text-[#171714] sm:mb-6 sm:mt-16 sm:text-4xl"
+        >
           {children}
         </h2>
       );
     },
+
     h3: ({ children }) => {
       const text = String(children[0] || children);
       const id = text?.toLowerCase()?.replace(/\s+/g, "-");
+
       return (
-        <h3 id={id} className="text-2xl font-bold text-slate-800 mt-12 mb-4 scroll-mt-24">
+        <h3
+          id={id}
+          className="mb-4 mt-10 scroll-mt-24 font-display text-2xl leading-snug tracking-tight text-[#171714] sm:mt-12"
+        >
           {children}
         </h3>
       );
     },
+
     blockquote: ({ children }) => (
-      <blockquote className="my-12 border-l-4 border-indigo-500 bg-linear-to-r from-indigo-50/50 to-transparent p-8 rounded-r-2xl italic text-xl text-slate-700 leading-relaxed shadow-sm">
+      <blockquote className="my-10 border-l-2 border-[#171714] py-2 pl-6 text-xl italic leading-relaxed text-[#4F4E48] sm:my-12 sm:pl-8 sm:text-2xl">
         {children}
       </blockquote>
     ),
+
     normal: ({ children }) => (
-      <p className="text-lg text-slate-600 leading-relaxed mb-6 last:mb-0">{children}</p>
+      <p className="mb-6 text-base leading-8 text-[#55544E] sm:text-[17px] sm:leading-[1.9]">
+        {children}
+      </p>
     ),
   },
+
   list: {
-    bullet: ({ children }) => <ul className="space-y-4 mb-8 list-none">{children}</ul>,
+    bullet: ({ children }) => <ul className="mb-8 space-y-3 pl-0">{children}</ul>,
+
     number: ({ children }) => (
-      <ol className="space-y-4 mb-8 list-decimal list-inside text-lg text-slate-600">{children}</ol>
+      <ol className="mb-8 list-decimal space-y-3 pl-6 text-base leading-8 text-[#55544E] sm:text-[17px]">
+        {children}
+      </ol>
     ),
   },
+
   listItem: ({ children }) => (
-    <li className="flex items-start gap-4 text-lg text-slate-600 mb-2 last:mb-0">
-      <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
+    <li className="flex items-start gap-3 text-base leading-8 text-[#55544E] sm:text-[17px]">
+      <span className="mt-3.25 h-1.5 w-1.5 shrink-0 bg-[#929087]" />
       <span>{children}</span>
     </li>
   ),
+
   marks: {
     link: ({ children, value }) => {
       const rel = !value.href.startsWith("/") ? "noreferrer noopener" : undefined;
+
       return (
         <a
           href={value.href}
           rel={rel}
-          className="text-indigo-600 underline underline-offset-4 decoration-indigo-200 hover:decoration-indigo-600 transition-all font-medium"
+          className="font-medium text-[#171714] underline decoration-[#BDB9AF] underline-offset-4 transition-colors hover:decoration-[#171714]"
         >
           {children}
         </a>
@@ -153,11 +186,16 @@ const BlogDetails = ({ slug, initialData }) => {
   useEffect(() => {
     const handleScroll = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = (window.scrollY / totalHeight) * 100;
-      setScrollProgress(progress);
+
+      const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
+
+      setScrollProgress(Math.min(100, Math.max(0, progress)));
     };
 
+    handleScroll();
+
     window.addEventListener("scroll", handleScroll);
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -173,8 +211,10 @@ const BlogDetails = ({ slug, initialData }) => {
             id: block.children[0]?.text?.toLowerCase().replace(/\s+/g, "-"),
             level: block.style === "h2" ? 2 : 3,
           }));
+
         setToc(headings);
       };
+
       fetchData();
     }
   }, [blog]);
@@ -184,12 +224,14 @@ const BlogDetails = ({ slug, initialData }) => {
       const timer = setTimeout(() => {
         setCopySuccess(false);
       }, 2000);
+
       return () => clearTimeout(timer);
     }
   }, [copySuccess]);
 
   const formattedDate = () => {
     if (!blog?._createdAt) return "";
+
     return new Date(blog._createdAt).toLocaleDateString("en-US", {
       year: "numeric",
       month: "long",
@@ -199,34 +241,45 @@ const BlogDetails = ({ slug, initialData }) => {
 
   const readingTime = () => {
     if (!blog) return "0";
+
     if (typeof blog.estimatedReadTime === "number" && blog.estimatedReadTime > 0) {
       return Math.max(1, Math.round(blog.estimatedReadTime));
     }
+
     return Math.max(1, Math.round(estimateReadingTime(blog.body)));
   };
 
   const handleShare = platform => {
     const currentUrl = window.location.href;
-    const title = blog?.title || "Great logistics article";
+    const title = blog?.title || "Great resume article";
     const hashtags = "resume";
     let shareUrl;
 
     switch (platform) {
       case "twitter":
-        shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(title)}&hashtags=${encodeURIComponent(hashtags)}`;
+        shareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(
+          currentUrl
+        )}&text=${encodeURIComponent(title)}&hashtags=${encodeURIComponent(hashtags)}`;
         break;
+
       case "linkedin":
-        shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}`;
+        shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(
+          currentUrl
+        )}`;
         break;
+
       case "facebook":
         shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`;
         break;
+
       case "copy":
         navigator.clipboard.writeText(currentUrl).then(() => setCopySuccess(true));
         return;
+
       default:
         return;
     }
+
     window.open(shareUrl, "_blank", "width=600,height=450");
   };
 
@@ -234,75 +287,85 @@ const BlogDetails = ({ slug, initialData }) => {
   if (error || !blog) return <ErrorDisplay />;
 
   return (
-    <div className="bg-white min-h-screen selection:bg-indigo-100 selection:text-indigo-900">
-      {/* Scroll Progress Bar */}
-      <div className="fixed top-0 left-0 w-full h-1.5 z-50 overflow-hidden bg-slate-50">
+    <div className="min-h-screen bg-[#FFFEF9] text-[#171714] selection:bg-[#EAE7DE] selection:text-[#171714]">
+      {/* Reading progress */}
+      <div className="fixed left-0 top-0 z-50 h-0.5 w-full bg-[#EAE8E0]">
         <div
-          className="h-full bg-indigo-600 transition-all duration-300 ease-out shadow-[0_0_10px_rgba(79,70,229,0.5)]"
+          className="h-full bg-[#171714] transition-[width] duration-150"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-24">
-        {/* Navigation Breadcrumb & Back */}
-        <div className="flex items-center gap-4 mb-12">
+      <div className="mx-auto max-w-7xl px-5 pb-20 pt-8 sm:px-8 lg:px-10 lg:pt-12">
+        {/* Back navigation */}
+        <div className="mb-10 sm:mb-14">
           <button
             onClick={() => router.back()}
-            className="flex items-center gap-2 text-slate-500 hover:text-indigo-600 transition-all group"
+            className="group inline-flex items-center gap-3 text-sm text-[#77766E] transition-colors hover:text-[#171714]"
           >
-            <div className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center group-hover:bg-indigo-50 group-hover:border-indigo-100 transition-all">
-              <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-            </div>
-            <span className="font-medium">Back to Articles</span>
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+            Back to articles
           </button>
         </div>
 
-        {/* Hero Section */}
-        <div className="mb-16">
-          <div className="flex flex-wrap items-center gap-3 mb-6">
-            <span className="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-bold uppercase tracking-wider">
-              Career Advice
+        {/* Article header */}
+        <header className="mb-12 max-w-5xl sm:mb-16">
+          <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-3 text-xs text-[#77766E]">
+            <span className="uppercase tracking-[0.15em]">
+              {blog.categories?.[0]?.title || "Career advice"}
             </span>
-            <span className="text-slate-300">•</span>
-            <div className="flex items-center gap-4 text-sm text-slate-500">
-              <span className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4" /> {formattedDate()}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <Clock className="w-4 h-4" /> {readingTime()} min read
-              </span>
-            </div>
+
+            <span className="h-px w-5 bg-[#DCD9D0]" />
+
+            <span className="inline-flex items-center gap-2">
+              <Calendar className="h-3.5 w-3.5" />
+              {formattedDate()}
+            </span>
+
+            <span className="h-px w-5 bg-[#DCD9D0]" />
+
+            <span className="inline-flex items-center gap-2">
+              <Clock className="h-3.5 w-3.5" />
+              {readingTime()} min read
+            </span>
           </div>
 
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 mb-10 leading-[1.1] tracking-tight">
+          <h1 className="font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl lg:text-7xl">
             {blog.title}
           </h1>
 
-          <div className="relative w-full min-h-100 md:min-h-125 rounded-3xl overflow-hidden shadow-2xl shadow-indigo-100 mb-16 group">
-            {blog.mainImage && (
-              <Image
-                src={urlFor(blog.mainImage).width(1600).format("webp").auto("format").url()}
-                alt={blog.title}
-                fill
-                className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                sizes="(max-width: 1280px) 100vw, 1280px"
-                priority
-                unoptimized={true}
-              />
-            )}
-            <div className="absolute inset-0 bg-linear-to-t from-black/20 via-transparent to-transparent opacity-30" />
-          </div>
-        </div>
+          {blog.excerpt && (
+            <p className="mt-7 max-w-3xl text-base leading-7 text-[#66655E] sm:text-lg sm:leading-8">
+              {blog.excerpt}
+            </p>
+          )}
+        </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-          {/* Main Content Column */}
-          <main className="lg:col-span-8">
-            <article className="prose prose-indigo prose-lg max-w-none">
+        {/* Hero image */}
+        {blog.mainImage && (
+          <div className="relative mb-16 aspect-video w-full overflow-hidden bg-[#F5F3EC] sm:mb-20">
+            <Image
+              src={urlFor(blog.mainImage).width(1600).format("webp").auto("format").url()}
+              alt={blog.title}
+              fill
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="object-cover object-center"
+              priority
+              unoptimized={true}
+            />
+          </div>
+        )}
+
+        {/* Article and sidebar */}
+        <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+          {/* Main article */}
+          <main className="min-w-0 lg:col-span-8">
+            <article className="max-w-3xl">
               <Suspense
                 fallback={
                   <div className="animate-pulse space-y-8">
-                    <div className="h-6 bg-slate-100 rounded w-3/4"></div>
-                    <div className="h-40 bg-slate-100 rounded"></div>
+                    <div className="h-5 w-3/4 bg-[#F0EEE7]" />
+                    <div className="h-40 w-full bg-[#F0EEE7]" />
                   </div>
                 }
               >
@@ -310,64 +373,73 @@ const BlogDetails = ({ slug, initialData }) => {
               </Suspense>
             </article>
 
-            {/* Content Footer / Social Interaction */}
-            <div className="mt-20 pt-12 border-t border-slate-100">
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-8">
-                <div className="flex items-center gap-3">
-                  <span className="text-slate-500 font-medium">Share this article:</span>
-                  <div className="flex gap-2">
+            {/* Article sharing */}
+            <div className="mt-16 border-t border-[#DCD9D0] pt-7 sm:mt-20 sm:pt-8">
+              <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-wrap items-center gap-4">
+                  <span className="text-sm text-[#77766E]">Share this article</span>
+
+                  <div className="flex items-center gap-4">
                     <button
                       onClick={() => handleShare("twitter")}
-                      className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-50 hover:text-sky-500 transition-all"
+                      aria-label="Share on Twitter"
+                      className="text-[#77766E] transition-colors hover:text-[#171714]"
                     >
-                      <Twitter className="w-5 h-5" />
+                      <Twitter className="h-4 w-4" />
                     </button>
+
                     <button
                       onClick={() => handleShare("linkedin")}
-                      className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-50 hover:text-blue-700 transition-all"
+                      aria-label="Share on LinkedIn"
+                      className="text-[#77766E] transition-colors hover:text-[#171714]"
                     >
-                      <Linkedin className="w-5 h-5" />
+                      <Linkedin className="h-4 w-4" />
                     </button>
+
                     <button
                       onClick={() => handleShare("copy")}
-                      className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center hover:bg-slate-50 hover:text-green-600 transition-all relative"
+                      aria-label="Copy article link"
+                      className="inline-flex items-center gap-2 text-[#77766E] transition-colors hover:text-[#171714]"
                     >
                       {copySuccess ? (
-                        <Check className="w-5 h-5" />
+                        <Check className="h-4 w-4" />
                       ) : (
-                        <LinkIcon className="w-5 h-5" />
+                        <LinkIcon className="h-4 w-4" />
                       )}
+
+                      {copySuccess && <span className="text-xs">Copied</span>}
                     </button>
                   </div>
                 </div>
 
                 <button
                   onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-                  className="flex items-center gap-2 px-6 py-3 bg-slate-50 hover:bg-slate-100 text-slate-700 rounded-xl transition-all font-semibold"
+                  className="inline-flex items-center gap-2 self-start text-sm text-[#77766E] transition-colors hover:text-[#171714] sm:self-auto"
                 >
-                  <ArrowUp className="w-5 h-5" /> Back to Top
+                  <ArrowUp className="h-4 w-4" />
+                  Back to top
                 </button>
               </div>
             </div>
           </main>
 
-          {/* Sticky Sidebar */}
-          <aside className="lg:col-span-4">
-            <div className="sticky top-24 space-y-12">
-              {/* Table of Contents */}
+          {/* Sidebar */}
+          <aside className="min-w-0 lg:col-span-4">
+            <div className="space-y-12 lg:sticky lg:top-24">
+              {/* Table of contents */}
               {toc.length > 0 && (
-                <div className="p-8 bg-slate-50 rounded-3xl border border-slate-100">
-                  <h4 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
-                    <div className="w-1 h-6 bg-indigo-600 rounded-full" />
-                    Table of Contents
-                  </h4>
+                <div className="border-t border-[#DCD9D0] pt-6">
+                  <h2 className="mb-6 text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+                    In this article
+                  </h2>
+
                   <nav className="space-y-4">
                     {toc.map((heading, index) => (
                       <a
                         key={index}
                         href={`#${heading.id}`}
-                        className={`block text-sm transition-all hover:text-indigo-600 ${
-                          heading.level === 3 ? "ml-4 text-slate-500" : "font-medium text-slate-700"
+                        className={`block text-sm leading-6 transition-colors hover:text-[#171714] ${
+                          heading.level === 3 ? "pl-4 text-[#77766E]" : "text-[#4F4E48]"
                         }`}
                       >
                         {heading.text}
@@ -377,10 +449,14 @@ const BlogDetails = ({ slug, initialData }) => {
                 </div>
               )}
 
-              {/* Author Card */}
-              <div className="p-8 bg-indigo-600 rounded-3xl text-white shadow-xl shadow-indigo-100">
-                <div className="flex items-center gap-4 mb-6">
-                  <div className="relative w-16 h-16 rounded-2xl overflow-hidden ring-4 ring-indigo-500/30">
+              {/* Author */}
+              <div className="border-t border-[#DCD9D0] pt-6">
+                <h2 className="mb-6 text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+                  Written by
+                </h2>
+
+                <div className="flex items-center gap-4">
+                  <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full bg-[#F0EEE7]">
                     {blog.author?.image ? (
                       <Image
                         src={urlFor(blog.author.image)
@@ -388,99 +464,134 @@ const BlogDetails = ({ slug, initialData }) => {
                           .format("webp")
                           .auto("format")
                           .url()}
-                        alt={blog.author.name}
+                        alt={blog.author.name || "Article author"}
                         fill
+                        sizes="56px"
                         className="object-cover"
                         unoptimized={true}
                       />
                     ) : (
-                      <div className="w-full h-full bg-white/20 flex items-center justify-center">
-                        <User className="w-8 h-8 text-white" />
-                      </div>
+                      <User className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 text-[#929087]" />
                     )}
                   </div>
+
                   <div>
-                    <h4 className="text-lg font-bold leading-tight">
+                    <h3 className="font-medium text-[#171714]">
                       {blog.author?.name || "NextCV Team"}
-                    </h4>
-                    <p className="text-indigo-200 text-sm">Author</p>
+                    </h3>
+
+                    <p className="mt-1 text-xs text-[#77766E]">NextCV Journal</p>
                   </div>
                 </div>
+
                 {blog.author?.bio && (
-                  <p className="text-white/80 leading-relaxed text-sm mb-6">{blog.author.bio}</p>
+                  <p className="mt-5 text-sm leading-7 text-[#66655E]">{blog.author.bio}</p>
                 )}
+
                 <Link
                   href="/blogs"
-                  className="flex items-center justify-center gap-2 w-full py-3 bg-white text-indigo-600 rounded-xl font-bold hover:bg-slate-50 transition-all text-sm"
+                  className="mt-6 inline-flex items-center gap-2 border-b border-[#171714] pb-1 text-sm font-medium text-[#171714] transition-colors hover:text-[#66655E]"
                 >
-                  View All Posts <ChevronRight className="w-4 h-4" />
+                  View all articles
+                  <ChevronRight className="h-4 w-4" />
                 </Link>
               </div>
 
-              {/* Newsletter or CTA (Optional) */}
-              <div className="p-8 rounded-3xl border-2 border-dashed border-slate-200 text-center">
-                <h4 className="font-bold text-slate-900 mb-2">Build Your Expert Resume</h4>
-                <p className="text-sm text-slate-500 mb-6">
-                  Create a professional resume in minutes with our AI-powered builder.
+              {/* Resume builder CTA */}
+              <div className="border-t border-[#DCD9D0] pt-6">
+                <p className="mb-3 text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+                  Ready for your next step?
                 </p>
+
+                <h2 className="font-display text-2xl leading-snug tracking-tight text-[#171714]">
+                  Turn your experience into a clear resume.
+                </h2>
+
+                <p className="mt-4 text-sm leading-6 text-[#66655E]">
+                  Build your resume for free, then choose a one-time download when you&apos;re
+                  ready.
+                </p>
+
                 <Link
                   href="/"
-                  className="block w-full py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition-all"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 bg-[#171714] px-5 py-3.5 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832]"
                 >
-                  Get Started Free
+                  Build your resume
+                  <ChevronRight className="h-4 w-4" />
                 </Link>
+
+                <p className="mt-3 text-center text-xs text-[#77766E]">
+                  Free to build · One-time payment · No subscription
+                </p>
               </div>
             </div>
           </aside>
         </div>
 
-        {/* Related Posts Section */}
+        {/* Related articles */}
         {relatedPosts.length > 0 && (
-          <section className="mt-32 pt-24 border-t border-slate-100">
-            <div className="flex items-end justify-between mb-12">
+          <section className="mt-20 border-t border-[#DCD9D0] pt-12 sm:mt-28 sm:pt-16">
+            <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 className="text-3xl font-bold text-slate-900 mb-4">You might also like</h2>
-                <p className="text-slate-500">More insights and career tips from our experts.</p>
+                <p className="mb-4 text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+                  Keep reading
+                </p>
+
+                <h2 className="font-display text-3xl leading-tight tracking-tight sm:text-4xl">
+                  More from the journal
+                </h2>
               </div>
+
               <Link
                 href="/blogs"
-                className="hidden sm:flex items-center gap-2 text-indigo-600 font-bold hover:gap-3 transition-all"
+                className="hidden items-center gap-2 text-sm font-medium text-[#171714] transition-colors hover:text-[#66655E] sm:inline-flex"
               >
-                Read all posts <ChevronRight className="w-5 h-5" />
+                All articles
+                <ChevronRight className="h-4 w-4" />
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 gap-x-8 md:grid-cols-3">
               {relatedPosts.map(post => (
                 <Link
                   key={post.slug.current}
                   href={`/blogs/${post.slug.current}`}
-                  className="group flex flex-col"
+                  className="group border-t border-[#DCD9D0] py-7"
                 >
-                  <div className="relative aspect-video rounded-2xl overflow-hidden mb-6">
+                  <div className="relative mb-5 aspect-16/10 overflow-hidden bg-[#F5F3EC]">
                     {post.mainImage && (
                       <Image
                         src={urlFor(post.mainImage).width(600).format("webp").auto("format").url()}
                         alt={post.title}
                         fill
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                         unoptimized={true}
                       />
                     )}
                   </div>
-                  <div className="flex items-center gap-3 text-xs text-slate-400 mb-3 font-semibold uppercase tracking-wider">
+
+                  <div className="mb-4 flex flex-wrap items-center gap-3 text-xs text-[#77766E]">
                     <span>
                       {new Date(post._createdAt).toLocaleDateString("en-US", {
                         month: "short",
                         day: "numeric",
                       })}
                     </span>
-                    <span className="w-1 h-1 bg-slate-300 rounded-full" />
-                    <span>{post.author?.name}</span>
+
+                    <span className="h-1 w-1 rounded-full bg-[#BDB9AF]" />
+
+                    <span>{post.author?.name || "NextCV Team"}</span>
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug">
+
+                  <h3 className="font-display text-2xl leading-snug tracking-tight transition-colors group-hover:text-[#66655E]">
                     {post.title}
                   </h3>
+
+                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#171714]">
+                    Read article
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
                 </Link>
               ))}
             </div>

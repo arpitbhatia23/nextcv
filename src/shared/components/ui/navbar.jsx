@@ -2,11 +2,11 @@
 
 import { ArrowLeft, Menu, X } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Button } from "./button";
 import BuildButton from "@/shared/components/landing/BuildButton";
+import Logo2 from "../Logo2";
 
 const links = [
   { label: "Product", href: "/product" },
@@ -48,17 +48,9 @@ export default function Nav() {
             <Link
               href="/"
               aria-label="NextCV home"
-              className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+              className="shrink-0 text-lg font-semibold leading-none text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
             >
-              <Image
-                src="/logos/nextcvlogo.png"
-                alt="NextCV"
-                width={120}
-                height={48}
-                priority
-                unoptimized
-                className="h-10 w-24 object-contain"
-              />
+              <Logo2 />
             </Link>
             <div className="hidden items-center gap-6 md:flex">
               {links.map(link => (

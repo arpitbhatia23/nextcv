@@ -3,9 +3,9 @@ import { Footer } from "@/shared/components/footer/Footer";
 
 export const metadata = {
   metadataBase: new URL("https://www.nextcv.in"),
-  title: "Build an ATS-ready resume that actually represents your skills.",
+  title: "AI ATS Resume Builder for India | NextCV",
   description:
-    "Create a professional resume for Indian fresher and entry-level jobs. Improve your project descriptions, match your resume to job requirements, and download a polished PDF. Start free. Pay once.",
+    "Create an ATS-friendly resume with AI writing, modern templates and job-description matching. Build free, then download for a one-time price starting at ₹49.",
 
   applicationName: "NextCV",
   authors: [{ name: "NextCV" }],
@@ -19,9 +19,9 @@ export const metadata = {
   },
 
   openGraph: {
-    title: "AI Resume Builder for Freshers & Professionals | NextCV",
+    title: "AI ATS Resume Builder for India | NextCV",
     description:
-      "Build an ATS-friendly resume with AI. Match your resume to a job description, find missing skills, and create a tailored cover letter. Free to build, with one-time pricing.",
+      "Create an ATS-friendly resume with AI writing, modern templates and job-description matching. Build free, then download for a one-time price starting at ₹49.",
     url: "https://www.nextcv.in/",
     siteName: "NextCV",
     locale: "en_IN",
@@ -30,9 +30,9 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "AI Resume Builder for Freshers & Professionals | NextCV",
+    title: "AI ATS Resume Builder for India | NextCV",
     description:
-      "Build an ATS-friendly resume with AI. Match your resume to a job description, find missing skills, and create a tailored cover letter. Free to build, with one-time pricing.",
+      "Create an ATS-friendly resume with AI writing, modern templates and job-description matching. Build free, then download for a one-time price starting at ₹49.",
     creator: "@aurpitaurpit",
   },
 };
@@ -65,6 +65,15 @@ export default function LandingLayout({ children }) {
               applicationCategory: "Productivity",
               url: "https://www.nextcv.in",
               screenshot: "https://www.nextcv.in/opengraph-image.png",
+              softwareVersion: "1.0.0",
+              offers: {
+                "@type": "Offer",
+                url: "https://www.nextcv.in/pricing",
+                priceCurrency: "INR",
+                price: "49",
+                itemCondition: "https://schema.org/NewCondition",
+                availability: "https://schema.org/InStock",
+              },
             }),
           }}
         />

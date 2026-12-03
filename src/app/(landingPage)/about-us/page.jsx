@@ -19,9 +19,9 @@ import {
 import { createSeoMetadata } from "@/shared/utils/seo";
 
 export const metadata = createSeoMetadata({
-  title: "About NextCV: India's ₹49 AI Resume Builder & Story | NextCV",
+  title: "About NextCV: India's AI Resume Builder | NextCV",
   description:
-    "Meet NextCV—built in India to replace ₹2,000/mo resume traps with ₹49 one-time ATS resumes, free AI ATS scoring, cover letters & portfolio sites.",
+    "Learn why NextCV was built in India: an accessible resume builder with free resume editing and ATS checks, one-time download plans, cover letters, and portfolio tools.",
   path: "/about-us",
   keywords: [
     "about nextcv",
@@ -29,48 +29,66 @@ export const metadata = createSeoMetadata({
     "nextcv founders",
     "ai resume builder india",
     "resume builder for freshers india",
-    "49 rs resume builder",
+    "affordable resume builder",
   ],
 });
 
-export const revalidate = 86400; // 1 day
+export const revalidate = 86400;
 
 const ecosystemTools = [
   {
     icon: FileText,
     title: "AI Resume Builder",
-    desc: "Draft STAR-format bullets with Gemini AI and export ATS-friendly PDFs from ₹49 via UPI.",
+    desc: "Draft and refine resume summaries and experience bullets with AI assistance, then export a resume PDF.",
     href: "/ai-resume-builder",
   },
   {
     icon: FileSearch,
     title: "Free ATS Resume Checker",
-    desc: "Scan your resume against any job description for free to fix missing keywords and parser gaps.",
+    desc: "Review your resume against a job description to identify potential keyword and formatting gaps.",
     href: "/ats-resume-checker",
   },
   {
     icon: Mail,
     title: "AI Cover Letter Generator",
-    desc: "Turn your resume and target job posting into a tailored cover letter for ₹79 one-time.",
+    desc: "Create a cover letter draft based on your resume and the role you want to apply for.",
     href: "/ai-cover-letter-generator",
   },
   {
     icon: Share2,
     title: "Shareable Web Resume",
-    desc: "Get a permanent public link (/r/yourname) to share effortlessly on LinkedIn and WhatsApp.",
+    desc: "Create a public resume link to share with recruiters, hiring teams, and your professional network.",
     href: "/shareable-resume",
   },
   {
     icon: Globe,
-    title: "1-Click Portfolio Website",
-    desc: "Convert your structured resume into a clean personal portfolio site (/p/yourname) in seconds.",
+    title: "Portfolio Website",
+    desc: "Turn your resume details into a personal portfolio page to showcase your work and experience.",
     href: "/resume-to-portfolio",
   },
   {
     icon: Sparkles,
-    title: "ATS Resume Templates",
-    desc: "Browse single-column and modern layouts tuned for Indian freshers, IT roles, and MNCs.",
+    title: "Resume Templates",
+    desc: "Explore clean resume layouts for students, freshers, and working professionals.",
     href: "/templates",
+  },
+];
+
+const missionValues = [
+  {
+    icon: Zap,
+    title: "Useful AI assistance",
+    desc: "Get help drafting summaries and experience bullets, then review and edit the content so it reflects your actual work.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Readable resume structure",
+    desc: "Create clean, structured resumes designed to be easy for recruiters to scan and compatible with common parsing workflows.",
+  },
+  {
+    icon: Heart,
+    title: "Transparent pricing",
+    desc: "Build and edit for free. Choose a one-time download plan when you are ready, without a recurring subscription.",
   },
 ];
 
@@ -84,7 +102,7 @@ export default function AboutPage() {
         name: "About NextCV",
         url: "https://www.nextcv.in/about-us",
         description:
-          "Meet NextCV—built in India to replace ₹2,000/mo resume traps with ₹49 one-time ATS resumes, free AI ATS scoring, cover letters & portfolio sites.",
+          "Learn about NextCV, an India-built resume and career platform with AI writing assistance, resume checking, cover letters, and portfolio tools.",
         inLanguage: "en-IN",
         isPartOf: {
           "@type": "WebSite",
@@ -102,10 +120,10 @@ export default function AboutPage() {
         url: "https://www.nextcv.in",
         logo: "https://www.nextcv.in/logo.png",
         description:
-          "Indian AI career platform offering ATS-friendly resume building from ₹49 one-time via UPI, free AI ATS checking, cover letters, shareable resume links, and 1-click portfolio websites.",
+          "An Indian resume and career platform offering AI resume writing assistance, resume checking, cover letters, shareable resumes, and portfolio websites.",
         areaServed: "IN",
         knowsAbout: [
-          "ATS Resume Formatting",
+          "Resume Formatting",
           "AI Resume Building",
           "Indian Campus Placements",
           "Career Portfolio Websites",
@@ -152,328 +170,351 @@ export default function AboutPage() {
           __html: JSON.stringify(jsonLdSchema).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900 relative overflow-hidden">
-        {/* Background Ambient Glows */}
-        <div className="pointer-events-none absolute inset-0 z-0">
-          <div className="absolute left-[28%] -top-20 h-112.5 w-150 bg-indigo-100 opacity-50 blur-[100px]" />
-          <div className="absolute right-0 top-60 h-100 w-125 bg-indigo-100 opacity-50 blur-[110px]" />
-        </div>
 
-        {/* Hero Section */}
-        <section className="relative pt-32 pb-16 px-6 max-w-7xl mx-auto z-10">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#f2f3ff] border border-[#e4e7ff] text-[#3730d8] text-xs sm:text-sm font-semibold">
-              <Users className="w-4 h-4 text-indigo-600" />
-              Built by Students, For Indian Job Seekers
+      <div className="relative min-h-screen overflow-hidden bg-[#FFFEF9] font-sans text-[#171714] selection:bg-[#EAE8E0] selection:text-[#171714]">
+        {/* Hero */}
+        <section className="mx-auto max-w-7xl px-5 pb-14 pt-28 sm:px-8 sm:pb-20 sm:pt-36 lg:px-10">
+          <div className="max-w-4xl">
+            <div className="mb-7 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+              <Users className="h-4 w-4" />
+              Built in India, for job seekers
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071644] tracking-tight leading-[1.15]">
-              We make professional ATS resumes{" "}
-              <span className="block bg-linear-to-r from-indigo-600 to-indigo-700 bg-clip-text text-transparent">
-                affordable for everyone.
-              </span>
+            <h1 className="font-display text-4xl font-normal leading-[1.08] tracking-tight text-[#171714] sm:text-6xl lg:text-7xl">
+              Professional resumes
+              <br />
+              <span className="italic">should be accessible.</span>
             </h1>
 
-            <p className="text-sm sm:text-base text-[#365184] max-w-2xl mx-auto leading-relaxed">
-              NextCV is India&apos;s accessible{" "}
-              <span className="font-semibold text-slate-900">AI Career Platform</span>. Built to
-              replace expensive ₹2,000/month subscriptions with transparent one-time UPI plans
-              ranging from <span className="font-bold text-indigo-600">₹49 to ₹399</span> per resume
-              depending on template.
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-[#66655E] sm:text-xl sm:leading-9">
+              NextCV is an AI-assisted resume and career platform built to help Indian students and
+              professionals prepare clearer job applications without expensive recurring plans.
             </p>
 
-            <div className="pt-2 flex flex-wrap justify-center gap-4">
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
                 href="/ai-resume-builder"
-                className="px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-600/20 hover:scale-[1.02] transition-all flex items-center gap-2"
+                className="inline-flex items-center justify-center gap-3 bg-[#171714] px-7 py-3.5 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832]"
               >
-                Build Your Resume Now <ArrowRight className="w-4 h-4" />
+                Build your resume
+                <ArrowRight className="h-4 w-4" />
               </Link>
+
               <Link
                 href="/pricing"
-                className="px-8 py-3.5 bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100 transition-all"
+                className="inline-flex items-center justify-center gap-3 border border-[#DCD9D0] px-7 py-3.5 text-sm font-medium text-[#171714] transition-colors hover:bg-[#F5F3EC]"
               >
-                View Transparent Pricing
+                View pricing
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
 
-          <div className="mx-auto mt-12 flex max-w-5xl flex-wrap items-center justify-center gap-x-8 gap-y-3 border-y border-border py-5 text-sm text-muted-foreground">
-            <span>Build, edit &amp; ATS-scan for free</span>
-            <span aria-hidden="true" className="text-border-strong">
-              ·
-            </span>
-            <span>₹49–₹399 one-time download plans via UPI</span>
-            <span aria-hidden="true" className="text-border-strong">
-              ·
-            </span>
-            <span>Zero recurring subscriptions</span>
-          </div>
-        </section>
+          {/* Product principles */}
+          <div className="mt-14 grid gap-4 border-y border-[#DCD9D0] py-5 sm:grid-cols-3 sm:gap-8">
+            <div>
+              <p className="text-sm font-medium text-[#171714]">Free to build and edit</p>
+              <p className="mt-1 text-xs leading-5 text-[#77766E]">
+                Work on your resume before choosing a download plan.
+              </p>
+            </div>
 
-        {/* Story Section */}
-        <section className="py-20 px-6 max-w-7xl mx-auto z-10 relative">
-          <div className="bg-slate-50 p-8 md:p-14 border border-slate-200 shadow-sm relative overflow-hidden">
-            <div className="grid md:grid-cols-2 gap-12 items-center relative z-10">
-              <div className="space-y-6">
-                <div className="inline-flex items-center gap-2 text-indigo-600 text-sm font-semibold">
-                  <Sparkles className="w-4 h-4 text-indigo-600" /> The NextCV Story
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#071644]">
-                  Why We Built NextCV
-                </h2>
-                <div className="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-                  <p>
-                    We started as BCA students in India who experienced the frustrating job hunt
-                    firsthand: foreign resume builders let you spend an hour typing, only to lock
-                    your PDF behind a $24/month credit card subscription.
-                  </p>
-                  <p>
-                    We believed Indian students and job seekers deserved better: an intelligent,{" "}
-                    <span className="font-semibold text-slate-900">
-                      ATS-verified resume builder
-                    </span>{" "}
-                    with native UPI checkout for the price of a coffee.
-                  </p>
-                  <p>
-                    That promise birthed NextCV: Gemini AI writing assistance, free AI ATS score
-                    checking, shareable web resumes, and 1-click portfolios—with one-time PDF plans
-                    starting from{" "}
-                    <span className="font-bold text-indigo-600">₹49 up to ₹399</span> depending on
-                    the template selected.
-                  </p>
-                </div>
-              </div>
+            <div>
+              <p className="text-sm font-medium text-[#171714]">One-time download plans</p>
+              <p className="mt-1 text-xs leading-5 text-[#77766E]">
+                Plans range from ₹49 to ₹399, depending on the template.
+              </p>
+            </div>
 
-              {/* Visual Comparison Card */}
-              <div className="bg-white border border-slate-200 p-6 sm:p-8 space-y-6 shadow-sm">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-4">
-                  <span className="text-xs uppercase tracking-wider font-semibold text-slate-500">
-                    NextCV plan model
-                  </span>
-                  <span className="px-2.5 py-1 bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-100">
-                    Pay Per Resume
-                  </span>
-                </div>
-
-                <div className="space-y-4">
-                  <div className="flex justify-between items-center p-3 bg-slate-50 border border-slate-200">
-                    <span className="text-sm font-medium text-slate-600">
-                      Build, edit &amp; ATS check
-                    </span>
-                    <span className="text-sm font-semibold text-primary">Free</span>
-                  </div>
-
-                  <div className="flex justify-between items-center p-4 bg-indigo-50 border border-indigo-200 shadow-xs">
-                    <div className="flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-indigo-600" />
-                      <span className="text-sm font-bold text-[#071644]">Download plans</span>
-                    </div>
-                    <span className="text-base font-extrabold text-indigo-600">
-                      ₹49 – ₹399 once
-                    </span>
-                  </div>
-                </div>
-
-                <ul className="space-y-2.5 text-xs sm:text-sm text-slate-600 pt-2">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Unlimited edits &amp; AI bullet regenerations for your template</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Native Google Pay, PhonePe, Paytm UPI &amp; RuPay support</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Zero automatic auto-renewals or credit card traps</span>
-                  </li>
-                </ul>
-              </div>
+            <div>
+              <p className="text-sm font-medium text-[#171714]">No recurring subscription</p>
+              <p className="mt-1 text-xs leading-5 text-[#77766E]">
+                Pay once for the selected download plan.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* Mission Values */}
-        <section className="py-16 px-6 max-w-7xl mx-auto z-10 relative">
-          <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#071644]">Our Core Mission</h2>
-            <p className="text-slate-600 text-sm sm:text-base">
-              Democratizing career opportunities across India by placing world-class AI career
-              tools in the hands of every student and professional.
-            </p>
-          </div>
+        {/* Story */}
+        <section className="border-t border-[#DCD9D0]">
+          <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-20 lg:px-10">
+            <div>
+              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+                The NextCV story
+              </p>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {[
-              {
-                icon: <Zap className="w-6 h-6 text-indigo-600" />,
-                bg: "bg-indigo-50 border-indigo-100",
-                title: "AI writing assistance",
-                desc: "Draft professional summaries and quantified STAR experience bullets with Gemini AI, then review and refine every line.",
-              },
-              {
-                icon: <ShieldCheck className="w-6 h-6 text-emerald-600" />,
-                bg: "bg-emerald-50 border-emerald-100",
-                title: "ATS-verified structure",
-                desc: "Clean vector PDFs engineered for Workday, Darwinbox, Taleo, and Naukri Resdex, paired with our free AI ATS checker.",
-              },
-              {
-                icon: <Heart className="w-6 h-6 text-pink-600" />,
-                bg: "bg-pink-50 border-pink-100",
-                title: "Honest & Transparent",
-                desc: "Zero hidden subscription traps. Pay once via UPI from ₹49 to ₹399 depending on your selected template.",
-              },
-            ].map((item, i) => (
-              <div
-                key={i}
-                className="bg-white border border-slate-200 p-8 hover:border-indigo-300 hover:shadow-md transition-all duration-300"
-              >
-                <div
-                  className={`w-12 h-12 rounded-full ${item.bg} border flex items-center justify-center mb-6`}
-                >
-                  {item.icon}
-                </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{item.desc}</p>
+              <h2 className="mt-4 font-display text-3xl font-normal leading-tight tracking-tight text-[#171714] sm:text-4xl">
+                Built from a familiar job-search frustration.
+              </h2>
+
+              <div className="mt-7 space-y-5 text-sm leading-7 text-[#66655E] sm:text-base sm:leading-8">
+                <p>
+                  We started as BCA students in India and experienced the job hunt firsthand. Resume
+                  tools could make it easy to spend time creating a document, only to discover that
+                  downloading it required an expensive subscription.
+                </p>
+
+                <p>
+                  We wanted a more straightforward option: a resume builder that lets people work on
+                  their document first, use AI assistance when it helps, and understand the cost
+                  before downloading.
+                </p>
+
+                <p>
+                  That idea became NextCV. Today, the platform brings resume building, resume
+                  checking, cover letters, shareable resumes, and portfolio tools into one connected
+                  workflow.
+                </p>
               </div>
-            ))}
+            </div>
+
+            {/* Pricing explanation */}
+            <div className="self-start border-y border-[#DCD9D0] py-6">
+              <div className="flex items-center justify-between gap-4 pb-5">
+                <div>
+                  <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+                    How pricing works
+                  </p>
+                  <h3 className="mt-2 font-display text-2xl font-normal text-[#171714]">
+                    Free to prepare.
+                  </h3>
+                </div>
+
+                <Sparkles className="h-5 w-5 text-[#77766E]" />
+              </div>
+
+              <div className="divide-y divide-[#EAE8E0]">
+                <div className="flex items-center justify-between gap-4 py-4">
+                  <span className="text-sm text-[#66655E]">Build, edit, and check</span>
+                  <span className="text-sm font-medium text-[#171714]">Free</span>
+                </div>
+
+                <div className="flex items-center justify-between gap-4 py-4">
+                  <span className="text-sm text-[#66655E]">Resume download plans</span>
+                  <span className="font-display text-xl text-[#171714]">₹49–₹399</span>
+                </div>
+
+                <div className="flex items-center justify-between gap-4 py-4">
+                  <span className="text-sm text-[#66655E]">Billing model</span>
+                  <span className="text-sm font-medium text-[#171714]">One-time</span>
+                </div>
+              </div>
+
+              <p className="pt-4 text-xs leading-5 text-[#77766E]">
+                Download pricing depends on the template selected. Check the pricing page for
+                current plan details.
+              </p>
+
+              <Link
+                href="/pricing"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#171714] transition-colors hover:text-[#66655E]"
+              >
+                See all plans
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </section>
 
-        {/* NextCV Career Ecosystem */}
-        <section className="py-16 px-6 max-w-7xl mx-auto z-10 relative">
-          <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#071644]">
-              What We Build: The NextCV Ecosystem
-            </h2>
-            <p className="text-slate-600 text-sm sm:text-base">
-              Everything you need to go from draft resume to shortlisted interview—built in one
-              connected workflow.
-            </p>
-          </div>
+        {/* Mission */}
+        <section className="border-t border-[#DCD9D0]">
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+            <div className="max-w-3xl">
+              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+                What matters to us
+              </p>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {ecosystemTools.map(tool => {
-              const Icon = tool.icon;
-              return (
-                <Link
-                  key={tool.href}
-                  href={tool.href}
-                  className="group bg-slate-50 border border-slate-200 p-6 hover:bg-white hover:border-indigo-300 hover:shadow-sm transition-all flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="w-10 h-10 bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 mb-4">
-                      <Icon className="w-5 h-5" />
+              <h2 className="mt-4 font-display text-3xl font-normal leading-tight tracking-tight text-[#171714] sm:text-4xl">
+                Our mission is to make career tools more accessible.
+              </h2>
+
+              <p className="mt-5 text-base leading-7 text-[#66655E] sm:text-lg sm:leading-8">
+                We want students, freshers, career changers, and working professionals to have
+                practical tools for presenting their skills and experience with clarity.
+              </p>
+            </div>
+
+            <div className="mt-12 divide-y divide-[#DCD9D0] border-y border-[#DCD9D0]">
+              {missionValues.map((item, index) => {
+                const Icon = item.icon;
+
+                return (
+                  <div
+                    key={item.title}
+                    className="grid gap-4 py-7 sm:grid-cols-[56px_1fr_1.2fr] sm:items-start sm:gap-8"
+                  >
+                    <span className="font-mono text-xs text-[#99978E]">0{index + 1}</span>
+
+                    <div className="flex items-center gap-3">
+                      <Icon className="h-5 w-5 shrink-0 text-[#77766E]" />
+                      <h3 className="text-base font-medium text-[#171714]">{item.title}</h3>
                     </div>
-                    <h3 className="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition-colors">
+
+                    <p className="text-sm leading-6 text-[#66655E]">{item.desc}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Ecosystem */}
+        <section className="border-t border-[#DCD9D0]">
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+            <div className="max-w-3xl">
+              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+                The NextCV ecosystem
+              </p>
+
+              <h2 className="mt-4 font-display text-3xl font-normal leading-tight tracking-tight text-[#171714] sm:text-4xl">
+                Tools for each step of your application.
+              </h2>
+
+              <p className="mt-5 text-base leading-7 text-[#66655E] sm:text-lg sm:leading-8">
+                From shaping your resume to sharing your work, NextCV brings together tools that
+                support different parts of the job application process.
+              </p>
+            </div>
+
+            <div className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+              {ecosystemTools.map((tool, index) => {
+                const Icon = tool.icon;
+
+                return (
+                  <Link
+                    key={tool.href}
+                    href={tool.href}
+                    className="group flex flex-col border-t border-[#DCD9D0] py-6"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs text-[#99978E]">0{index + 1}</span>
+                      <Icon className="h-5 w-5 text-[#77766E] transition-colors group-hover:text-[#171714]" />
+                    </div>
+
+                    <h3 className="mt-5 text-base font-medium text-[#171714] transition-colors group-hover:text-[#66655E]">
                       {tool.title}
                     </h3>
-                    <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                      {tool.desc}
-                    </p>
-                  </div>
-                  <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600">
-                    Explore tool <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
+
+                    <p className="mt-2 flex-1 text-sm leading-6 text-[#66655E]">{tool.desc}</p>
+
+                    <span className="mt-5 inline-flex items-center gap-2 text-xs font-medium text-[#171714]">
+                      Explore tool
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Founders */}
+        <section className="border-t border-[#DCD9D0]">
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+            <div className="max-w-3xl">
+              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+                The people behind NextCV
+              </p>
+
+              <h2 className="mt-4 font-display text-3xl font-normal leading-tight tracking-tight text-[#171714] sm:text-4xl">
+                Meet the founders.
+              </h2>
+
+              <p className="mt-5 text-base leading-7 text-[#66655E] sm:text-lg sm:leading-8">
+                NextCV is built by a small team focused on making resume preparation and career
+                presentation simpler.
+              </p>
+            </div>
+
+            <div className="mt-12 grid gap-12 md:grid-cols-2">
+              {/* Founder 1 */}
+              <div className="border-t border-[#DCD9D0] pt-6">
+                <div className="flex h-14 w-14 items-center justify-center border border-[#DCD9D0] font-display text-2xl text-[#171714]">
+                  A
+                </div>
+
+                <h3 className="mt-5 font-display text-2xl text-[#171714]">Aurpit</h3>
+
+                <p className="mt-2 inline-flex items-center gap-2 text-xs font-medium text-[#66655E]">
+                  <Code2 className="h-4 w-4" />
+                  Co-Founder &amp; Lead Developer
+                </p>
+
+                <p className="mt-4 max-w-lg text-sm leading-7 text-[#66655E]">
+                  Full-stack developer working on NextCV&apos;s application architecture,
+                  AI-assisted writing workflows, and product implementation.
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#77766E]">
+                  <span>Next.js</span>
+                  <span>AI systems</span>
+                  <span>Full stack</span>
+                </div>
+              </div>
+
+              {/* Founder 2 */}
+              <div className="border-t border-[#DCD9D0] pt-6">
+                <div className="flex h-14 w-14 items-center justify-center border border-[#DCD9D0] font-display text-2xl text-[#171714]">
+                  T
+                </div>
+
+                <h3 className="mt-5 font-display text-2xl text-[#171714]">Tamanna</h3>
+
+                <p className="mt-2 inline-flex items-center gap-2 text-xs font-medium text-[#66655E]">
+                  <Palette className="h-4 w-4" />
+                  Co-Founder &amp; Product Lead
+                </p>
+
+                <p className="mt-4 max-w-lg text-sm leading-7 text-[#66655E]">
+                  Product and UX lead focused on document design, resume layouts, and making the
+                  platform easier to use.
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#77766E]">
+                  <span>Product design</span>
+                  <span>UX architecture</span>
+                  <span>Resume research</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Final CTA */}
+        <section className="border-t border-[#DCD9D0]">
+          <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+            <div className="max-w-4xl">
+              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+                Start with your resume
+              </p>
+
+              <h2 className="mt-4 font-display text-3xl font-normal leading-tight tracking-tight text-[#171714] sm:text-5xl">
+                Make your next application
+                <span className="italic"> a little clearer.</span>
+              </h2>
+
+              <p className="mt-5 max-w-2xl text-base leading-7 text-[#66655E] sm:text-lg sm:leading-8">
+                Build your resume, review it against a job description, and choose a download plan
+                when you are ready.
+              </p>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <Link
+                  href="/ai-resume-builder"
+                  className="inline-flex items-center justify-center gap-3 bg-[#171714] px-7 py-3.5 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832]"
+                >
+                  Create your resume
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
-              );
-            })}
-          </div>
-        </section>
 
-        {/* Founders Spotlight */}
-        <section className="py-20 px-6 max-w-5xl mx-auto z-10 relative">
-          <div className="text-center mb-16 space-y-2">
-            <div className="inline-flex items-center gap-2 text-indigo-600 text-sm font-semibold">
-              <Rocket className="w-4 h-4 text-indigo-600" /> The Team
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#071644]">Meet the Founders</h2>
-            <p className="text-slate-600 text-sm">
-              The builders behind NextCV committed to empowering Indian job seekers.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Founder 1: Aurpit */}
-            <div className="bg-slate-50 border border-slate-200 p-8 relative overflow-hidden group hover:border-indigo-300 transition-all shadow-sm">
-              <div className="w-16 h-16 bg-indigo-600 mx-auto md:mx-0 mb-6 flex items-center justify-center text-2xl font-extrabold text-white shadow-md">
-                A
+                <Link
+                  href="/ats-resume-checker"
+                  className="inline-flex items-center justify-center gap-3 border border-[#DCD9D0] px-7 py-3.5 text-sm font-medium text-[#171714] transition-colors hover:bg-[#F5F3EC]"
+                >
+                  Check your resume
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
-
-              <h3 className="text-xl font-bold text-slate-900 mb-1">Aurpit</h3>
-              <p className="text-indigo-600 text-sm font-semibold mb-4 flex items-center gap-1.5">
-                <Code2 className="w-4 h-4" /> Co-Founder &amp; Lead Developer
-              </p>
-              <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                Full-stack engineer passionate about scalable architecture, AI prompt engineering,
-                and building tools that empower students across Tier-1, Tier-2, and Tier-3 cities.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-white border border-slate-200 text-slate-700 text-xs font-mono">
-                  Next.js
-                </span>
-                <span className="px-3 py-1 bg-white border border-slate-200 text-slate-700 text-xs font-mono">
-                  AI Systems
-                </span>
-                <span className="px-3 py-1 bg-white border border-slate-200 text-slate-700 text-xs font-mono">
-                  Full Stack
-                </span>
-              </div>
-            </div>
-
-            {/* Founder 2: Tamanna */}
-            <div className="bg-slate-50 border border-slate-200 p-8 relative overflow-hidden group hover:border-emerald-300 transition-all shadow-sm">
-              <div className="w-16 h-16 bg-emerald-600 mx-auto md:mx-0 mb-6 flex items-center justify-center text-2xl font-extrabold text-white shadow-md">
-                T
-              </div>
-
-              <h3 className="text-xl font-bold text-slate-900 mb-1">Tamanna</h3>
-              <p className="text-emerald-600 text-sm font-semibold mb-4 flex items-center gap-1.5">
-                <Palette className="w-4 h-4" /> Co-Founder &amp; Product Lead
-              </p>
-              <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                Product and UX strategist dedicated to crafting seamless document design, intuitive
-                clear resume layouts, and accessible interfaces.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                <span className="px-3 py-1 bg-white border border-slate-200 text-slate-700 text-xs font-mono">
-                  Product Design
-                </span>
-                <span className="px-3 py-1 bg-white border border-slate-200 text-slate-700 text-xs font-mono">
-                  UX Architecture
-                </span>
-                <span className="px-3 py-1 bg-white border border-slate-200 text-slate-700 text-xs font-mono">
-                  ATS Research
-                </span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CTA Footer Section */}
-        <section className="py-20 px-6 max-w-7xl mx-auto z-10 relative">
-          <div className="bg-[#071644] p-10 md:p-14 text-center space-y-6 shadow-xl relative overflow-hidden text-white">
-            <h2 className="text-2xl sm:text-4xl font-extrabold">
-              Ready to create an ATS resume that gets interviews?
-            </h2>
-            <p className="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base">
-              Join thousands of Indian job seekers who crafted winning resumes on NextCV starting
-              from just ₹49 to ₹399 one-time via UPI.
-            </p>
-            <div className="pt-2 flex flex-wrap justify-center gap-4">
-              <Link
-                href="/ai-resume-builder"
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg transition-all hover:scale-105"
-              >
-                Create Resume Now <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/ats-resume-checker"
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition-all"
-              >
-                Check Resume ATS Score Free
-              </Link>
             </div>
           </div>
         </section>

@@ -27,239 +27,331 @@ export const metadata = createSeoMetadata({
 });
 
 export default function AIWriterPage() {
-  return (
-    <main className="min-h-screen bg-white text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900 relative overflow-hidden">
-      {/* Background Ambient Glows */}
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute left-[28%] -top-20 h-112.5 w-q50  bg-[#eef2ff] opacity-70 blur-[100px]" />
-        <div className="absolute right-0 top-60 h-100 w-125 bg-[#eef4ff] opacity-80 blur-[110px]" />
-      </div>
+  const steps = [
+    {
+      step: "01",
+      title: "Enter your target role",
+      desc: "Provide your target role and relevant tools or skills. The clearer your input, the more useful the suggestions can be.",
+    },
+    {
+      step: "02",
+      title: "Generate a first draft",
+      desc: "Use AI suggestions to shape professional summaries, project descriptions, and experience bullet points.",
+    },
+    {
+      step: "03",
+      title: "Review and personalize",
+      desc: "Edit the output, verify every detail, and add your real achievements before using it in your resume.",
+    },
+  ];
 
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-16 px-6 max-w-7xl mx-auto z-10">
-        <div className="max-w-4xl mx-auto text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1  bg-[#f2f3ff] border border-[#e4e7ff] text-[#3730d8] text-xs sm:text-sm font-semibold">
-            <Sparkles className="w-4 h-4 text-indigo-600" />
-            Powered by Gemini AI 2.5 Flash
+  const features = [
+    {
+      icon: Wand2,
+      number: "01",
+      title: "Stronger action verbs",
+      desc: "Improve vague statements with clearer, more specific language that explains what you contributed and how you worked.",
+    },
+    {
+      icon: ShieldCheck,
+      number: "02",
+      title: "Job-relevant keywords",
+      desc: "Identify skills and terms relevant to a target role. Include them only when they accurately describe your experience.",
+    },
+    {
+      icon: CheckCircle2,
+      number: "03",
+      title: "Grammar and clarity",
+      desc: "Refine spelling, sentence structure, tone, and tense so your resume is easier to read and review.",
+    },
+    {
+      icon: FileText,
+      number: "04",
+      title: "Content you can edit",
+      desc: "Keep control of your resume. Review suggestions and replace placeholders or example metrics with your own verified details.",
+    },
+  ];
+
+  const faqs = [
+    {
+      q: "What does the AI Writer generate?",
+      a: "It can help draft professional summaries, work experience bullet points, skills, and project descriptions based on the information you provide.",
+    },
+    {
+      q: "Is the AI output unique?",
+      a: "The tool generates suggestions based on your inputs, but similar prompts can produce similar wording. Review and personalize the content so it reflects your actual background.",
+    },
+    {
+      q: "Does this cost extra on NextCV?",
+      a: "AI-assisted resume writing is available through NextCV's one-time payment plans. Check the pricing page for current plan details and included features.",
+    },
+    {
+      q: "Can I use AI-generated content on my resume?",
+      a: "AI can help you communicate your experience clearly. Make sure every claim, skill, project detail, and achievement is accurate and genuinely yours.",
+    },
+    {
+      q: "Does AI guarantee an ATS-friendly resume?",
+      a: "No tool can guarantee how every applicant tracking system will process or rank a resume. Use a clear layout, relevant terminology, and review the exported file.",
+    },
+  ];
+
+  return (
+    <main className="relative min-h-screen overflow-hidden bg-[#FFFEF9] font-sans text-[#171714] selection:bg-[#E8E5DC] selection:text-[#171714]">
+      {/* Hero */}
+      <section className="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-28 sm:pt-36 lg:px-10">
+        <div className="max-w-4xl space-y-7">
+          <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+            <Sparkles className="h-4 w-4" />
+            <span>AI resume writing</span>
+            <span className="text-[#DCD9D0]">/</span>
+            <span>Writing assistant</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071644] tracking-tight leading-[1.15]">
-            AI Resume Writer &{" "}
-            <span className="block bg-linear-to-r from-[#4338f4] to-[#2563eb] bg-clip-text text-transparent">
-              Bullet Generator
-            </span>
+          <h1 className="font-display text-4xl leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-7xl">
+            AI resume writer
+            <br />
+            <span className="font-normal italic text-[#77766E]">for clearer career stories.</span>
           </h1>
 
-          <p className="text-sm sm:text-base text-[#365184] max-w-2xl mx-auto leading-relaxed">
-            Eliminate writer's block instantly. NextCV's intelligent AI crafts high-impact
-            summaries, quantified work achievements, and ATS skill keywords tailored to Indian job
-            roles.
+          <p className="max-w-2xl text-base leading-7 text-[#66655E] sm:text-lg sm:leading-8">
+            Get help expressing your experience, projects, and skills with professional, job-focused
+            language. Start with an AI draft, then shape it around your real work and the role you
+            want.
           </p>
 
-          <div className="pt-2 flex flex-wrap justify-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
             <Link
               href="/"
-              className="px-8 py-3.5  bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-600/20 hover:scale-[1.02] transition-all flex items-center gap-2"
+              className="group inline-flex items-center gap-3 bg-[#171714] px-6 py-3.5 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832]"
             >
-              Start Writing With AI <ArrowRight className="w-4 h-4" />
+              Start writing with AI
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
+
             <Link
               href="/templates"
-              className="px-8 py-3.5  bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100 transition-all"
+              className="text-sm text-[#66655E] underline decoration-[#DCD9D0] underline-offset-4 transition-colors hover:text-[#171714] hover:decoration-[#171714]"
             >
-              Browse Resume Templates
+              Browse resume templates
             </Link>
           </div>
         </div>
 
-        {/* Live Interactive AI Playground */}
-        <div className="mt-16 max-w-5xl mx-auto">
+        {/* Interactive AI playground */}
+        <div className="mt-16 border-t border-[#DCD9D0] pt-8 sm:mt-20 sm:pt-10">
+          <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+                Try the writing assistant
+              </p>
+              <h2 className="mt-2 font-display text-2xl tracking-[-0.025em] sm:text-3xl">
+                Turn a rough idea into a first draft
+              </h2>
+            </div>
+
+            <p className="max-w-sm text-sm leading-6 text-[#77766E]">
+              Use the playground to explore how AI can help with resume wording.
+            </p>
+          </div>
+
           <AIPlayground />
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="py-20 px-6 max-w-7xl mx-auto z-10 relative border-t border-slate-100">
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <div className="inline-flex items-center gap-2 text-indigo-600 text-sm font-semibold">
-            <Cpu className="w-4 h-4 text-indigo-600" /> Three Simple Steps
-          </div>
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#071644]">How The AI Writer Works</h2>
-          <p className="text-slate-600 text-sm sm:text-base">
-            Draft resume content with AI assistance, then review and tailor it to your experience.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            {
-              step: "01",
-              title: "Enter Your Job Title",
-              desc: "Provide your target role (e.g., Software Engineer, Data Analyst, Product Manager) and key tools you use.",
-            },
-            {
-              step: "02",
-              title: "AI Generates Bullet Points",
-              desc: "Gemini AI analyzes top MNC job descriptions to draft quantified achievements with strong action verbs.",
-            },
-            {
-              step: "03",
-              title: "One-Click Resume Insert",
-              desc: "Review suggestions, customize metric numbers, and insert directly into your ATS template.",
-            },
-          ].map((item, idx) => (
-            <div
-              key={idx}
-              className="bg-white border border-slate-200 p-8  relative overflow-hidden group hover:border-indigo-300 transition-all shadow-sm"
-            >
-              <div className="text-4xl font-extrabold text-indigo-100 group-hover:text-indigo-200 transition-colors mb-4 font-mono">
-                {item.step}
+      {/* How it works */}
+      <section className="relative z-10 mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
+        <div className="border-y border-[#DCD9D0] py-10 sm:py-14">
+          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+            <div className="max-w-xl">
+              <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+                <Cpu className="h-4 w-4" />
+                <span>Three simple steps</span>
               </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
-              <p className="text-slate-600 text-sm leading-relaxed">{item.desc}</p>
+
+              <h2 className="mt-4 font-display text-3xl leading-tight tracking-[-0.035em] sm:text-4xl">
+                How the AI writer
+                <br />
+                <span className="italic text-[#77766E]">fits into your process.</span>
+              </h2>
+
+              <p className="mt-5 max-w-md text-sm leading-7 text-[#66655E] sm:text-base">
+                AI can help you get started, but the final resume should reflect your own
+                experience, decisions, and accomplishments.
+              </p>
             </div>
-          ))}
+
+            <div className="divide-y divide-[#DCD9D0]">
+              {steps.map(item => (
+                <article
+                  key={item.step}
+                  className="grid gap-4 py-6 first:pt-0 last:pb-0 sm:grid-cols-[44px_1fr] sm:gap-6"
+                >
+                  <span className="font-display text-2xl text-[#B2AFA5]">{item.step}</span>
+
+                  <div>
+                    <h3 className="text-lg font-medium tracking-tight">{item.title}</h3>
+
+                    <p className="mt-2 text-sm leading-6 text-[#66655E]">{item.desc}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Feature Highlights Grid */}
-      <section className="py-20 px-6 max-w-7xl mx-auto z-10 relative">
-        <div className="bg-slate-50  p-8 md:p-14 border border-slate-200 shadow-sm space-y-12">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#071644]">
-              Why Use AI Resume Writing?
+      {/* Features */}
+      <section className="relative z-10 mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+          <div className="max-w-xl">
+            <p className="text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+              Writing support
+            </p>
+
+            <h2 className="mt-4 font-display text-3xl leading-tight tracking-[-0.035em] sm:text-4xl">
+              A useful first draft.
+              <br />
+              <span className="italic text-[#77766E]">A resume that stays yours.</span>
             </h2>
-            <p className="text-slate-600 text-sm sm:text-base">
-              Supercharge your job application response rate with intelligent keyword matching.
+
+            <p className="mt-5 text-sm leading-7 text-[#66655E] sm:text-base">
+              Use AI to improve how you communicate your background—not to invent experience or
+              promise hiring outcomes.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white border border-slate-200 p-6 sm:p-8  space-y-3 shadow-xs">
-              <div className="w-10 h-10  bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600">
-                <Wand2 className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900">Action Verb Enhancement</h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                Replaces passive statements like "helped with coding" with high-impact phrases like
-                "Spearheaded microservice development, reducing latency by 35%."
-              </p>
-            </div>
+          <div className="divide-y divide-[#DCD9D0] border-y border-[#DCD9D0]">
+            {features.map(item => {
+              const Icon = item.icon;
 
-            <div className="bg-white border border-slate-200 p-6 sm:p-8  space-y-3 shadow-xs">
-              <div className="w-10 h-10  bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600">
-                <ShieldCheck className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900">ATS Keyword Optimization</h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                Automatically includes high-ranking recruiter keywords specific to Indian tech &
-                corporate giants like TCS, Infosys, Wipro, and Accenture.
-              </p>
-            </div>
+              return (
+                <article
+                  key={item.number}
+                  className="grid gap-4 py-6 first:pt-6 sm:grid-cols-[44px_1fr] sm:gap-6"
+                >
+                  <div className="flex h-9 w-9 items-center justify-center border border-[#DCD9D0] text-[#66655E]">
+                    <Icon className="h-4 w-4" />
+                  </div>
 
-            <div className="bg-white border border-slate-200 p-6 sm:p-8  space-y-3 shadow-xs">
-              <div className="w-10 h-10  bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
-                <CheckCircle2 className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900">Zero Grammar Errors</h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                Ensures flawless spelling, professional tone, active voice, and consistent tense
-                throughout your entire resume document.
-              </p>
-            </div>
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-[0.13em] text-[#77766E]">
+                      {item.number} / Feature
+                    </p>
 
-            <div className="bg-white border border-slate-200 p-6 sm:p-8  space-y-3 shadow-xs">
-              <div className="w-10 h-10  bg-pink-50 border border-pink-100 flex items-center justify-center text-pink-600">
-                <FileText className="w-5 h-5" />
-              </div>
-              <h3 className="text-base font-bold text-slate-900">Contextual Customization</h3>
-              <p className="text-slate-600 text-sm leading-relaxed">
-                You maintain total control. The AI offers smart suggestions, while you tailor metric
-                figures and specific project names to your background.
-              </p>
-            </div>
+                    <h3 className="mt-2 text-lg font-medium tracking-tight">{item.title}</h3>
+
+                    <p className="mt-2 text-sm leading-6 text-[#66655E]">{item.desc}</p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* SEO Text Section */}
-      <section className="py-16 px-6 max-w-4xl mx-auto text-slate-700 space-y-6 z-10 relative">
-        <div className="space-y-3">
-          <h2 className="text-2xl font-bold text-[#071644]">
-            Why AI Resume Writers Are Essential for Freshers in India
-          </h2>
-          <p className="text-sm sm:text-base leading-relaxed text-slate-600">
-            The Indian job market is immensely competitive. Recruiters receive hundreds of resumes
-            for single openings at MNCs and startups. An AI resume builder acts as your automated
-            career coach, transforming basic project descriptions into compelling achievement
-            bullets that capture HR attention.
-          </p>
-        </div>
+      {/* SEO content */}
+      <section className="relative z-10 mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-16">
+        <div className="max-w-3xl space-y-10">
+          <div className="space-y-4">
+            <p className="text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+              Resume writing in India
+            </p>
 
-        <div className="space-y-3">
-          <h3 className="text-lg font-bold text-slate-900">Overcoming Resume Writer's Block</h3>
-          <p className="text-sm sm:text-base leading-relaxed text-slate-600">
-            Many students struggle to express their technical skills in formal English. Instead of
-            spending hours pondering how to frame a final-year project, NextCV AI provides instant
-            suggestions tailored to your degree and tech stack.
-          </p>
+            <h2 className="font-display text-3xl leading-tight tracking-[-0.035em] sm:text-4xl">
+              Make your experience easier to understand
+            </h2>
+
+            <p className="text-sm leading-7 text-[#66655E] sm:text-base">
+              Job seekers in India apply across a wide range of industries, from software and IT
+              services to finance, operations, marketing, and design. An AI resume writer can help
+              organize your experience into concise summaries and relevant bullet points. The
+              strongest resume still depends on accurate details, clear evidence, and thoughtful
+              tailoring to each opportunity.
+            </p>
+          </div>
+
+          <div className="space-y-4 border-t border-[#DCD9D0] pt-8">
+            <h3 className="font-display text-2xl tracking-[-0.025em]">
+              Getting past writer's block
+            </h3>
+
+            <p className="text-sm leading-7 text-[#66655E] sm:text-base">
+              Students and early-career applicants may find it difficult to describe academic
+              projects, internships, or personal work in professional language. Start with what you
+              built, the tools you used, the problem you addressed, and what you learned. AI
+              suggestions can help turn those notes into a clearer draft—but review every statement
+              before adding it to your resume.
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-20 px-6 max-w-5xl mx-auto z-10 relative border-t border-slate-100">
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <h2 className="text-2xl sm:text-3xl font-bold text-[#071644] flex items-center justify-center gap-2">
-            <HelpCircle className="w-6 h-6 text-indigo-600" /> Frequently Asked Questions
-          </h2>
-          <p className="text-slate-600 text-sm">
-            Everything you need to know about NextCV's AI Writer.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {[
-            {
-              q: "What does the AI Writer generate?",
-              a: "It generates professional summaries, work experience bullet points, key technical skills, and project descriptions optimized for your target job title.",
-            },
-            {
-              q: "Is the AI output unique?",
-              a: "Yes! Content is generated dynamically based on your role and tech choices. You can easily edit and add your exact metric numbers.",
-            },
-            {
-              q: "Does this cost extra on NextCV?",
-              a: "AI-assisted resume writing is available starting at ₹49 with our one-time payment plans. Explore pricing to find the right option.",
-            },
-            {
-              q: "Is using AI on a resume allowed?",
-              a: "Absolutely. Recruiters encourage clear, professional language. AI is a tool to help express your genuine experiences effectively.",
-            },
-          ].map((item, idx) => (
-            <div key={idx} className="bg-slate-50 border border-slate-200 p-6  space-y-2">
-              <h4 className="font-bold text-slate-900 text-base">{item.q}</h4>
-              <p className="text-slate-600 text-xs sm:text-sm leading-relaxed">{item.a}</p>
+      {/* FAQ */}
+      <section className="relative z-10 mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="max-w-xl">
+            <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+              <HelpCircle className="h-4 w-4" />
+              <span>Frequently asked questions</span>
             </div>
-          ))}
+
+            <h2 className="mt-4 font-display text-3xl leading-tight tracking-[-0.035em] sm:text-4xl">
+              Questions about
+              <br />
+              <span className="italic text-[#77766E]">AI resume writing.</span>
+            </h2>
+
+            <p className="mt-5 text-sm leading-7 text-[#66655E]">
+              Learn what the writing assistant can help with and what you should review before
+              applying.
+            </p>
+          </div>
+
+          <div className="divide-y divide-[#DCD9D0] border-y border-[#DCD9D0]">
+            {faqs.map((item, index) => (
+              <details key={item.q} open={index === 0} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-5 text-base font-medium text-[#171714] marker:hidden">
+                  <span>{item.q}</span>
+
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center border border-[#DCD9D0] text-[#66655E] transition-transform group-open:rotate-45">
+                    <span className="text-lg font-normal leading-none">+</span>
+                  </span>
+                </summary>
+
+                <p className="max-w-2xl pt-4 text-sm leading-6 text-[#66655E]">{item.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Final CTA Banner */}
-      <section className="py-20 px-6 max-w-7xl mx-auto z-10 relative">
-        <div className="bg-[#071644]  p-10 md:p-14 text-center space-y-6 shadow-xl text-white">
-          <h2 className="text-2xl sm:text-4xl font-extrabold">
-            Write Your ATS Resume With AI Today
-          </h2>
-          <p className="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base">
-            Build and edit your resume for free, then choose a one-time plan starting at ₹49 when
-            you are ready to download.
-          </p>
-          <div>
+      {/* Final CTA */}
+      <section className="relative z-10 mx-auto max-w-7xl px-6 pb-20 pt-12 lg:px-10 lg:pb-28">
+        <div className="border-t border-[#DCD9D0] pt-10 sm:pt-14">
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div className="max-w-3xl">
+              <p className="text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+                Your next application
+              </p>
+
+              <h2 className="mt-4 font-display text-3xl leading-tight tracking-[-0.04em] sm:text-5xl">
+                Find the words.
+                <br />
+                <span className="italic text-[#77766E]">Keep your story honest.</span>
+              </h2>
+
+              <p className="mt-5 max-w-xl text-sm leading-7 text-[#66655E] sm:text-base">
+                Create and edit your resume for free, then choose a one-time download plan when you
+                are ready.
+              </p>
+            </div>
+
             <Link
               href="/"
-              className="inline-flex items-center gap-2 px-8 py-3.5  bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg transition-all hover:scale-105"
+              className="group inline-flex w-fit items-center gap-3 bg-[#171714] px-6 py-3.5 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832]"
             >
-              Try AI Writer Now <ArrowRight className="w-4 h-4" />
+              Try the AI writer
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
         </div>

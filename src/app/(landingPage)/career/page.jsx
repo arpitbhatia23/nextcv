@@ -9,8 +9,6 @@ import {
   CheckCircle2,
   ArrowRight,
   Sparkles,
-  Search,
-  ShieldCheck,
 } from "lucide-react";
 
 export const metadata = createSeoMetadata({
@@ -133,13 +131,9 @@ function getPageNumbers(currentPage, totalPages) {
     return Array.from({ length: totalPages }, (_, i) => i + 1);
   }
 
-  const pages = [];
+  const pages = [1];
 
-  pages.push(1);
-
-  if (currentPage > 4) {
-    pages.push("left-ellipsis");
-  }
+  if (currentPage > 4) pages.push("left-ellipsis");
 
   const start = Math.max(2, currentPage - 1);
   const end = Math.min(totalPages - 1, currentPage + 1);
@@ -159,19 +153,14 @@ function getPageNumbers(currentPage, totalPages) {
 
 export default async function CareerList({ searchParams }) {
   const params = await searchParams;
-
   const rawPage = Number(params?.page) || 1;
 
   const totalItems = careerPages.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
-
-  // Keep page within valid range
   const page = Math.min(Math.max(rawPage, 1), totalPages);
 
   const startIdx = (page - 1) * ITEMS_PER_PAGE;
-
   const currentItems = careerPages.slice(startIdx, startIdx + ITEMS_PER_PAGE);
-
   const pageNumbers = getPageNumbers(page, totalPages);
 
   const jsonLd = {
@@ -221,7 +210,7 @@ export default async function CareerList({ searchParams }) {
   };
 
   return (
-    <main className="min-h-screen bg-[#fafaf9] text-[#18181b]">
+    <main className="min-h-screen bg-[#FFFEF9] text-[#24231F]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -229,161 +218,142 @@ export default async function CareerList({ searchParams }) {
         }}
       />
 
-      {/* =====================================================
-          HERO
-      ====================================================== */}
-      <section className="relative overflow-hidden border-b border-black/6 bg-white">
-        {/* Decorative background */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 bg-orange-100/70 blur-3xl"
-        />
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-32 top-20 h-96 w-96 bg-blue-100/60 blur-3xl"
-        />
-
-        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-24 sm:px-8 lg:px-12 lg:pb-20 lg:pt-32">
+      {/* HERO */}
+      <section className="border-b border-[#EAE8E0] bg-[#FFFEF9]">
+        <div className="mx-auto max-w-7xl px-5 pb-16 pt-20 sm:px-8 sm:pb-20 sm:pt-24 lg:px-12 lg:pb-24 lg:pt-28">
           <div className="max-w-4xl">
-            {/* Eyebrow */}
-            <div className="mb-6 inline-flex items-center gap-2 border border-black/8 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-500 shadow-sm">
-              <span className="h-1.5 w-1.5 bg-orange-500" />
+            <div className="mb-7 inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.16em] text-[#68769D]">
+              <span className="h-px w-8 bg-[#68769D]" />
               120+ In-Depth Career Guides
             </div>
 
-            {/* Heading */}
-            <h1 className="font-serif text-4xl font-medium leading-[1.05] tracking-[-0.03em] text-zinc-950 sm:text-5xl lg:text-6xl">
+            <h1 className="font-display text-4xl font-medium leading-[1.08] tracking-[-0.035em] text-[#24231F] sm:text-5xl lg:text-6xl">
               Comprehensive Career Guides:
               <br />
-              <span className="text-zinc-500">Job Roles, Salaries & Roadmaps</span>
+              <span className="text-[#777970]">Job Roles, Salaries & Roadmaps</span>
             </h1>
 
-            {/* Description */}
-            <p className="mt-7 max-w-2xl text-base leading-7 text-zinc-600 sm:text-lg">
+            <p className="mt-7 max-w-2xl text-base leading-7 text-[#62645D] sm:text-lg sm:leading-8">
               Explore 120+ practical career guides covering in-demand technical skills, salary
               benchmarks in India, daily responsibilities, interview loops, and ATS resume tips.
             </p>
 
-            {/* Popular Roles Quick Links */}
-            <div className="mt-8">
-              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                Popular Career Paths:
+            {/* Popular roles */}
+            <div className="mt-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#777970]">
+                Popular career paths
               </p>
-              <div className="mt-3 flex flex-wrap gap-2">
+
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-3">
                 {popularRoles.map(role => (
                   <Link
                     key={role.slug}
                     href={`/career/${role.slug}`}
-                    className="inline-flex items-center gap-1.5 border border-black/8 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:border-orange-300 hover:bg-orange-50 hover:text-orange-700"
+                    className="group inline-flex items-center gap-1.5 border-b border-[#EAE8E0] pb-1.5 text-sm font-medium text-[#62645D] transition-colors hover:border-[#68769D] hover:text-[#455781]"
                   >
                     {role.name}
-                    <ArrowRight className="h-3 w-3 text-zinc-400" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#9A9B94] transition-transform group-hover:translate-x-0.5 group-hover:text-[#68769D]" />
                   </Link>
                 ))}
               </div>
             </div>
 
             {/* Stats */}
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-black/8 pt-8">
+            <div className="mt-12 grid grid-cols-1 gap-6 border-t border-[#EAE8E0] pt-7 sm:grid-cols-3 sm:gap-8">
               <div>
-                <div className="text-2xl font-semibold tracking-tight text-zinc-950">
+                <p className="font-display text-3xl font-medium tracking-tight text-[#24231F]">
                   {totalItems}+
-                </div>
-
-                <div className="mt-1 text-sm text-zinc-500">Career guides</div>
+                </p>
+                <p className="mt-1.5 text-sm text-[#777970]">Career guides</p>
               </div>
 
-              <div className="hidden h-10 w-px bg-black/10 sm:block" />
-
               <div>
-                <div className="text-2xl font-semibold tracking-tight text-zinc-950">
+                <p className="font-display text-3xl font-medium tracking-tight text-[#24231F]">
                   India Salaries
-                </div>
-
-                <div className="mt-1 text-sm text-zinc-500">LPA benchmarks</div>
+                </p>
+                <p className="mt-1.5 text-sm text-[#777970]">LPA benchmarks</p>
               </div>
 
-              <div className="hidden h-10 w-px bg-black/10 sm:block" />
-
               <div>
-                <div className="text-2xl font-semibold tracking-tight text-zinc-950">100% Free</div>
-
-                <div className="mt-1 text-sm text-zinc-500">Open access for all</div>
+                <p className="font-display text-3xl font-medium tracking-tight text-[#24231F]">
+                  100% Free
+                </p>
+                <p className="mt-1.5 text-sm text-[#777970]">Open access for all</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* =====================================================
-          PILLARS / WHAT WE COVER
-      ====================================================== */}
-      <section className="border-b border-black/6 bg-[#FAF9F6] py-14 sm:py-16">
+      {/* GUIDE PILLARS */}
+      <section className="border-b border-[#EAE8E0] bg-[#F5F3EC] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-orange-600">
-              Inside Every Guide
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#68769D]">
+              Inside every guide
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-zinc-950">
+
+            <h2 className="mt-3 font-display text-3xl font-medium tracking-[-0.03em] text-[#24231F] sm:text-4xl">
               What Each Career Guide Covers
             </h2>
-            <p className="mt-2 text-sm leading-6 text-zinc-600">
+
+            <p className="mt-4 text-sm leading-6 text-[#62645D]">
               Our guides are engineered to give job seekers clear, actionable frameworks rather than
               generic career advice.
             </p>
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {guidePillars.map(pillar => {
+          <div className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-5">
+            {guidePillars.map((pillar, index) => {
               const Icon = pillar.icon;
+
               return (
-                <div
-                  key={pillar.title}
-                  className="border border-black/[0.07] bg-white p-5 shadow-xs transition hover:border-orange-300"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center bg-orange-50 text-orange-600">
-                    <Icon className="h-5 w-5" />
+                <article key={pillar.title} className="border-t border-[#DCD9CF] py-6">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium tabular-nums text-[#A1A198]">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+
+                    <Icon className="h-5 w-5 text-[#68769D]" strokeWidth={1.6} />
                   </div>
-                  <h3 className="mt-4 font-serif text-base font-medium text-zinc-950">
+
+                  <h3 className="mt-5 font-display text-lg font-medium leading-snug text-[#24231F]">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-5 text-zinc-500">{pillar.desc}</p>
-                </div>
+
+                  <p className="mt-3 text-sm leading-6 text-[#777970]">{pillar.desc}</p>
+                </article>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* =====================================================
-          CONTENT / CARDS
-      ====================================================== */}
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
-        {/* Section header */}
-        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      {/* CAREER DIRECTORY */}
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
+        <div className="mb-9 flex flex-col gap-4 border-b border-[#EAE8E0] pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.15em] text-orange-600">
-              Directory
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.15em] text-[#68769D]">
+              Career directory
             </p>
 
-            <h2 className="font-serif text-3xl font-medium tracking-[-0.03em] text-zinc-950 sm:text-4xl">
+            <h2 className="font-display text-3xl font-medium tracking-[-0.03em] text-[#24231F] sm:text-4xl">
               Explore All 120+ Career Roadmaps
             </h2>
           </div>
 
-          <p className="text-sm text-zinc-500">
-            Showing <span className="font-medium text-zinc-700">{startIdx + 1}</span> –{" "}
-            <span className="font-medium text-zinc-700">
+          <p className="text-sm text-[#777970]">
+            Showing <span className="font-medium text-[#24231F]">{startIdx + 1}</span> –{" "}
+            <span className="font-medium text-[#24231F]">
               {Math.min(startIdx + currentItems.length, totalItems)}
             </span>{" "}
-            of <span className="font-medium text-zinc-700">{totalItems} guides</span>
+            of <span className="font-medium text-[#24231F]">{totalItems} guides</span>
           </p>
         </div>
 
-        {/* CARDS */}
+        {/* Guide list */}
         {currentItems.length > 0 ? (
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-8 md:grid-cols-2 lg:grid-cols-3">
             {currentItems.map((item, index) => {
               const title = getTitle(item);
               const slug = getSlug(item);
@@ -394,82 +364,72 @@ export default async function CareerList({ searchParams }) {
               return (
                 <article
                   key={`${slug}-${index}`}
-                  className="group relative flex h-full flex-col overflow-hidden border border-black/[0.07] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-black/12 hover:shadow-[0_20px_60px_rgba(0,0,0,0.08)]"
+                  className="group flex h-full flex-col border-t border-[#EAE8E0] py-7 transition-colors hover:border-[#68769D]"
                 >
-                  {/* Top accent */}
-                  <div className="h-1 w-full bg-linear-to-r from-orange-400 via-orange-500 to-amber-400 opacity-80 transition-opacity duration-300 group-hover:opacity-100" />
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="max-w-[70%] truncate text-[11px] font-semibold uppercase tracking-widest text-[#68769D]">
+                      {category}
+                    </span>
 
-                  <div className="flex flex-1 flex-col p-7">
-                    {/* Meta */}
-                    <div className="mb-5 flex items-center justify-between gap-3">
-                      <span className="inline-flex max-w-[70%] items-center truncate bg-zinc-100 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-zinc-600">
-                        {category}
-                      </span>
+                    <span className="shrink-0 text-xs text-[#9A9B94]">{readTime}</span>
+                  </div>
 
-                      <span className="shrink-0 text-xs text-zinc-400">{readTime}</span>
-                    </div>
+                  <div className="mt-6 text-xs font-medium tracking-[0.14em] text-[#B4B3AA]">
+                    {String(startIdx + index + 1).padStart(2, "0")}
+                  </div>
 
-                    {/* Number */}
-                    <div className="mb-5 text-xs font-semibold tracking-[0.15em] text-zinc-300">
-                      {String(startIdx + index + 1).padStart(2, "0")}
-                    </div>
+                  <h3 className="mt-3 font-display text-2xl font-medium leading-tight tracking-[-0.025em] text-[#24231F] transition-colors group-hover:text-[#455781]">
+                    <Link
+                      href={`/career/${slug}`}
+                      className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-[#68769D] focus-visible:ring-offset-4 focus-visible:ring-offset-[#FFFEF9]"
+                    >
+                      {title}
+                    </Link>
+                  </h3>
 
-                    {/* Title */}
-                    <h3 className="font-serif text-2xl font-medium leading-tight tracking-[-0.025em] text-zinc-950 transition-colors duration-200 group-hover:text-orange-600">
-                      <Link
-                        href={`/career/${slug}`}
-                        className="outline-none focus-visible:rounded focus-visible:ring-2 focus-visible:ring-orange-500"
-                      >
-                        {title}
-                      </Link>
-                    </h3>
+                  <p className="mt-4 line-clamp-3 text-sm leading-6 text-[#777970]">{excerpt}</p>
 
-                    {/* Excerpt */}
-                    <p className="mt-4 line-clamp-3 text-sm leading-6 text-zinc-500">{excerpt}</p>
-
-                    {/* Bottom */}
-                    <div className="mt-auto pt-8">
-                      <Link
-                        href={`/career/${slug}`}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-900 transition-all duration-200 group-hover:gap-3 group-hover:text-orange-600"
-                      >
-                        Read guide
-                        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                      </Link>
-                    </div>
+                  <div className="mt-auto pt-7">
+                    <Link
+                      href={`/career/${slug}`}
+                      className="group/link inline-flex items-center gap-2 text-sm font-semibold text-[#24231F] transition-colors hover:text-[#455781]"
+                    >
+                      Read guide
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
+                    </Link>
                   </div>
                 </article>
               );
             })}
           </div>
         ) : (
-          <div className="border border-black/[0.07] bg-white px-6 py-20 text-center">
-            <h3 className="font-serif text-2xl font-medium text-zinc-950">No career guides found</h3>
+          <div className="border-y border-[#EAE8E0] py-20 text-center">
+            <h3 className="font-display text-2xl font-medium text-[#24231F]">
+              No career guides found
+            </h3>
 
-            <p className="mt-3 text-sm text-zinc-500">Try returning to the first page.</p>
+            <p className="mt-3 text-sm text-[#777970]">Try returning to the first page.</p>
 
             <Link
               href="/career?page=1"
-              className="mt-7 inline-flex bg-zinc-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
+              className="mt-7 inline-flex items-center gap-2 bg-black px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#24231F]"
             >
               View career guides
+              <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         )}
 
-        {/* ===================================================
-            PAGINATION
-        ==================================================== */}
+        {/* PAGINATION */}
         {totalPages > 1 && (
           <nav
             aria-label="Career guides pagination"
-            className="mt-14 flex flex-col items-center justify-center gap-5 border-t border-black/[0.07] pt-8 sm:flex-row"
+            className="mt-12 flex flex-col items-center justify-center gap-5 border-t border-[#EAE8E0] pt-8 sm:flex-row"
           >
-            {/* Previous */}
             {page > 1 ? (
               <Link
                 href={`/career?page=${page - 1}`}
-                className="inline-flex h-11 items-center gap-2 border border-black/8 bg-white px-5 text-sm font-semibold text-zinc-700 transition-all hover:border-black/15 hover:bg-zinc-50 hover:text-zinc-950"
+                className="inline-flex h-11 items-center gap-2 border border-[#EAE8E0] px-5 text-sm font-semibold text-[#62645D] transition hover:border-[#68769D] hover:text-[#455781]"
                 aria-label="Previous page"
               >
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -487,7 +447,7 @@ export default async function CareerList({ searchParams }) {
             ) : (
               <span
                 aria-disabled="true"
-                className="inline-flex h-11 cursor-not-allowed items-center gap-2 border border-black/5 bg-zinc-100 px-5 text-sm font-semibold text-zinc-300"
+                className="inline-flex h-11 cursor-not-allowed items-center gap-2 border border-[#EAE8E0] px-5 text-sm font-semibold text-[#B4B3AA]"
               >
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path d="M13 8H3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
@@ -503,14 +463,13 @@ export default async function CareerList({ searchParams }) {
               </span>
             )}
 
-            {/* Page numbers */}
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1">
               {pageNumbers.map((item, index) => {
                 if (item === "left-ellipsis" || item === "right-ellipsis") {
                   return (
                     <span
                       key={`${item}-${index}`}
-                      className="flex h-11 w-9 items-center justify-center text-sm text-zinc-400"
+                      className="flex h-11 w-9 items-center justify-center text-sm text-[#9A9B94]"
                     >
                       …
                     </span>
@@ -525,10 +484,10 @@ export default async function CareerList({ searchParams }) {
                     href={`/career?page=${item}`}
                     aria-current={isActive ? "page" : undefined}
                     className={[
-                      "flex h-11 min-w-11 items-center justify-center px-3 text-sm font-semibold transition-all",
+                      "flex h-11 min-w-11 items-center justify-center px-3 text-sm font-semibold transition-colors",
                       isActive
-                        ? "bg-zinc-950 text-white shadow-sm"
-                        : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950",
+                        ? "bg-[#24231F] text-white"
+                        : "text-[#62645D] hover:bg-[#F5F3EC] hover:text-[#24231F]",
                     ].join(" ")}
                   >
                     {item}
@@ -537,11 +496,10 @@ export default async function CareerList({ searchParams }) {
               })}
             </div>
 
-            {/* Next */}
             {page < totalPages ? (
               <Link
                 href={`/career?page=${page + 1}`}
-                className="inline-flex h-11 items-center gap-2 border border-black/8 bg-white px-5 text-sm font-semibold text-zinc-700 transition-all hover:border-black/15 hover:bg-zinc-50 hover:text-zinc-950"
+                className="inline-flex h-11 items-center gap-2 border border-[#EAE8E0] px-5 text-sm font-semibold text-[#62645D] transition hover:border-[#68769D] hover:text-[#455781]"
                 aria-label="Next page"
               >
                 Next
@@ -559,7 +517,7 @@ export default async function CareerList({ searchParams }) {
             ) : (
               <span
                 aria-disabled="true"
-                className="inline-flex h-11 cursor-not-allowed items-center gap-2 border border-black/5 bg-zinc-100 px-5 text-sm font-semibold text-zinc-300"
+                className="inline-flex h-11 cursor-not-allowed items-center gap-2 border border-[#EAE8E0] px-5 text-sm font-semibold text-[#B4B3AA]"
               >
                 Next
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -578,40 +536,30 @@ export default async function CareerList({ searchParams }) {
         )}
       </section>
 
-      {/* =====================================================
-          CTA
-      ====================================================== */}
-      <section className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-12 lg:pb-24">
-        <div className="relative overflow-hidden bg-zinc-950 px-7 py-12 sm:px-10 sm:py-14 lg:px-14">
-          {/* Background decoration */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 bg-orange-500/20 blur-3xl"
-          />
+      {/* FINAL CTA */}
+      <section className="border-t border-[#EAE8E0] bg-[#F5F3EC]">
+        <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20 lg:px-12">
+          <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+            <div className="max-w-3xl">
+              <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#68769D]">
+                <Sparkles className="h-4 w-4" />
+                Ready for your next opportunity?
+              </p>
 
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 bg-blue-500/10 blur-3xl"
-          />
+              <h2 className="mt-5 font-display text-3xl font-medium leading-tight tracking-[-0.03em] text-[#24231F] sm:text-4xl lg:text-5xl">
+                Build a Resume Tailored to Your Target Career
+              </h2>
 
-          <div className="relative max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.15em] text-orange-400">
-              Ready for your next opportunity?
-            </p>
+              <p className="mt-5 max-w-2xl text-base leading-7 text-[#62645D]">
+                Combine role-specific insights from our career guides with NextCV&apos;s ATS resume
+                builder. Pass automated screening filters and land more interviews.
+              </p>
+            </div>
 
-            <h2 className="mt-4 font-serif text-3xl font-medium leading-tight tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl">
-              Build a Resume Tailored to Your Target Career
-            </h2>
-
-            <p className="mt-5 max-w-2xl text-base leading-7 text-zinc-400">
-              Combine role-specific insights from our career guides with NextCV&apos;s ATS resume
-              builder. Pass automated screening filters and land more interviews.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <Link
                 href="/ats-resume-builder"
-                className="inline-flex items-center justify-center gap-2 bg-orange-500 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-orange-600"
+                className="inline-flex items-center justify-center gap-2 bg-black px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#24231F]"
               >
                 Build ATS Resume Free
                 <ArrowRight className="h-4 w-4" />
@@ -619,7 +567,7 @@ export default async function CareerList({ searchParams }) {
 
               <Link
                 href="/ats-resume-checker"
-                className="inline-flex items-center justify-center gap-2 border border-white/20 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 border border-[#DCD9CF] bg-transparent px-6 py-3.5 text-sm font-semibold text-[#24231F] transition hover:border-[#68769D] hover:bg-[#F0F1F6] hover:text-[#455781]"
               >
                 Check Resume Score
               </Link>

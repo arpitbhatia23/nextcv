@@ -8,6 +8,7 @@ import { ArrowUpRight, Check, Eye, X } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import resumeTemplateCatalog from "@/shared/utils/resumeTemplateCatlog";
 import BuildButton from "./BuildButton";
+
 const filters = ["All", "ATS", "Modern", "Classic", "Tech", "Creative", "Freshers"];
 
 const catalogTemplates = resumeTemplateCatalog.flatMap(tier =>
@@ -58,14 +59,6 @@ const templates = [
     audience: "Designers · Marketing · Creative roles",
     categories: ["Creative", "Modern"],
     alt: "Creative resume layout preview",
-  },
-  {
-    image: "/professionalclean.webp",
-    title: "Professional",
-    catalogKey: "ProfessionalClean",
-    audience: "Students · Graduates · First applications",
-    categories: ["ATS", "Classic", "Freshers"],
-    alt: "Professional resume layout preview",
   },
 ];
 
@@ -146,26 +139,26 @@ export default function TemplatesSection({
   }, [preview]);
 
   return (
-    <section id="templates" className="bg-[#F8F7F3] py-20 sm:py-24">
+    <section id="templates" className="bg-[#FFFEF9] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Section header */}
-        <div className="flex flex-col gap-5 border-b border-[#e2e0d9] pb-7 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-5 border-b border-[#EAE8E0] pb-7 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#111111]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#62645D]">
               A good starting point
             </p>
 
-            <h2 className="mt-3 font-serif text-3xl leading-tight text-[#17201C] sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl leading-tight text-[#24231F] sm:text-4xl">
               {title}
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-6 text-[#626962]">{description}</p>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-[#62645D]">{description}</p>
           </div>
 
           {showViewAll && (
             <Link
               href="/templates"
-              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#111111] underline decoration-[#8c8c85] underline-offset-4 hover:text-[#000000] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111]"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[#24231F] underline decoration-[#A5A59B] underline-offset-4 hover:text-[#62645D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24231F]"
             >
               View all resume templates
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
@@ -182,12 +175,16 @@ export default function TemplatesSection({
           {filters.map(filter => (
             <Button
               key={filter}
-              variant={activeFilter === filter ? "default" : "outline"}
+              variant="ghost"
               size="sm"
               type="button"
               aria-pressed={activeFilter === filter}
               onClick={() => setActiveFilter(filter)}
-              className="min-h-10 shrink-0 px-3.5 text-xs font-medium"
+              className={`min-h-10 shrink-0 rounded-none border-b px-3.5 text-xs font-medium ${
+                activeFilter === filter
+                  ? "border-[#24231F] bg-transparent text-[#24231F]"
+                  : "border-transparent bg-transparent text-[#62645D] hover:border-[#A5A59B] hover:bg-transparent"
+              }`}
             >
               {filter}
             </Button>
@@ -205,7 +202,7 @@ export default function TemplatesSection({
                   triggerRef.current = event.currentTarget;
                   setPreview(template);
                 }}
-                className="relative block aspect-4/3 w-full overflow-hidden border border-[#dfded8] bg-[#eeede8] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
+                className="relative block aspect-4/3 w-full overflow-hidden border border-[#EAE8E0] bg-[#F8F6EF] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24231F] focus-visible:ring-offset-2"
                 aria-label={`Preview ${template.title} resume template`}
               >
                 <Image
@@ -217,20 +214,20 @@ export default function TemplatesSection({
                   className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
 
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 border border-[#deded8] bg-white/95 px-2.5 py-1.5 text-[10px] font-semibold text-[#333e36]">
+                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 bg-[#FFFEF9]/95 px-2.5 py-1.5 text-[10px] font-semibold text-[#24231F]">
                   <Eye aria-hidden="true" className="h-3.5 w-3.5" />
                   Preview
                 </span>
               </button>
 
               {/* Template details */}
-              <div className="flex items-start justify-between gap-4 pt-4">
+              <div className="mt-4 flex items-start justify-between gap-4 border-t border-[#EAE8E0] pt-4">
                 <div className="min-w-0">
-                  <h3 className="text-sm font-semibold text-[#202a23]">{template.title}</h3>
+                  <h3 className="text-sm font-semibold text-[#24231F]">{template.title}</h3>
 
-                  <p className="mt-1.5 text-xs leading-5 text-[#697068]">{template.audience}</p>
+                  <p className="mt-1.5 text-xs leading-5 text-[#62645D]">{template.audience}</p>
 
-                  <span className="mt-2 inline-flex border border-[#dfded8] bg-[#f2f1ec] px-2 py-1 text-xs font-semibold text-[#111111]">
+                  <span className="mt-2 inline-flex border-l border-[#EAE8E0] py-1 pl-2 text-xs font-semibold text-[#24231F]">
                     {template.tierName} · ₹{template.price}
                   </span>
                 </div>
@@ -245,13 +242,13 @@ export default function TemplatesSection({
 
         {/* Empty state */}
         {visibleTemplates.length === 0 && (
-          <div className="mt-10 border border-[#e2e0d9] bg-white p-10 text-center">
-            <p className="text-sm text-[#626962]">No templates found for this category.</p>
+          <div className="mt-10 border-y border-[#EAE8E0] py-10 text-center">
+            <p className="text-sm text-[#62645D]">No templates found for this category.</p>
 
             <Button
-              variant="outline"
+              variant="ghost"
               size="sm"
-              className="mt-4"
+              className="mt-4 text-[#24231F] underline underline-offset-4"
               onClick={() => setActiveFilter("All")}
             >
               View all templates
@@ -261,14 +258,14 @@ export default function TemplatesSection({
 
         {/* Bottom CTA */}
         {showViewAll && (
-          <div className="mt-10 flex flex-col items-start gap-3 border-t border-[#e2e0d9] pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-[#626962]">
+          <div className="mt-10 flex flex-col items-start gap-3 border-t border-[#EAE8E0] pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-[#62645D]">
               Find a layout that works for your next application.
             </p>
 
             <Link
               href="/templates"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#111111] hover:text-[#000000]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#24231F] hover:text-[#62645D]"
             >
               Explore all templates
               <ArrowUpRight className="h-4 w-4" />
@@ -280,7 +277,7 @@ export default function TemplatesSection({
       {/* Preview modal */}
       {preview && (
         <div
-          className="fixed inset-0 z-70 flex items-center justify-center bg-[#111916]/75 p-4"
+          className="fixed inset-0 z-70 flex items-center justify-center bg-[#24231F]/70 p-4"
           onMouseDown={event => {
             if (event.target === event.currentTarget) {
               setPreview(null);
@@ -292,16 +289,16 @@ export default function TemplatesSection({
             aria-modal="true"
             aria-labelledby="template-preview-title"
             ref={dialogRef}
-            className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden border border-white/20 bg-[#f8f7f3] shadow-2xl"
+            className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden bg-[#FFFEF9]"
           >
             {/* Modal header */}
-            <div className="flex items-center justify-between gap-4 border-b border-[#e1dfd7] px-4 py-3 sm:px-5">
+            <div className="flex items-center justify-between gap-4 border-b border-[#EAE8E0] px-4 py-3 sm:px-5">
               <div>
-                <h3 id="template-preview-title" className="text-sm font-semibold text-[#202a23]">
+                <h3 id="template-preview-title" className="text-sm font-semibold text-[#24231F]">
                   {preview.title} template
                 </h3>
 
-                <p className="mt-0.5 text-xs text-[#687068]">
+                <p className="mt-0.5 text-xs text-[#62645D]">
                   {preview.tierName} · ₹{preview.price} · {preview.audience}
                 </p>
               </div>
@@ -313,7 +310,7 @@ export default function TemplatesSection({
                 type="button"
                 onClick={() => setPreview(null)}
                 aria-label="Close template preview"
-                className="shrink-0 text-[#505951] hover:bg-[#ebeae4]"
+                className="shrink-0 text-[#24231F] hover:bg-[#F7F6F0]"
               >
                 <X aria-hidden="true" className="h-5 w-5" />
               </Button>
@@ -321,7 +318,7 @@ export default function TemplatesSection({
 
             {/* Preview image */}
             <div className="relative min-h-0 flex-1 overflow-auto p-4 sm:p-6">
-              <div className="relative mx-auto aspect-4/3 max-h-[65vh] w-full max-w-xl">
+              <div className="relative mx-auto aspect-4/3 max-h-[65vh] w-full max-w-xl overflow-hidden border border-[#EAE8E0] bg-[#F8F6EF]">
                 <Image
                   src={preview.image}
                   alt={preview.alt}
@@ -333,9 +330,9 @@ export default function TemplatesSection({
             </div>
 
             {/* Modal footer */}
-            <div className="flex flex-col gap-3 border-t border-[#e1dfd7] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-              <p className="flex items-center gap-2 text-xs text-[#626962]">
-                <Check aria-hidden="true" className="h-4 w-4 text-[#111111]" />
+            <div className="flex flex-col gap-3 border-t border-[#EAE8E0] px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+              <p className="flex items-center gap-2 text-xs text-[#62645D]">
+                <Check aria-hidden="true" className="h-4 w-4 text-[#24231F]" />
                 Free to build; pay once when ready to download.
               </p>
 

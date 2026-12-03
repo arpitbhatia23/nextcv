@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Mail, ArrowRight } from "lucide-react";
-import Logo2 from "../Logo2";
 import { GetYear } from "./getyear";
 import seoPages from "../../../app/(landingPage)/seo-pages.json";
 import PrivacyPreferencesButton from "../PrivacyPreferencesButton";
@@ -261,7 +260,7 @@ const footerGroups = [
 
 export const Footer = () => {
   return (
-    <footer className="border-t border-white/10 bg-slate-950 text-white">
+    <footer className="border-t border-border bg-background text-foreground">
       <div className="nc-container py-12 sm:py-14">
         {/* ===============================================
             TOP FOOTER
@@ -270,17 +269,17 @@ export const Footer = () => {
         <div className="grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-20">
           {/* BRAND */}
           <div className="max-w-sm">
-            <Link href="/" aria-label="NextCV home" className="inline-flex rounded-lg">
-              <Logo2 color="white" ClassName="h-10 w-24" />
+            <Link href="/" aria-label="NextCV home" className="inline-flex">
+              <span className="text-lg font-semibold leading-none text-foreground">NextCV</span>
             </Link>
 
-            <p className="mt-5 text-sm leading-6 text-slate-400">
+            <p className="mt-5 text-sm leading-6 text-muted-foreground">
               Resume builder, AI writing, ATS review, and career tools for students and job seekers.
             </p>
 
             <a
               href="mailto:help@nextcv.in"
-              className="mt-5 inline-flex items-center gap-2 text-sm text-slate-300 transition hover:text-white"
+              className="mt-5 inline-flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"
             >
               <Mail className="h-4 w-4" />
               help@nextcv.in
@@ -294,14 +293,14 @@ export const Footer = () => {
           >
             {footerGroups.map(group => (
               <div key={group.title}>
-                <div className="text-lg font-semibold text-white">{group.title}</div>
+                <div className="text-lg font-medium text-foreground">{group.title}</div>
 
                 <ul className="mt-4 space-y-3">
                   {group.links.map(link => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-sm text-slate-400 transition hover:text-white"
+                        className="text-sm text-muted-foreground transition hover:text-foreground"
                       >
                         {link.label}
                       </Link>
@@ -320,16 +319,16 @@ export const Footer = () => {
         {seoFooterGroups.length > 0 && (
           <section
             aria-labelledby="career-resume-guides"
-            className="mt-14 border-t border-white/10 pt-10"
+            className="mt-14 border-t border-border pt-10"
           >
             {/* HEADER */}
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 id="career-resume-guides" className="text-lg font-semibold text-white">
+                <h2 id="career-resume-guides" className="text-lg font-medium text-foreground">
                   Career & Resume Guides
                 </h2>
 
-                <p className="mt-1 max-w-2xl text-sm text-slate-500">
+                <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
                   Resume formats, ATS guidance, company-specific resume guides, and career resources
                   for Indian job seekers.
                 </p>
@@ -338,7 +337,7 @@ export const Footer = () => {
               <Link
                 href="/career"
                 aria-label="View all career and resume guides"
-                className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-slate-300 transition hover:text-white"
+                className="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-foreground transition hover:underline"
               >
                 View all guides
                 <ArrowRight className="h-4 w-4" />
@@ -349,14 +348,14 @@ export const Footer = () => {
             <div className="mt-8 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
               {seoFooterGroups.map(group => (
                 <div key={group.category}>
-                  <h3 className="text-sm font-semibold text-white">{group.category}</h3>
+                  <h3 className="text-sm font-medium text-foreground">{group.category}</h3>
 
                   <ul className="mt-4 space-y-3">
                     {group.links.slice(0, 5).map(link => (
                       <li key={link.href}>
                         <Link
                           href={link.href}
-                          className="text-sm leading-5 text-slate-400 transition hover:text-white"
+                          className="text-sm leading-5 text-muted-foreground transition hover:text-foreground"
                         >
                           {link.label}
                         </Link>
@@ -369,7 +368,7 @@ export const Footer = () => {
                     <Link
                       href="/career"
                       aria-label={`View more ${group.category}`}
-                      className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-slate-500 transition hover:text-white"
+                      className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition hover:text-foreground"
                     >
                       More guides
                       <ArrowRight className="h-3 w-3" />
@@ -385,12 +384,16 @@ export const Footer = () => {
             BOTTOM FOOTER
         =============================================== */}
 
-        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-5 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
             <GetYear />
           </p>
 
-          <div className="flex flex-wrap items-center gap-3"><PrivacyPreferencesButton /><span>·</span><p>Free to build · One-time payment · No subscription</p></div>
+          <div className="flex flex-wrap items-center gap-3">
+            <PrivacyPreferencesButton />
+            <span>·</span>
+            <p>Free to build · One-time payment · No subscription</p>
+          </div>
         </div>
       </div>
     </footer>

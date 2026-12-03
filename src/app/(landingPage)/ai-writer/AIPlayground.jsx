@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Sparkles, Wand2, Copy, Check, RefreshCw, ArrowRight, Bot, Zap } from "lucide-react";
+import { Sparkles, Copy, Check, RefreshCw, ArrowRight, Bot } from "lucide-react";
 import Link from "next/link";
 
 const ROLE_SAMPLES = {
@@ -79,6 +79,12 @@ const ROLE_SAMPLES = {
   },
 };
 
+const TABS = [
+  { id: "bullets", label: "Experience bullets" },
+  { id: "summary", label: "Professional summary" },
+  { id: "skills", label: "Key skills" },
+];
+
 export default function AIPlayground() {
   const [selectedRole, setSelectedRole] = useState("Software Engineer");
   const [activeTab, setActiveTab] = useState("bullets");
@@ -87,10 +93,14 @@ export default function AIPlayground() {
 
   const currentData = ROLE_SAMPLES[selectedRole];
 
-  const handleCopy = text => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async text => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
   };
 
   const handleSimulateRegenerate = () => {
@@ -98,206 +108,187 @@ export default function AIPlayground() {
     setTimeout(() => setIsGenerating(false), 600);
   };
 
+  const getCopyContent = () => {
+    if (activeTab === "bullets") return currentData.bullets.join("\n");
+    if (activeTab === "summary") return currentData.summary;
+    return currentData.skills.join(", ");
+  };
+
+  const getCopyLabel = () => {
+    if (activeTab === "bullets") return "Copy bullets";
+    if (activeTab === "summary") return "Copy summary";
+    return "Copy skills";
+  };
+
   return (
-    <div className="bg-white border border-slate-200  p-6 sm:p-8 shadow-sm relative overflow-hidden">
-      {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6 mb-6">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10  bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600">
-            <Bot className="w-5 h-5 text-indigo-600" />
+    <section className="relative overflow-hidden border-y border-[#DCD9D0] bg-[#FFFEF9]">
+      {/* Playground header */}
+      <div className="flex flex-col gap-6 border-b border-[#DCD9D0] px-5 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="flex items-start gap-4">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#DCD9D0] text-[#171714]">
+            <Bot className="h-5 w-5" />
           </div>
+
           <div>
-            <h3 className="text-lg font-bold text-[#071644] flex items-center gap-2">
-              Interactive AI Generator Demo{" "}
-              <Zap className="w-4 h-4 text-amber-500 fill-amber-500" />
+            <p className="mb-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+              Interactive preview
+            </p>
+            <h3 className="font-display text-xl text-[#171714] sm:text-2xl">
+              Resume content, <span className="italic">by role.</span>
             </h3>
-            <p className="text-xs text-slate-500">
-              Select a target job role to preview live AI outputs
+            <p className="mt-2 max-w-xl text-sm leading-6 text-[#66655E]">
+              Explore example summaries, experience bullets, and skills for different career paths.
             </p>
           </div>
         </div>
 
         <button
+          type="button"
           onClick={handleSimulateRegenerate}
           disabled={isGenerating}
-          className="self-start sm:self-auto px-4 py-2 bg-slate-50 hover:bg-slate-100 border border-slate-200  text-xs font-semibold text-slate-700 flex items-center gap-2 transition-all hover:scale-105 active:scale-95"
+          className="inline-flex w-full items-center justify-center gap-2 border border-[#DCD9D0] px-4 py-3 text-xs font-medium text-[#171714] transition-colors hover:bg-[#F5F3EC] disabled:cursor-wait disabled:opacity-60 sm:w-auto"
         >
-          <RefreshCw
-            className={`w-3.5 h-3.5 text-indigo-600 ${isGenerating ? "animate-spin" : ""}`}
-          />
-          {isGenerating ? "Regenerating..." : "Simulate AI Generation"}
+          <RefreshCw className={`h-3.5 w-3.5 ${isGenerating ? "animate-spin" : ""}`} />
+          {isGenerating ? "Refreshing preview..." : "Refresh preview"}
         </button>
       </div>
 
-      {/* Role Tabs */}
-      <div className="flex flex-wrap gap-2 mb-6">
-        {Object.keys(ROLE_SAMPLES).map(role => (
-          <button
-            key={role}
-            onClick={() => setSelectedRole(role)}
-            className={`px-4 py-2  text-xs sm:text-sm font-semibold transition-all ${
-              selectedRole === role
-                ? "bg-indigo-600 text-white shadow-sm scale-105"
-                : "bg-slate-50 text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200"
-            }`}
+      <div className="px-5 py-7 sm:px-8 sm:py-9">
+        {/* Role selector */}
+        <div className="mb-8">
+          <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+            Choose a job role
+          </p>
+
+          <div className="flex flex-wrap gap-x-5 gap-y-3">
+            {Object.keys(ROLE_SAMPLES).map(role => (
+              <button
+                key={role}
+                type="button"
+                onClick={() => {
+                  setSelectedRole(role);
+                  setCopied(false);
+                }}
+                className={`border-b pb-2 text-sm transition-colors ${
+                  selectedRole === role
+                    ? "border-[#171714] font-medium text-[#171714]"
+                    : "border-transparent text-[#77766E] hover:border-[#DCD9D0] hover:text-[#171714]"
+                }`}
+              >
+                {role}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Content tabs */}
+        <div className="flex flex-wrap gap-x-6 border-b border-[#DCD9D0]">
+          {TABS.map(tab => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                setActiveTab(tab.id);
+                setCopied(false);
+              }}
+              className={`relative -mb-px border-b pb-3 text-xs transition-colors sm:text-sm ${
+                activeTab === tab.id
+                  ? "border-[#171714] font-medium text-[#171714]"
+                  : "border-transparent text-[#77766E] hover:text-[#171714]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Output */}
+        <div className="pt-6">
+          <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+                Sample output
+              </p>
+              <p className="mt-1 text-sm text-[#171714]">{selectedRole}</p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => handleCopy(getCopyContent())}
+              className="inline-flex items-center gap-2 self-start border border-[#DCD9D0] px-3 py-2 text-xs font-medium text-[#171714] transition-colors hover:bg-[#F5F3EC] sm:self-auto"
+            >
+              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+              {copied ? "Copied" : getCopyLabel()}
+            </button>
+          </div>
+
+          <div aria-live="polite" className="min-h-55 border-y border-[#DCD9D0] py-5">
+            {isGenerating ? (
+              <div className="flex min-h-45 flex-col items-center justify-center gap-3 text-center">
+                <Sparkles className="h-6 w-6 animate-pulse text-[#77766E]" />
+                <p className="text-xs text-[#66655E]">Refreshing the sample preview...</p>
+              </div>
+            ) : (
+              <>
+                {activeTab === "bullets" && (
+                  <ul className="divide-y divide-[#EAE8E0]">
+                    {currentData.bullets.map((bullet, index) => (
+                      <li
+                        key={index}
+                        className="flex gap-4 py-4 text-sm leading-6 text-[#393832] first:pt-0 last:pb-0"
+                      >
+                        <span className="mt-0.5 shrink-0 font-display text-sm italic text-[#99978E]">
+                          0{index + 1}
+                        </span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {activeTab === "summary" && (
+                  <p className="max-w-3xl font-display text-lg leading-8 text-[#393832] sm:text-xl sm:leading-9">
+                    “{currentData.summary}”
+                  </p>
+                )}
+
+                {activeTab === "skills" && (
+                  <div className="flex flex-wrap gap-x-3 gap-y-2">
+                    {currentData.skills.map((skill, index) => (
+                      <span
+                        key={index}
+                        className="border-b border-[#DCD9D0] pb-1 text-sm text-[#393832]"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          <p className="mt-4 text-xs leading-5 text-[#77766E]">
+            These are illustrative examples. Use accurate details from your own experience and
+            verify any metrics before adding them to your resume.
+          </p>
+        </div>
+
+        {/* Footer CTA */}
+        <div className="mt-8 flex flex-col gap-4 border-t border-[#DCD9D0] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-md text-sm leading-6 text-[#66655E]">
+            Build your own resume with content tailored to your experience and target role.
+          </p>
+
+          <Link
+            href="/"
+            className="inline-flex w-full items-center justify-center gap-3 bg-[#171714] px-6 py-3 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832] sm:w-auto"
           >
-            {role}
-          </button>
-        ))}
+            Use AI writer in builder
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </div>
-
-      {/* Section Tabs */}
-      <div className="flex border-b border-slate-100 gap-6 mb-6 text-xs sm:text-sm font-medium text-slate-500">
-        <button
-          onClick={() => setActiveTab("bullets")}
-          className={`pb-3 relative transition-colors ${
-            activeTab === "bullets" ? "text-indigo-600 font-bold" : "hover:text-slate-800"
-          }`}
-        >
-          Experience Bullets
-          {activeTab === "bullets" && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600 " />
-          )}
-        </button>
-
-        <button
-          onClick={() => setActiveTab("summary")}
-          className={`pb-3 relative transition-colors ${
-            activeTab === "summary" ? "text-indigo-600 font-bold" : "hover:text-slate-800"
-          }`}
-        >
-          Professional Summary
-          {activeTab === "summary" && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600 " />
-          )}
-        </button>
-
-        <button
-          onClick={() => setActiveTab("skills")}
-          className={`pb-3 relative transition-colors ${
-            activeTab === "skills" ? "text-indigo-600 font-bold" : "hover:text-slate-800"
-          }`}
-        >
-          Key Skills
-          {activeTab === "skills" && (
-            <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600 " />
-          )}
-        </button>
-      </div>
-
-      {/* Output Content Area */}
-      <div className="bg-slate-50 border border-slate-200  p-6 min-h-50 relative font-sans">
-        {isGenerating ? (
-          <div className="flex flex-col items-center justify-center py-12 space-y-3">
-            <Sparkles className="w-8 h-8 text-indigo-600 animate-spin" />
-            <p className="text-xs text-indigo-700 font-medium">
-              Gemini AI generating ATS-optimized content...
-            </p>
-          </div>
-        ) : (
-          <div>
-            {activeTab === "bullets" && (
-              <div className="space-y-3">
-                <div className="flex justify-between items-center mb-2">
-                  <span className="text-xs uppercase tracking-wider font-semibold text-slate-500">
-                    Generated Action Bullets ({selectedRole})
-                  </span>
-                  <button
-                    onClick={() => handleCopy(currentData.bullets.join("\n"))}
-                    className="text-xs text-indigo-600 hover:text-indigo-700 flex items-center gap-1.5 bg-indigo-50 px-3 py-1  border border-indigo-100 font-semibold"
-                  >
-                    {copied ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    ) : (
-                      <Copy className="w-3.5 h-3.5" />
-                    )}
-                    {copied ? "Copied All!" : "Copy Bullets"}
-                  </button>
-                </div>
-                <ul className="space-y-3">
-                  {currentData.bullets.map((b, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-start gap-3 bg-white p-3.5  border border-slate-200 text-slate-700 text-xs sm:text-sm leading-relaxed shadow-xs"
-                    >
-                      <span className="w-1.5 h-1.5  bg-indigo-600 mt-2 shrink-0" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {activeTab === "summary" && (
-              <div className="space-y-3">
-                <div className="flex justify-between items-center mb-2">
-                  <span className="text-xs uppercase tracking-wider font-semibold text-slate-500">
-                    Generated Summary ({selectedRole})
-                  </span>
-                  <button
-                    onClick={() => handleCopy(currentData.summary)}
-                    className="text-xs text-indigo-600 hover:text-indigo-700 flex items-center gap-1.5 bg-indigo-50 px-3 py-1  border border-indigo-100 font-semibold"
-                  >
-                    {copied ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    ) : (
-                      <Copy className="w-3.5 h-3.5" />
-                    )}
-                    {copied ? "Copied!" : "Copy Summary"}
-                  </button>
-                </div>
-                <div className="bg-white p-4  border border-slate-200 text-slate-700 text-xs sm:text-sm leading-relaxed shadow-xs">
-                  "{currentData.summary}"
-                </div>
-              </div>
-            )}
-
-            {activeTab === "skills" && (
-              <div className="space-y-3">
-                <div className="flex justify-between items-center mb-2">
-                  <span className="text-xs uppercase tracking-wider font-semibold text-slate-500">
-                    Recommended ATS Keywords ({selectedRole})
-                  </span>
-                  <button
-                    onClick={() => handleCopy(currentData.skills.join(", "))}
-                    className="text-xs text-indigo-600 hover:text-indigo-700 flex items-center gap-1.5 bg-indigo-50 px-3 py-1  border border-indigo-100 font-semibold"
-                  >
-                    {copied ? (
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    ) : (
-                      <Copy className="w-3.5 h-3.5" />
-                    )}
-                    {copied ? "Copied All!" : "Copy Skills"}
-                  </button>
-                </div>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {currentData.skills.map((skill, idx) => (
-                    <span
-                      key={idx}
-                      className="px-3 py-1.5 bg-indigo-50 border border-indigo-100 text-indigo-700  text-xs font-semibold"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-
-      {/* Action Footer */}
-      <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
-        <p className="text-xs text-slate-500 text-center sm:text-left">
-          Like what you see? Generate unlimited AI descriptions for your full resume.
-        </p>
-        <Link
-          href="/"
-          className="w-full sm:w-auto px-6 py-2.5  bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 transition-all hover:scale-105"
-        >
-          Use AI Writer In Builder <ArrowRight className="w-4 h-4" />
-        </Link>
-      </div>
-    </div>
+    </section>
   );
 }

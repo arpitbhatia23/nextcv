@@ -218,40 +218,46 @@ export default function ProductPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F8F7F3] text-[#17201C]">
+    <main className="min-h-screen bg-[#FFFEF9] text-[#24231F]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Header */}
-      <section className="border-b border-[#E3E2DC] pt-28 sm:pt-32 pb-16 sm:pb-20">
+      <section className="border-b border-[#EAE8E0] pb-16 pt-28 sm:pb-20 sm:pt-32">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-3xl">
-            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#465B9E]">
-              <Sparkles aria-hidden="true" className="h-4 w-4" /> Connected Career Product Suite
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#68769D]">
+              <Sparkles aria-hidden="true" className="h-4 w-4" />
+              Connected Career Product Suite
             </p>
-            <h1 className="mt-4 font-serif text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.1] text-[#17201C]">
+
+            <h1 className="mt-4 font-serif text-3xl font-medium leading-[1.1] text-[#24231F] sm:text-4xl lg:text-5xl">
               Five dedicated tools. One cohesive career platform.
             </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-[#5B625C]">
+
+            <p className="mt-5 max-w-2xl text-base leading-7 text-[#62645D]">
               NextCV unites AI resume drafting, free ATS scoring, job-specific cover letters, online
               sharing links, and interactive portfolios into a single workflow — with one-time
               transparent pricing and no monthly subscription traps.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <BuildButton className="h-12  px-6 text-sm font-semibold text-white">
+              <BuildButton className="h-12 px-6 text-sm font-semibold text-white">
                 Start Building Free
               </BuildButton>
+
               <Link
                 href="/pricing"
-                className="inline-flex h-12 items-center justify-center gap-2 border border-[#E3E2DC] bg-white px-5 text-sm font-semibold text-[#17201C] transition-colors hover:bg-[#F1F0EB]"
+                className="inline-flex h-12 items-center justify-center gap-2 border border-[#EAE8E0] bg-transparent px-5 text-sm font-semibold text-[#24231F] transition-colors hover:bg-[#F5F3EC]"
               >
-                Compare All Plans <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                Compare All Plans
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
-            <p className="mt-4 text-xs text-[#8A908B]">
+
+            <p className="mt-4 text-xs text-[#777970]">
               Free to build and edit · ATS Checker always free · One-time payment from ₹49 · No
               monthly subscription
             </p>
@@ -259,21 +265,22 @@ export default function ProductPage() {
         </div>
       </section>
 
-      {/* Dedicated Products Grid */}
-      <section className="bg-white py-16 sm:py-20 border-b border-[#E3E2DC]">
+      {/* Dedicated Products */}
+      <section className="border-b border-[#EAE8E0] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#465B9E]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#68769D]">
               Explore by Feature
             </p>
-            <h2 className="mt-3 font-serif text-3xl leading-tight text-[#17201C] sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl leading-tight text-[#24231F] sm:text-4xl">
               Dedicated tools for every step of your job hunt
             </h2>
           </div>
 
-          <div className="mt-12 divide-y divide-[#E3E2DC] border-y border-[#E3E2DC]">
+          <div className="mt-12 divide-y divide-[#EAE8E0] border-y border-[#EAE8E0]">
             {productSuite.map(product => {
               const Icon = product.icon;
+
               return (
                 <article
                   key={product.number}
@@ -281,41 +288,45 @@ export default function ProductPage() {
                 >
                   <div>
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-xs font-semibold text-[#8A908B]">
+                      <span className="font-mono text-xs font-semibold text-[#8A8A80]">
                         {product.number}
                       </span>
-                      <span className="border border-[#E3E2DC] bg-[#FAF9F6] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#465B9E]">
+                      <span className="border border-[#EAE8E0] px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[#68769D]">
                         {product.badge}
                       </span>
                     </div>
 
                     <div className="mt-4 flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center border border-[#E3E2DC] bg-[#EEF0F7] text-[#465B9E]">
+                      <div className="flex h-10 w-10 items-center justify-center border border-[#EAE8E0] bg-[#F5F3EC] text-[#68769D]">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
-                      <h3 className="font-serif text-2xl text-[#17201C]">{product.title}</h3>
+                      <h3 className="font-serif text-2xl text-[#24231F]">{product.title}</h3>
                     </div>
 
-                    <p className="mt-1 text-xs font-medium text-[#465B9E]">{product.subtitle}</p>
+                    <p className="mt-1 text-xs font-medium text-[#68769D]">{product.subtitle}</p>
 
-                    <p className="mt-4 text-sm leading-6 text-[#5B625C]">{product.description}</p>
+                    <p className="mt-4 text-sm leading-6 text-[#62645D]">{product.description}</p>
 
                     <Link
                       href={product.href}
-                      className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#465B9E] hover:text-[#344B93]"
+                      className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#68769D] transition-colors hover:text-[#455781]"
                     >
-                      {product.action} <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                      {product.action}
+                      <ArrowRight aria-hidden="true" className="h-4 w-4" />
                     </Link>
                   </div>
 
-                  <div className="border border-[#E3E2DC] bg-[#FAF9F6] p-6 sm:p-8">
-                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8A908B]">
+                  <div className=" p-6 sm:p-8">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#777970]">
                       Core Capabilities
                     </p>
                     <ul className="mt-4 space-y-3">
                       {product.features.map(feat => (
-                        <li key={feat} className="flex items-start gap-2.5 text-xs text-[#17201C]">
-                          <Check className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+                        <li key={feat} className="flex items-start gap-2.5 text-xs text-[#24231F]">
+                          <Check
+                            className="mt-0.5 h-4 w-4 shrink-0 text-[#68769D]"
+                            aria-hidden="true"
+                          />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -329,22 +340,22 @@ export default function ProductPage() {
       </section>
 
       {/* Cross-product Architecture */}
-      <section className="py-16 sm:py-20 border-b border-[#E3E2DC]">
+      <section className="border-b border-[#EAE8E0] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#465B9E]">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#68769D]">
               The NextCV Advantage
             </span>
-            <h2 className="mt-3 font-serif text-3xl text-[#17201C] sm:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl text-[#24231F] sm:text-4xl">
               Enter your experience once. Use it everywhere.
             </h2>
-            <p className="mt-3 text-sm leading-6 text-[#5B625C]">
+            <p className="mt-3 text-sm leading-6 text-[#62645D]">
               Your resume details automatically feed your AI cover letter generator, public sharing
               profile, and personal portfolio website without duplicate data entry.
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 step: "01",
@@ -377,22 +388,24 @@ export default function ProductPage() {
             ].map(item => (
               <div
                 key={item.step}
-                className="border border-[#E3E2DC] bg-white p-6 shadow-xs flex flex-col justify-between"
+                className="flex flex-col justify-between border-t border-[#EAE8E0] py-6"
               >
                 <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-[#465B9E]">{item.step}</span>
-                    <span className="border border-[#E3E2DC] bg-[#FAF9F6] px-2 py-0.5 font-mono text-[9px] font-semibold text-[#5B625C]">
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="font-mono text-xs font-bold text-[#68769D]">{item.step}</span>
+                    <span className="text-right font-mono text-[9px] font-semibold text-[#777970]">
                       {item.badge}
                     </span>
                   </div>
-                  <h3 className="mt-3 font-serif text-lg font-medium text-[#17201C]">
+
+                  <h3 className="mt-4 font-serif text-lg font-medium text-[#24231F]">
                     {item.name}
                   </h3>
-                  <p className="mt-2 text-xs leading-5 text-[#5B625C]">{item.text}</p>
+                  <p className="mt-2 text-xs leading-5 text-[#62645D]">{item.text}</p>
                 </div>
-                <div className="mt-4 pt-3 border-t border-[#F1F0EB]">
-                  <span className="font-mono text-[10px] text-[#465B9E] font-medium">
+
+                <div className="mt-5 border-t border-[#EAE8E0] pt-3">
+                  <span className="font-mono text-[10px] font-medium text-[#68769D]">
                     {item.route}
                   </span>
                 </div>
@@ -403,55 +416,67 @@ export default function ProductPage() {
       </section>
 
       {/* FAQ Section */}
-      <section className="py-16 sm:py-20 border-b border-[#E3E2DC] bg-white">
+      <section className="border-b border-[#EAE8E0] py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-10">
           <div className="mb-10">
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#465B9E]">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#68769D]">
               Common Questions
             </span>
-            <h2 className="mt-3 font-serif text-3xl text-[#17201C] sm:text-4xl">
+
+            <h2 className="mt-3 font-serif text-3xl text-[#24231F] sm:text-4xl">
               Frequently asked questions
             </h2>
           </div>
-          <dl className="divide-y divide-[#E3E2DC]">
+
+          <div className="border-y border-[#EAE8E0]">
             {faqs.map(({ q, a }) => (
-              <div key={q} className="py-6">
-                <dt className="flex items-start justify-between gap-4">
-                  <span className="text-sm font-semibold text-[#17201C]">{q}</span>
-                  <ChevronDown
-                    className="h-4 w-4 shrink-0 text-[#8A908B] mt-0.5"
-                    aria-hidden="true"
-                  />
-                </dt>
-                <dd className="mt-3 text-sm leading-6 text-[#5B625C]">{a}</dd>
-              </div>
+              <details key={q} className="group border-b border-[#EAE8E0] last:border-b-0">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 [&::-webkit-details-marker]:hidden">
+                  <span className="text-sm font-semibold leading-6 text-[#24231F] transition-colors group-hover:text-[#68769D]">
+                    {q}
+                  </span>
+
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center  text-[#777970] transition-all duration-200 group-open:border-[#68769D] group-open:bg-[#F5F3EC] group-open:text-[#68769D]">
+                    <ChevronDown
+                      className="h-4 w-4 transition-transform duration-200 group-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </summary>
+
+                <div className="max-w-3xl pb-6 pr-10">
+                  <p className="text-sm leading-7 text-[#62645D]">{a}</p>
+                </div>
+              </details>
             ))}
-          </dl>
+          </div>
         </div>
       </section>
 
       {/* Bottom CTA */}
-      <section className="bg-[#17201C] py-16 text-white sm:py-20">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
+      <section className="py-16 sm:py-20">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 border-y border-[#EAE8E0] px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
           <div className="max-w-2xl">
-            <span className="border border-white/20 bg-white/10 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#A4B5DE]">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[#68769D]">
               Start Today
             </span>
-            <h2 className="mt-4 font-serif text-3xl sm:text-4xl leading-tight">
+            <h2 className="mt-4 font-serif text-3xl leading-tight text-[#24231F] sm:text-4xl">
               Build your resume free. Upgrade only when you download.
             </h2>
-            <p className="mt-3 text-sm text-[#A0A49F]">
+            <p className="mt-3 text-sm leading-6 text-[#62645D]">
               One-time pricing starting from ₹49. ATS checker always free. No recurring
               subscriptions.
             </p>
           </div>
+
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <BuildButton className="h-12 bg-[#465B9E] px-6 text-sm font-semibold text-white hover:bg-[#344B93]">
+            <BuildButton className="h-12 px-6 text-sm font-semibold text-white">
               Build Your Resume
             </BuildButton>
+
             <Link
               href="/pricing"
-              className="inline-flex h-12 items-center justify-center gap-2 border border-white/20 bg-white/5 px-6 text-sm font-semibold text-white hover:bg-white/10"
+              className="inline-flex h-12 items-center justify-center gap-2 border border-[#EAE8E0] px-6 text-sm font-semibold text-[#24231F] transition-colors hover:bg-[#F5F3EC]"
             >
               View Pricing
             </Link>

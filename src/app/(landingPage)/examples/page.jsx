@@ -42,129 +42,197 @@ export default function ExamplesPage() {
           __html: JSON.stringify(jsonLdSchema),
         }}
       />
-      <main className="min-h-screen bg-white text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900 relative overflow-hidden">
-        {/* Background Ambient Glows */}
-        <div className="pointer-events-none absolute inset-0 z-0">
-          <div className="absolute left-[28%] -top-20 h-112.5 w-150  bg-[#eef2ff] opacity-70 blur-[100px]" />
-          <div className="absolute right-0 top-60 h-100 w-125  bg-[#eef4ff] opacity-80 blur-[110px]" />
-        </div>
 
-        {/* Hero Section */}
-        <section className="relative pt-32 pb-16 px-6 max-w-7xl mx-auto z-10">
-          <div className="max-w-4xl mx-auto text-center space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1  bg-[#f2f3ff] border border-[#e4e7ff] text-[#3730d8] text-xs sm:text-sm font-semibold">
-              <BookOpen className="w-4 h-4 text-indigo-600" />
-              Resume examples · illustrative content
+      <main className="relative min-h-screen overflow-hidden bg-[#FFFEF9] font-sans text-[#171714] selection:bg-[#E8E5DC] selection:text-[#171714]">
+        {/* Hero */}
+        <section className="relative z-10 mx-auto max-w-7xl px-6 pb-16 pt-28 sm:pt-36 lg:px-10">
+          <div className="max-w-4xl space-y-7">
+            <div className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.16em] text-[#77766E]">
+              <BookOpen className="h-4 w-4" />
+              <span>Resume examples</span>
+              <span className="text-[#DCD9D0]">/</span>
+              <span>Illustrative content</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071644] tracking-tight leading-[1.15]">
-              Professional Resume Examples for{" "}
-              <span className="block bg-linear-to-r from-[#4338f4] to-[#2563eb] bg-clip-text text-transparent">
-                Indian Job Seekers
-              </span>
+            <h1 className="max-w-4xl font-display text-4xl leading-[1.08] tracking-[-0.04em] text-[#171714] sm:text-5xl lg:text-7xl">
+              Resume examples
+              <br />
+              <span className="font-normal italic text-[#77766E]">for Indian job seekers.</span>
             </h1>
 
-            <p className="text-sm sm:text-base text-[#365184] max-w-2xl mx-auto leading-relaxed">
-              Explore example structures for different roles and career stages. These profiles and
-              scores are demonstrations, not customer results or hiring outcomes.
+            <p className="max-w-2xl text-base leading-7 text-[#66655E] sm:text-lg sm:leading-8">
+              Explore resume structures for different roles and career stages. Use these samples to
+              find a starting point, then make the content your own. Profiles and scores are
+              demonstrations—not customer results or hiring outcomes.
             </p>
 
-            <div className="pt-2 flex flex-wrap justify-center gap-4">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-4 pt-2">
               <Link
                 href="/"
-                className="px-8 py-3.5  bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-600/20 hover:scale-[1.02] transition-all flex items-center gap-2"
+                className="group inline-flex items-center gap-3 bg-[#171714] px-6 py-3.5 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832]"
               >
-                Create Your Custom Resume <ArrowRight className="w-4 h-4" />
+                Create your resume
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
+
+              <span className="text-sm text-[#77766E]">Free to build · One-time download</span>
             </div>
           </div>
 
-          {/* Interactive Examples Gallery Component */}
-          <div className="mt-16 max-w-7xl mx-auto">
+          {/* Examples gallery */}
+          <div className="mt-16 border-t border-[#DCD9D0] pt-8 sm:mt-20 sm:pt-10">
+            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+                  Browse the collection
+                </p>
+                <h2 className="mt-2 font-display text-2xl tracking-[-0.025em] sm:text-3xl">
+                  Find a format for your next application
+                </h2>
+              </div>
+
+              <p className="max-w-sm text-sm leading-6 text-[#77766E]">
+                Choose an example by role, experience level, or career direction.
+              </p>
+            </div>
+
             <ExamplesGallery />
           </div>
         </section>
 
-        {/* Pro Tips Section */}
-        <section className="py-20 px-6 max-w-7xl mx-auto z-10 relative">
-          <div className="bg-slate-50  p-8 md:p-14 border border-slate-200 shadow-sm space-y-12">
-            <div className="text-center max-w-3xl mx-auto space-y-3">
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#071644]">
-                How to use these resume examples
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-base">
-                Use these examples as prompts, then replace every detail with accurate evidence from
-                your own experience.
-              </p>
-            </div>
+        {/* How to use the examples */}
+        <section className="relative z-10 mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-20">
+          <div className="border-y border-[#DCD9D0] py-10 sm:py-14">
+            <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+              <div className="max-w-xl">
+                <p className="text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+                  A practical guide
+                </p>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="bg-white border border-slate-200 p-6  space-y-3 shadow-xs">
-                <div className="w-10 h-10  bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600">
-                  <Target className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-bold text-slate-900">1. Align Keywords</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  Extract key technical skills and tools from your desired job posting and integrate
-                  them into your summary and skills sections.
+                <h2 className="mt-4 font-display text-3xl leading-tight tracking-[-0.035em] sm:text-4xl">
+                  How to use these
+                  <br />
+                  <span className="italic text-[#77766E]">resume examples.</span>
+                </h2>
+
+                <p className="mt-5 max-w-md text-sm leading-7 text-[#66655E] sm:text-base">
+                  Treat each sample as a structure to learn from, not a ready-made resume to copy.
+                  Replace every detail with accurate evidence from your own experience.
                 </p>
               </div>
 
-              <div className="bg-white border border-slate-200 p-6  space-y-3 shadow-xs">
-                <div className="w-10 h-10  bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600">
-                  <Zap className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-bold text-slate-900">2. Quantify Achievements</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  Replace general duties with hard numbers (e.g., "Increased page speed by 40%",
-                  "Built app used by 5,000+ students").
-                </p>
-              </div>
+              <div className="divide-y divide-[#DCD9D0]">
+                <article className="grid gap-4 py-6 first:pt-0 sm:grid-cols-[44px_1fr] sm:gap-6">
+                  <div className="flex h-9 w-9 items-center justify-center border border-[#DCD9D0] text-[#66655E]">
+                    <Target className="h-4 w-4" />
+                  </div>
 
-              <div className="bg-white border border-slate-200 p-6  space-y-3 shadow-xs">
-                <div className="w-10 h-10  bg-violet-50 border border-violet-100 flex items-center justify-center text-violet-600">
-                  <Sparkles className="w-5 h-5" />
-                </div>
-                <h3 className="text-base font-bold text-slate-900">3. Use NextCV AI Builder</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  Use a clear, text-readable format, then review your content against the role. ATS
-                  behavior varies by employer and system.
-                </p>
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-[0.13em] text-[#77766E]">
+                      01 / Relevance
+                    </p>
+                    <h3 className="mt-2 text-lg font-medium tracking-tight">
+                      Align your skills with the role
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-[#66655E]">
+                      Identify relevant skills and tools from the job description. Include them
+                      naturally in your summary, projects, and skills section when they accurately
+                      reflect your experience.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="grid gap-4 py-6 sm:grid-cols-[44px_1fr] sm:gap-6">
+                  <div className="flex h-9 w-9 items-center justify-center border border-[#DCD9D0] text-[#66655E]">
+                    <Zap className="h-4 w-4" />
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-[0.13em] text-[#77766E]">
+                      02 / Evidence
+                    </p>
+                    <h3 className="mt-2 text-lg font-medium tracking-tight">
+                      Show what you actually achieved
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-[#66655E]">
+                      Replace vague responsibilities with specific outcomes. Use real numbers where
+                      you have them, such as performance improvements, project scale, or users
+                      served.
+                    </p>
+                  </div>
+                </article>
+
+                <article className="grid gap-4 py-6 last:pb-0 sm:grid-cols-[44px_1fr] sm:gap-6">
+                  <div className="flex h-9 w-9 items-center justify-center border border-[#DCD9D0] text-[#66655E]">
+                    <Sparkles className="h-4 w-4" />
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-medium uppercase tracking-[0.13em] text-[#77766E]">
+                      03 / Refinement
+                    </p>
+                    <h3 className="mt-2 text-lg font-medium tracking-tight">
+                      Review the resume before applying
+                    </h3>
+                    <p className="mt-2 text-sm leading-6 text-[#66655E]">
+                      Keep the layout readable and check the exported document. ATS behavior varies
+                      by employer and system, so no format or score can guarantee selection.
+                    </p>
+                  </div>
+                </article>
               </div>
             </div>
           </div>
         </section>
 
-        {/* SEO Text Content */}
-        <section className="py-16 px-6 max-w-4xl mx-auto text-slate-600 space-y-6 z-10 relative">
-          <div className="space-y-3">
-            <h2 className="text-2xl font-bold text-[#071644]">
-              Fast-Track Your Job Search With ATS Examples
+        {/* SEO content */}
+        <section className="relative z-10 mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-16">
+          <div className="max-w-3xl space-y-5">
+            <p className="text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+              Resume writing in India
+            </p>
+
+            <h2 className="font-display text-3xl leading-tight tracking-[-0.035em] sm:text-4xl">
+              Start with a clear resume structure
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-600">
-              Starting with a blank page is intimidating. Reviewing illustrative resume samples
-              helps you explore ways to structure work experience, academic projects, and technical
-              skills for recruiters at TCS, Infosys, Wipro, and Accenture.
+
+            <p className="text-sm leading-7 text-[#66655E] sm:text-base">
+              Starting with a blank page can be difficult. Reviewing illustrative resume samples can
+              help you understand how to present work experience, academic projects, and technical
+              skills for different opportunities. Use the examples as a guide while tailoring your
+              resume to the requirements of each application, including roles at companies such as
+              TCS, Infosys, Wipro, and Accenture.
             </p>
           </div>
         </section>
 
-        {/* CTA Banner */}
-        <section className="py-20 px-6 max-w-7xl mx-auto z-10 relative">
-          <div className="bg-[#071644]  p-10 md:p-14 text-center space-y-6 shadow-xl text-white">
-            <h2 className="text-2xl sm:text-4xl font-extrabold">
-              Build Your Personalized Resume Now
-            </h2>
-            <p className="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base">
-              Turn a useful starting point into a resume that reflects your own work. Build for free
-              and choose a one-time download plan when ready.
-            </p>
-            <div>
+        {/* Final CTA */}
+        <section className="relative z-10 mx-auto max-w-7xl px-6 pb-20 pt-12 lg:px-10 lg:pb-28">
+          <div className="border-t border-[#DCD9D0] pt-10 sm:pt-14">
+            <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
+              <div className="max-w-3xl">
+                <p className="text-xs font-medium uppercase tracking-[0.15em] text-[#77766E]">
+                  Your next application
+                </p>
+
+                <h2 className="mt-4 font-display text-3xl leading-tight tracking-[-0.04em] sm:text-5xl">
+                  Make the example
+                  <br />
+                  <span className="italic text-[#77766E]">your own story.</span>
+                </h2>
+
+                <p className="mt-5 max-w-xl text-sm leading-7 text-[#66655E] sm:text-base">
+                  Build a resume around your real experience, projects, and skills. Create it for
+                  free and choose a one-time download plan when you are ready.
+                </p>
+              </div>
+
               <Link
                 href="/"
-                className="inline-flex items-center gap-2 px-8 py-3.5  bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg transition-all hover:scale-105"
+                className="group inline-flex w-fit items-center gap-3 bg-[#171714] px-6 py-3.5 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832]"
               >
-                Create My Resume Now <ArrowRight className="w-4 h-4" />
+                Build my resume
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </div>
           </div>

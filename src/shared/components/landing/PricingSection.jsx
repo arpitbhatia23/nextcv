@@ -17,54 +17,61 @@ const inclusions = [
 
 export default function PricingSection() {
   return (
-    <section id="pricing" className="bg-[#F8F7F3] py-20 sm:py-24">
+    <section id="pricing" className="bg-[#FFFEF9] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="grid gap-10  border border-[#deddd6] bg-white p-6 sm:p-9 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:p-12">
+        <div className="grid gap-10 border-y border-[#EAE8E0] py-10 sm:py-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#111111]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#62645D]">
               Straightforward pricing
             </p>
-            <h2 className="mt-3 font-serif text-3xl leading-tight text-[#17201C] sm:text-4xl">
+
+            <h2 className="mt-3 font-serif text-3xl leading-tight text-[#24231F] sm:text-4xl">
               Build for free.
               <br />
               Pay once when you’re ready to download.
             </h2>
+
             <div className="mt-5 flex items-baseline gap-2">
-              <span className="font-serif text-5xl text-[#25352c]">₹{startingPrice}+</span>
-              <span className="text-sm text-[#667068]">one-time payment</span>
+              <span className="font-serif text-5xl text-[#24231F]">₹{startingPrice}+</span>
+              <span className="text-sm text-[#62645D]">one-time payment</span>
             </div>
-            <p className="mt-2 text-xs leading-5 text-[#737a72]">
+
+            <p className="mt-2 text-xs leading-5 text-[#777970]">
               Template tiers range from ₹{startingPrice} to ₹{highestPrice}. No monthly
               subscription.
             </p>
+
             <div className="mt-6 flex flex-wrap gap-3">
               <BuildButton />
+
               <Link
                 href="/pricing"
-                className="inline-flex min-h-12 items-center gap-2  border border-[#c9cbc8] px-4 py-3 text-sm font-semibold text-[#303a32] transition-colors hover:border-[#111111] hover:bg-[#fafaf8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111111] focus-visible:ring-offset-2"
+                className="inline-flex min-h-12 items-center gap-2 border border-[#D8D5CA] px-4 py-3 text-sm font-semibold text-[#24231F] transition-colors hover:border-[#24231F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24231F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFEF9]"
               >
                 See all plans <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </div>
           </div>
+
           <div>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
               {resumeTemplateCatalog.map(tier => {
                 const price = Math.min(...tier.templates.map(template => template.priceDiscounted));
 
                 return (
-                  <div key={tier.tierName} className="border border-[#e3e2dc] bg-[#fafaf8] p-3">
-                    <p className="text-[10px] font-medium text-[#697068]">{tier.tierName}</p>
-                    <p className="mt-1 font-serif text-xl text-[#25352c]">₹{price}</p>
-                    <p className="mt-1 text-[10px] text-[#737a72]">one-time</p>
+                  <div key={tier.tierName} className="border-t border-[#EAE8E0] pt-3">
+                    <p className="text-[10px] font-medium text-[#777970]">{tier.tierName}</p>
+                    <p className="mt-1 font-serif text-xl text-[#24231F]">₹{price}</p>
+                    <p className="mt-1 text-[10px] text-[#777970]">one-time</p>
                   </div>
                 );
               })}
             </div>
-            <ul className="mt-5 divide-y divide-[#ecebe5] border-y border-[#ecebe5]">
+
+            <ul className="mt-6 divide-y divide-[#EAE8E0] border-y border-[#EAE8E0]">
               {inclusions.map(item => (
-                <li key={item} className="flex gap-3 py-3 text-sm leading-6 text-[#505951]">
-                  <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-[#111111]" />{" "}
+                <li key={item} className="flex gap-3 py-3 text-sm leading-6 text-[#62645D]">
+                  <Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-[#62645D]" />
                   {item}
                 </li>
               ))}

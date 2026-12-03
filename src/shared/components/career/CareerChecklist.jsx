@@ -5,35 +5,77 @@ import { Check } from "lucide-react";
 export function CareerChecklist({ content }) {
   if (!content) return null;
 
-  const lines = content.split("\n").map(l => l.trim()).filter(Boolean);
+  const lines = content
+    .split("\n")
+    .map(line => line.trim())
+    .filter(Boolean);
   const checklistItems = [];
 
   lines.forEach(line => {
-    if (line.startsWith("- [ ]") || line.startsWith("- [x]") || line.startsWith("* [ ]")) {
-      const text = line.replace(/^[\-\*]\s*\[[\s\x]\]\s*/, "").trim();
-      checklistItems.push(text);
+    const match = line.match(/^[-*]\s+\[([ xX])\]\s*(.+)$/);
+
+    if (match) {
+      checklistItems.push({
+        text: match[2].trim(),
+        checked: match[1].toLowerCase() === "x",
+      });
     }
   });
 
   if (checklistItems.length === 0) {
     return (
-      <div className="text-sm leading-7 text-[#5B625C]">
+      <div className="prose-nextcv text-sm leading-7 text-[#62645D]">
         <ReactMarkdown>{content}</ReactMarkdown>
       </div>
     );
   }
 
   return (
-    <div className="grid gap-px border border-[#E3E3DD] bg-[#E3E3DD] sm:grid-cols-2">
+    <div className="border-y border-[#EAE8E0]">
       {checklistItems.map((item, idx) => (
-        <div key={idx} className="flex items-start gap-3 bg-[#F8F7F3] p-4 sm:p-5">
-          <div className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded border border-[#465B9E] bg-white text-[#465B9E]">
+        <div
+          key={idx}
+          className="flex items-start gap-4 border-b border-[#EAE8E0] py-4 last:border-b-0 sm:gap-5 sm:py-5"
+        >
+          <span
+            aria-hidden="true"
+            className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border ${
+              item.checked
+                ? "border-[#68769D] bg-[#F0F1F6] text-[#455781]"
+                : "border-[#D8D6CD] bg-transparent text-transparent"
+            }`}
+          >
             <Check className="h-3.5 w-3.5" />
-          </div>
+          </span>
 
-          <div className="text-sm leading-6 text-[#17201C]">
-            <ReactMarkdown components={{ p: ({ children }) => <span>{children}</span> }}>
-              {item}
+          <div
+            className={`min-w-0 text-sm leading-7 ${
+              item.checked ? "text-[#24231F]" : "text-[#62645D]"
+            }`}
+          >
+            <ReactMarkdown
+              components={{
+                p: ({ children }) => <span>{children}</span>,
+                strong: ({ children }) => (
+                  <strong className="font-semibold text-[#24231F]">{children}</strong>
+                ),
+                a: ({ href, children }) => {
+                  const isExternal = href?.startsWith("http");
+
+                  return (
+                    <a
+                      href={href}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noreferrer noopener" : undefined}
+                      className="font-medium text-[#455781] underline decoration-[#68769D]/40 underline-offset-4 hover:text-[#24231F]"
+                    >
+                      {children}
+                    </a>
+                  );
+                },
+              }}
+            >
+              {item.text}
             </ReactMarkdown>
           </div>
         </div>
@@ -41,4 +83,3 @@ export function CareerChecklist({ content }) {
     </div>
   );
 }
-

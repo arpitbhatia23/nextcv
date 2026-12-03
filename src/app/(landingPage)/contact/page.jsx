@@ -39,149 +39,204 @@ export default function ContactPage() {
           __html: JSON.stringify(jsonLdSchema),
         }}
       />
-      <main className="min-h-screen bg-white text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-900 relative overflow-hidden">
-        {/* Background Ambient Glows */}
-        <div className="pointer-events-none absolute inset-0 z-0">
-          <div className="absolute left-[28%] -top-20 h-112.5 w-150  bg-indigo-100 opacity-50 blur-[100px]" />
-          <div className="absolute right-0 top-60 h-100 w-125  bg-indigo-100 opacity-50 blur-[110px]" />
-        </div>
 
-        {/* Hero Section */}
-        <section className="relative pt-32 pb-16 px-6 max-w-7xl mx-auto z-10 text-center">
-          <div className="max-w-4xl mx-auto space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1  bg-[#f2f3ff] border border-[#e4e7ff] text-[#3730d8] text-xs sm:text-sm font-semibold">
-              <MessageSquare className="w-4 h-4 text-indigo-600" />
-              Contact NextCV support
+      <main className="min-h-screen bg-[#FFFEF9] text-[#171714] font-sans selection:bg-[#EAE5D9] selection:text-[#171714]">
+        {/* Hero */}
+        <section className="mx-auto max-w-7xl px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-36 lg:px-10">
+          <div className="max-w-3xl">
+            <div className="mb-6 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-[#77766E]">
+              <MessageSquare className="h-4 w-4" />
+              Contact NextCV
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#071644] tracking-tight leading-[1.15]">
-              Let's Build Your{" "}
-              <span className="block bg-linear-to-r from-indigo-600 to-indigo-700 bg-clip-text text-transparent">
-                Career Together
-              </span>
+            <h1 className="font-display text-4xl font-normal leading-[1.08] tracking-tight text-[#171714] sm:text-5xl lg:text-6xl">
+              Questions about your resume?
+              <span className="mt-1 block italic text-[#77766E]">We’re here to help.</span>
             </h1>
 
-            <p className="text-sm sm:text-base text-[#365184] max-w-2xl mx-auto leading-relaxed">
-              Have questions about the resume builder, one-time plan pricing (₹49–₹399), or ATS
-              checker? Send us a message and our team will get back to you.
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#66655E] sm:text-lg">
+              Need help with your resume, account, payment, or one of our career tools? Send us a
+              message and the NextCV team will get back to you.
             </p>
-          </div>
-        </section>
 
-        {/* KPI Stats Cards */}
-        <div className="max-w-5xl mx-auto px-6 mb-16 relative z-10">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
-            <div className="bg-white border border-slate-200 p-6  text-center shadow-xs">
-              <div className="flex justify-center mb-2">
-                <Mail className="w-6 h-6 text-primary" />
-              </div>
-              <div className="text-base font-semibold text-foreground">Email support</div>
-              <div className="text-xs font-medium text-muted-foreground mt-1">help@nextcv.in</div>
-            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="mailto:help@nextcv.in"
+                className="inline-flex items-center gap-2 bg-[#171714] px-6 py-3 text-sm font-semibold text-[#FFFEF9] transition-colors hover:bg-[#393832]"
+              >
+                Email support
+                <ArrowRight className="h-4 w-4" />
+              </a>
 
-            <div className="bg-white border border-slate-200 p-6  text-center shadow-xs">
-              <div className="flex justify-center mb-2 font-bold text-indigo-600 text-xl">₹</div>
-              <div className="text-xl sm:text-2xl font-bold text-[#071644]">₹49 – ₹399</div>
-              <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide mt-1">
-                Pay Per Resume
-              </div>
-            </div>
-
-            <div className="bg-white border border-slate-200 p-6  text-center shadow-xs col-span-2 md:col-span-1">
-              <div className="flex justify-center mb-2">
-                <ShieldCheck className="w-6 h-6 text-primary" />
-              </div>
-              <div className="text-base font-semibold text-foreground">One-time plans</div>
-              <div className="text-xs font-medium text-muted-foreground mt-1">
-                No monthly subscription
-              </div>
+              <Link
+                href="/pricing"
+                className="inline-flex items-center gap-2 border border-[#DCD9D0] px-6 py-3 text-sm font-medium text-[#171714] transition-colors hover:bg-[#F5F3EC]"
+              >
+                View pricing
+              </Link>
             </div>
           </div>
-        </div>
 
-        {/* Main Form & Info Section */}
-        <div className="max-w-7xl mx-auto px-6 pb-24 relative z-10">
-          <div className="grid lg:grid-cols-3 gap-12">
-            {/* Left: Contact Form Card */}
-            <div className="lg:col-span-2">
-              <div className="bg-white border border-slate-200  p-6 sm:p-10 shadow-sm">
-                <h2 className="text-2xl font-bold text-[#071644] mb-2">Send Us A Message</h2>
-                <p className="text-xs sm:text-sm text-slate-500 mb-8">
-                  Fill out the form below and our team will get back to you shortly.
-                </p>
-
-                {/* Contact Form Component */}
-                <ContactForm />
-              </div>
-            </div>
-
-            {/* Right: Sidebar Info */}
-            <aside className="space-y-6">
-              {/* Direct Email Card */}
-              <div className="bg-indigo-600  p-8 text-white shadow-md space-y-4">
-                <div className="w-12 h-12  bg-white/10 flex items-center justify-center text-white">
-                  <Mail className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold">Direct Email Support</h3>
-                <p className="text-indigo-100 text-xs sm:text-sm leading-relaxed">
-                  Need priority assistance with your resume download or account? Reach out to us
-                  directly.
+          {/* Contact details */}
+          <div className="mt-12 grid border-y border-[#DCD9D0] sm:grid-cols-3">
+            <div className="flex items-start gap-4 py-6 sm:pr-6">
+              <Mail className="mt-1 h-5 w-5 shrink-0 text-[#77766E]" />
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#77766E]">
+                  Email support
                 </p>
                 <a
                   href="mailto:help@nextcv.in"
-                  className="inline-block w-full bg-white hover:bg-slate-100 text-indigo-700 font-bold py-3 px-6  text-center text-sm shadow-md transition-all hover:scale-[1.02]"
+                  className="mt-2 inline-block text-sm font-medium text-[#171714] underline decoration-[#DCD9D0] underline-offset-4 hover:decoration-[#171714]"
                 >
                   help@nextcv.in
                 </a>
               </div>
+            </div>
 
-              {/* Quick Jump Links */}
-              <div className="bg-slate-50 border border-slate-200 p-6  space-y-4 shadow-xs">
-                <h3 className="font-bold text-[#071644] text-base">Helpful Links</h3>
-                <ul className="space-y-3 text-xs sm:text-sm">
-                  <li>
-                    <Link
-                      href="/pricing"
-                      className="flex items-center justify-between text-slate-600 hover:text-indigo-600 transition-colors group p-2  hover:bg-slate-200/60"
-                    >
-                      <span>Pricing Details (₹49 – ₹399)</span>
-                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/privacy-policy"
-                      className="flex items-center justify-between text-slate-600 hover:text-indigo-600 transition-colors group p-2  hover:bg-slate-200/60"
-                    >
-                      <span>Privacy Policy</span>
-                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/terms"
-                      className="flex items-center justify-between text-slate-600 hover:text-indigo-600 transition-colors group p-2  hover:bg-slate-200/60"
-                    >
-                      <span>Terms of Service</span>
-                      <ArrowRight className="w-4 h-4 text-slate-400 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </li>
-                </ul>
+            <div className="flex items-start gap-4 border-t border-[#DCD9D0] py-6 sm:border-l sm:border-t-0 sm:px-6">
+              <span className="mt-0.5 text-xl font-medium text-[#77766E]">₹</span>
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#77766E]">
+                  Resume downloads
+                </p>
+                <p className="mt-2 text-sm font-medium text-[#171714]">₹49 – ₹399</p>
+                <p className="mt-1 text-xs text-[#77766E]">One-time plans</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4 border-t border-[#DCD9D0] py-6 sm:border-l sm:border-t-0 sm:pl-6">
+              <ShieldCheck className="mt-1 h-5 w-5 shrink-0 text-[#77766E]" />
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#77766E]">
+                  Simple pricing
+                </p>
+                <p className="mt-2 text-sm font-medium text-[#171714]">No monthly subscription</p>
+                <p className="mt-1 text-xs text-[#77766E]">Pay once for your download</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact form and support information */}
+        <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 lg:px-10">
+          <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_300px]">
+            {/* Form */}
+            <div className="min-w-0">
+              <div className="mb-8">
+                <p className="text-xs font-medium uppercase tracking-[0.14em] text-[#77766E]">
+                  Send us a message
+                </p>
+                <h2 className="mt-3 font-display text-3xl font-normal tracking-tight text-[#171714] sm:text-4xl">
+                  How can we help?
+                </h2>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#66655E] sm:text-base">
+                  Share a few details about your question so we can understand what you need help
+                  with.
+                </p>
               </div>
 
-              {/* Location Card */}
-              <div className="flex items-center gap-4 p-6 bg-slate-50 border border-slate-200  shadow-xs">
-                <div className="w-12 h-12 bg-white border border-slate-200  flex items-center justify-center text-indigo-600 shrink-0">
-                  <MapPin className="w-6 h-6" />
+              <div className="border-t border-[#DCD9D0] pt-8">
+                <ContactForm />
+              </div>
+            </div>
+
+            {/* Sidebar */}
+            <aside className="space-y-10">
+              {/* Direct email */}
+              <div className="border-t border-[#DCD9D0] pt-6">
+                <div className="flex items-center gap-3">
+                  <Mail className="h-5 w-5 text-[#77766E]" />
+                  <h3 className="text-sm font-semibold text-[#171714]">Direct email support</h3>
                 </div>
-                <div>
-                  <p className="text-sm font-bold text-slate-900">Himachal Pradesh, India</p>
-                  <p className="text-xs text-slate-500">Remote-First Operations Team</p>
+
+                <p className="mt-4 text-sm leading-relaxed text-[#66655E]">
+                  Prefer email? Contact us directly about your resume download, account, payment, or
+                  another issue.
+                </p>
+
+                <a
+                  href="mailto:help@nextcv.in"
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[#171714] underline decoration-[#DCD9D0] underline-offset-4 transition-colors hover:decoration-[#171714]"
+                >
+                  help@nextcv.in
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
+
+              {/* Helpful links */}
+              <div className="border-t border-[#DCD9D0] pt-6">
+                <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-[#77766E]">
+                  Helpful links
+                </h3>
+
+                <nav className="mt-4 divide-y divide-[#EAE7DF]">
+                  <Link
+                    href="/pricing"
+                    className="group flex items-center justify-between gap-4 py-4 text-sm text-[#34342F] transition-colors hover:text-[#77766E]"
+                  >
+                    <span>Pricing details</span>
+                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                  </Link>
+
+                  <Link
+                    href="/privacy-policy"
+                    className="group flex items-center justify-between gap-4 py-4 text-sm text-[#34342F] transition-colors hover:text-[#77766E]"
+                  >
+                    <span>Privacy policy</span>
+                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                  </Link>
+
+                  <Link
+                    href="/terms"
+                    className="group flex items-center justify-between gap-4 py-4 text-sm text-[#34342F] transition-colors hover:text-[#77766E]"
+                  >
+                    <span>Terms of service</span>
+                    <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                  </Link>
+                </nav>
+              </div>
+
+              {/* Location */}
+              <div className="border-t border-[#DCD9D0] pt-6">
+                <div className="flex items-start gap-3">
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#77766E]" />
+                  <div>
+                    <h3 className="text-sm font-semibold text-[#171714]">
+                      Himachal Pradesh, India
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#77766E]">
+                      Remote-first operations team
+                    </p>
+                  </div>
                 </div>
               </div>
             </aside>
           </div>
-        </div>
+        </section>
+
+        {/* Closing CTA */}
+        <section className="border-t border-[#DCD9D0] bg-[#F5F3EC]">
+          <div className="mx-auto flex max-w-7xl flex-col gap-6 px-5 py-14 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10">
+            <div>
+              <h2 className="font-display text-2xl font-normal tracking-tight text-[#171714] sm:text-3xl">
+                Keep moving toward your next opportunity.
+              </h2>
+              <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#66655E]">
+                Build your resume, review your ATS feedback, and prepare for your next application
+                with NextCV.
+              </p>
+            </div>
+
+            <Link
+              href="/ai-resume-builder"
+              className="inline-flex shrink-0 items-center justify-center gap-2 bg-[#171714] px-6 py-3 text-sm font-semibold text-[#FFFEF9] transition-colors hover:bg-[#393832]"
+            >
+              Build your resume
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
       </main>
     </>
   );

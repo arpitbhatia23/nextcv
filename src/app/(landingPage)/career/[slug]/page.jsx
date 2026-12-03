@@ -18,7 +18,7 @@ export async function generateStaticParams() {
 export const dynamicParams = false;
 
 /* -------------------------------------------------------------------------- */
-/* Metadata                                                                  */
+/* Metadata                                                                   */
 /* -------------------------------------------------------------------------- */
 
 export async function generateMetadata({ params }) {
@@ -43,7 +43,7 @@ function getCategory(title) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Page Component                                                            */
+/* Page Component                                                             */
 /* -------------------------------------------------------------------------- */
 
 export default async function CareerPage({ params }) {
@@ -75,6 +75,7 @@ export default async function CareerPage({ params }) {
         const lines = p.split("\n");
         const q = lines[0].replace("###", "").trim();
         const a = lines.slice(1).join("\n").trim();
+
         if (q && a) {
           faqItems.push({
             "@type": "Question",
@@ -155,7 +156,7 @@ export default async function CareerPage({ params }) {
   };
 
   return (
-    <main className="min-h-screen bg-[#F8F7F3] text-[#17201C]">
+    <main className="min-h-screen bg-[#FFFEF9] text-[#24231F]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -173,20 +174,23 @@ export default async function CareerPage({ params }) {
         author={career.hero?.author}
         updatedAt={career.hero?.updatedAt}
       />
-      {/* NextCV Tools – internal links */}
-      <div className="relative z-10 mx-auto -mt-7 max-w-7xl px-6 sm:px-8 lg:px-12">
+
+      {/* ------------------------------------------------------------------ */}
+      {/* NEXTCV TOOLS                                                        */}
+      {/* ------------------------------------------------------------------ */}
+      <div className="relative z-10 mx-auto -mt-5 max-w-7xl px-5 sm:px-8 lg:px-10">
         <nav
           aria-label="NextCV career tools"
-          className="grid gap-2 rounded-2xl border border-[#DFE1DA] bg-white/95 p-2 shadow-[0_16px_50px_rgba(23,32,28,0.10)] backdrop-blur sm:grid-cols-2 lg:grid-cols-5"
+          className="grid border-y border-[#EAE8E0] bg-[#FFFEF9] sm:grid-cols-2 lg:grid-cols-5"
         >
           <Link
             href="/ai-resume-builder"
-            className="group flex min-h-14 items-center justify-between rounded-xl bg-[#17201C] px-4 py-3 text-sm font-semibold text-white transition duration-200 hover:-translate-y-0.5 hover:bg-[#344B93] hover:shadow-md"
+            className="group flex min-h-14 items-center justify-between border-b border-[#EAE8E0] bg-[#24231F] px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-[#455781] sm:border-r lg:border-b-0"
           >
             <span>AI Resume Builder</span>
             <span
               aria-hidden="true"
-              className="ml-3 transition-transform duration-200 group-hover:translate-x-1"
+              className="ml-3 transition-transform group-hover:translate-x-1"
             >
               →
             </span>
@@ -194,12 +198,12 @@ export default async function CareerPage({ params }) {
 
           <Link
             href="/ai-cover-letter-generator"
-            className="group flex min-h-14 items-center justify-between rounded-xl border border-transparent px-4 py-3 text-sm font-semibold text-[#344B93] transition duration-200 hover:border-[#465B9E]/20 hover:bg-[#F1F3FA]"
+            className="group flex min-h-14 items-center justify-between border-b border-[#EAE8E0] px-4 py-3 text-sm font-medium text-[#455781] transition-colors hover:bg-[#F0F1F6] sm:border-r lg:border-b-0"
           >
             <span>AI Cover Letter</span>
             <span
               aria-hidden="true"
-              className="ml-3 text-[#465B9E] transition-transform duration-200 group-hover:translate-x-1"
+              className="ml-3 transition-transform group-hover:translate-x-1"
             >
               →
             </span>
@@ -207,12 +211,12 @@ export default async function CareerPage({ params }) {
 
           <Link
             href="/ats-resume-checker"
-            className="group flex min-h-14 items-center justify-between rounded-xl border border-transparent px-4 py-3 text-sm font-semibold text-[#344B93] transition duration-200 hover:border-[#465B9E]/20 hover:bg-[#F1F3FA]"
+            className="group flex min-h-14 items-center justify-between border-b border-[#EAE8E0] px-4 py-3 text-sm font-medium text-[#455781] transition-colors hover:bg-[#F0F1F6] lg:border-b-0 lg:border-r"
           >
             <span>ATS Resume Checker</span>
             <span
               aria-hidden="true"
-              className="ml-3 text-[#465B9E] transition-transform duration-200 group-hover:translate-x-1"
+              className="ml-3 transition-transform group-hover:translate-x-1"
             >
               →
             </span>
@@ -220,14 +224,14 @@ export default async function CareerPage({ params }) {
 
           <Link
             href="/pricing"
-            className="group flex min-h-14 items-center justify-between rounded-xl border border-transparent px-4 py-3 text-sm font-semibold text-[#344B93] transition duration-200 hover:border-[#465B9E]/20 hover:bg-[#F1F3FA]"
+            className="group flex min-h-14 items-center justify-between border-b border-[#EAE8E0] px-4 py-3 text-sm font-medium text-[#455781] transition-colors hover:bg-[#F0F1F6] sm:border-r lg:border-b-0"
           >
             <span>
-              Pricing <span className="text-[#7A7F79]">₹49</span>
+              Pricing <span className="ml-1 text-[#777970]">₹49</span>
             </span>
             <span
               aria-hidden="true"
-              className="ml-3 text-[#465B9E] transition-transform duration-200 group-hover:translate-x-1"
+              className="ml-3 transition-transform group-hover:translate-x-1"
             >
               →
             </span>
@@ -235,12 +239,12 @@ export default async function CareerPage({ params }) {
 
           <Link
             href="/templates"
-            className="group flex min-h-14 items-center justify-between rounded-xl border border-transparent px-4 py-3 text-sm font-semibold text-[#344B93] transition duration-200 hover:border-[#465B9E]/20 hover:bg-[#F1F3FA]"
+            className="group flex min-h-14 items-center justify-between px-4 py-3 text-sm font-medium text-[#455781] transition-colors hover:bg-[#F0F1F6]"
           >
             <span>Resume Templates</span>
             <span
               aria-hidden="true"
-              className="ml-3 text-[#465B9E] transition-transform duration-200 group-hover:translate-x-1"
+              className="ml-3 transition-transform group-hover:translate-x-1"
             >
               →
             </span>
@@ -249,36 +253,47 @@ export default async function CareerPage({ params }) {
       </div>
 
       {/* ------------------------------------------------------------------ */}
-      {/* MAIN CONTENT                                                      */}
+      {/* MAIN CONTENT                                                        */}
       {/* ------------------------------------------------------------------ */}
-      <section className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 py-12 sm:py-16">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Table of Contents (Sticky Sidebar on Desktop) */}
-          <div className="lg:col-span-4 lg:sticky lg:top-24">
-            <CareerTableOfContents sections={sections} />
-          </div>
+      <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+          {/* Table of Contents */}
+          <aside className="lg:sticky lg:top-24 lg:col-span-4">
+            <div className="border-t border-[#EAE8E0] pt-5">
+              <p className="mb-4 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#68769D]">
+                On this page
+              </p>
+              <CareerTableOfContents sections={sections} />
+            </div>
+          </aside>
 
-          {/* Sections Column */}
-          <div className="lg:col-span-8">
-            {sections.map((section, index) => (
-              <CareerSection
-                key={section.id || index}
-                section={section}
-                index={index}
-                salaryData={career.salaryData}
-              />
-            ))}
+          {/* Article Sections */}
+          <article className="min-w-0 lg:col-span-8">
+            <div className="border-t border-[#EAE8E0]">
+              {sections.map((section, index) => (
+                <CareerSection
+                  key={section.id || index}
+                  section={section}
+                  index={index}
+                  salaryData={career.salaryData}
+                />
+              ))}
+            </div>
 
             {/* Related Career Guides */}
-            <RelatedCareerGuides currentSlug={career.slug} allPages={careerPages} />
-          </div>
+            <div className="mt-14 border-t border-[#EAE8E0] pt-8 sm:mt-20">
+              <RelatedCareerGuides currentSlug={career.slug} allPages={careerPages} />
+            </div>
+          </article>
         </div>
       </section>
 
       {/* ------------------------------------------------------------------ */}
-      {/* CTA FOOTER                                                        */}
+      {/* CTA FOOTER                                                          */}
       {/* ------------------------------------------------------------------ */}
-      <CareerCTA title={career.title} />
+      <div className="border-t border-[#EAE8E0] bg-[#F5F3EC]">
+        <CareerCTA title={career.title} />
+      </div>
     </main>
   );
 }

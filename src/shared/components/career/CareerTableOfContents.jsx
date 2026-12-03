@@ -1,17 +1,17 @@
-import React from "react";
-
 export function CareerTableOfContents({ sections }) {
-  const validSections = (sections || []).filter(sec => sec?.heading && sec?.content && sec.content.trim());
+  const validSections = (sections || []).filter(
+    sec => sec?.heading && sec?.content && sec.content.trim()
+  );
 
   if (validSections.length === 0) return null;
 
   return (
-    <nav className="border border-[#E3E3DD] bg-white/70 p-6 sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#465B9E]">
-        ON THIS PAGE
+    <nav aria-label="Table of contents" className="border-t border-[#EAE8E0] pt-5">
+      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#68769D]">
+        On this page
       </p>
 
-      <ol className="mt-5 space-y-3">
+      <ol className="mt-5 divide-y divide-[#EAE8E0]">
         {validSections.map((sec, idx) => {
           const num = String(idx + 1).padStart(2, "0");
 
@@ -19,14 +19,21 @@ export function CareerTableOfContents({ sections }) {
             <li key={sec.id || idx}>
               <a
                 href={`#${sec.id}`}
-                className="group flex items-start gap-3 text-sm transition hover:text-[#344B93]"
+                className="group flex items-start gap-3 py-3.5 transition-colors hover:text-[#455781]"
               >
-                <span className="font-mono text-xs font-semibold text-[#465B9E]/80 transition group-hover:text-[#344B93]">
+                <span className="mt-0.5 min-w-6 font-mono text-[11px] tabular-nums text-[#68769D]">
                   {num}
                 </span>
 
-                <span className="text-[#5B625C] transition group-hover:text-[#17201C] group-hover:underline decoration-[#465B9E]/40 underline-offset-4">
+                <span className="text-sm leading-6 text-[#62645D] transition-colors group-hover:text-[#24231F]">
                   {sec.heading}
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="ml-auto pt-0.5 text-sm text-[#B9B8B0] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                >
+                  →
                 </span>
               </a>
             </li>

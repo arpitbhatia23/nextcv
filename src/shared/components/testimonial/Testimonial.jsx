@@ -2,6 +2,7 @@
 
 import React, { useEffect, useId, useRef, useState } from "react";
 import { LazyMotion, m, useMotionValue, domAnimation } from "framer-motion";
+import Link from "next/link";
 
 const testimonials = [
   {
@@ -65,7 +66,7 @@ export default function TestimonialCarousel() {
     const container = containerRef.current;
     if (!container) return undefined;
 
-    const measure = () => setWidth(container.scrollWidth / 3);
+    const measure = () => setWidth(container.scrollWidth);
     measure();
 
     const observer = new ResizeObserver(measure);
@@ -91,18 +92,17 @@ export default function TestimonialCarousel() {
     <LazyMotion features={domAnimation}>
       <section
         aria-label="Example NextCV testimonials"
-        className="border-t border-slate-200 bg-slate-50 py-20 sm:py-24"
+        className="border-t border-[#EAE8E0] bg-[#FFFEF9] py-20 sm:py-24"
       >
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          {/* Editorial section heading */}
           <div className="mb-12 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#111111]">
-              Example user stories
-            </p>
-            <h2 className="mt-3 font-serif text-3xl leading-tight text-[#17201C] sm:text-4xl">
-              Make resume building <span className="text-[#111111]">a little simpler.</span>
+            <h2 className="mt-3 font-serif text-3xl leading-tight text-[#24231F] sm:text-4xl">
+              Make resume building <span className="text-[#62645D]">a little simpler.</span>
             </h2>
           </div>
 
+          {/* Testimonial carousel */}
           <div
             className="relative -mx-5 overflow-hidden sm:-mx-8 lg:-mx-10"
             onMouseEnter={() => setPaused(true)}
@@ -110,59 +110,65 @@ export default function TestimonialCarousel() {
             onFocus={() => setPaused(true)}
             onBlur={() => setPaused(false)}
           >
-            <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-16 bg-linear-to-r from-slate-50 to-transparent" />
-            <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-16 bg-linear-to-l from-slate-50 to-transparent" />
+            <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-16 bg-linear-to-r from-[#FFFEF9] to-transparent" />
+            <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-16 bg-linear-to-l from-[#FFFEF9] to-transparent" />
 
             <m.div
               ref={containerRef}
-              className="flex w-max gap-5 px-5 py-4 sm:px-8 lg:px-10"
+              className="flex w-max gap-8 px-5 py-4 sm:gap-10 sm:px-8 lg:px-10"
               style={{ x }}
             >
               {[...testimonials, ...testimonials, ...testimonials].map((item, idx) => (
                 <article
                   key={`${id}-${idx}`}
-                  className="flex min-h-56 w-80 shrink-0 flex-col justify-between border border-slate-200 bg-white p-7 shadow-lg shadow-slate-200/50"
+                  className="flex min-h-56 w-80 shrink-0 flex-col justify-between border-l border-[#EAE8E0] pl-5 py-3"
                 >
                   <div>
-                    <div
-                      className={`mb-5 flex h-11 w-11 items-center justify-center rounded-full text-xs font-bold ${item.color}`}
-                    >
+                    <div className="mb-5 flex h-11 w-11 items-center justify-center rounded-full bg-[#F0EFE8] text-xs font-semibold text-[#24231F]">
                       {item.initials}
                     </div>
-                    <h3 className="text-sm font-semibold text-slate-900">{item.name}</h3>
-                    <p className="mt-1 text-xs text-slate-500">{item.role}</p>
-                    <p className="mt-3 text-sm leading-7 text-slate-600">“{item.text}”</p>
+
+                    <h3 className="text-sm font-semibold text-[#24231F]">{item.name}</h3>
+
+                    <p className="mt-1 text-xs text-[#777970]">{item.role}</p>
+
+                    <p className="mt-3 text-sm leading-7 text-[#62645D]">“{item.text}”</p>
                   </div>
                 </article>
               ))}
             </m.div>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-3 md:grid-cols-3">
+          {/* Editorial stats */}
+          <div className="mt-12 grid grid-cols-1 border-y border-[#EAE8E0] md:grid-cols-3">
             {stats.map(stat => (
               <div
                 key={stat.title}
-                className="border border-slate-100 bg-white p-5 text-center shadow-sm"
+                className="border-b border-[#EAE8E0] py-6 text-center last:border-b-0 md:border-b-0 md:border-r md:px-5 md:last:border-r-0"
               >
-                <span className={`text-lg font-bold ${stat.color}`}>{stat.display}</span>
-                <p className="mt-2 text-xs font-medium uppercase tracking-wide text-slate-500">
+                <span className="font-serif text-2xl text-[#24231F]">{stat.display}</span>
+
+                <p className="mt-2 text-xs font-medium uppercase tracking-wide text-[#777970]">
                   {stat.title}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="mt-10 border border-slate-800 bg-slate-900 p-8 text-center text-white sm:p-10">
-            <h3 className="text-base font-bold">Ready to work on your resume?</h3>
-            <p className="mt-3 text-sm text-slate-300">
+          {/* Bottom CTA */}
+          <div className="mt-10 border-t border-[#EAE8E0] pt-8 text-center sm:pt-10">
+            <h3 className="font-serif text-2xl text-[#24231F]">Ready to work on your resume?</h3>
+
+            <p className="mt-3 text-sm leading-6 text-[#62645D]">
               Start building for free. Download when you're ready, starting at ₹49.
             </p>
-            <a
+
+            <Link
               href="/dashboard/builder"
-              className="mt-5 inline-flex items-center justify-center bg-white px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100"
+              className="mt-5 inline-flex items-center justify-center border border-[#24231F] px-6 py-3 text-sm font-semibold text-[#24231F] transition-colors hover:bg-[#24231F] hover:text-[#FFFEF9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24231F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFEF9]"
             >
               Build My Resume <span className="ml-2">→</span>
-            </a>
+            </Link>
           </div>
         </div>
       </section>

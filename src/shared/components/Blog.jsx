@@ -1,5 +1,3 @@
-// shared/components/Blog.jsx
-
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
@@ -37,19 +35,12 @@ const Blog = ({ initialBlogs = [] }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [visibleCount, setVisibleCount] = useState(5);
 
-  /*
-   * Only keep posts that contain a valid slug.
-   * This prevents broken /blogs/undefined links.
-   */
   const blogs = useMemo(() => {
     return initialBlogs.filter(post => {
       return post?._id && post?.title && post?.slug?.current;
     });
   }, [initialBlogs]);
 
-  /*
-   * Build category list from server-provided posts.
-   */
   const categories = useMemo(() => {
     const categorySet = new Set();
 
@@ -64,9 +55,6 @@ const Blog = ({ initialBlogs = [] }) => {
     return ["All", ...Array.from(categorySet)];
   }, [blogs]);
 
-  /*
-   * Filter posts without requesting Sanity again.
-   */
   const filteredBlogs = useMemo(() => {
     let updatedBlogs = [...blogs];
 
@@ -97,10 +85,6 @@ const Blog = ({ initialBlogs = [] }) => {
     return updatedBlogs;
   }, [blogs, category, searchTerm]);
 
-  /*
-   * Control how many category buttons are shown before
-   * moving the remaining categories into the dropdown.
-   */
   useEffect(() => {
     const updateVisibleCount = () => {
       if (window.innerWidth < 768) {
@@ -137,262 +121,242 @@ const Blog = ({ initialBlogs = [] }) => {
   };
 
   return (
-    <section id="blog" className="min-h-screen bg-slate-50 py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Page header */}
-        <header className="mb-16 space-y-4 text-center">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 md:text-4xl">
-            Latest Resume and Career Insights
+    <section id="blog" className="min-h-screen bg-[#FFFEF9] py-16 text-[#171714] sm:py-20">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        {/* Editorial page header */}
+        <header className="mb-12 max-w-3xl sm:mb-16">
+          <p className="mb-5 text-xs font-medium uppercase tracking-[0.16em] text-[#77766E]">
+            NextCV Journal
+          </p>
+
+          <h1 className="font-display text-4xl leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+            Resume advice for
+            <br />
+            <span className="italic">your next chapter.</span>
           </h1>
 
-          <p className="mx-auto max-w-2xl text-sm text-slate-600 md:text-base">
-            Expert tips on resume writing, career development and job-market trends to help you land
-            your dream job.
+          <p className="mt-6 max-w-2xl text-sm leading-7 text-[#66655E] sm:text-base">
+            Practical guidance on resume writing, job applications and career development for Indian
+            freshers and job seekers.
           </p>
         </header>
 
-        {/* Filters and search */}
-        <div className="mb-12 flex flex-col items-center justify-between gap-6 md:flex-row">
-          {/* Search input */}
-          <div className="group relative w-full md:w-96">
-            <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-              <Search className="h-5 w-5 text-slate-400 transition-colors group-focus-within:text-indigo-500" />
+        {/* Search and categories */}
+        <div className="mb-12 border-y border-[#DCD9D0] py-5 sm:mb-14">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            {/* Search */}
+            <div className="group relative w-full max-w-md">
+              <Search className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-[#77766E] transition-colors group-focus-within:text-[#171714]" />
+
+              <input
+                type="search"
+                placeholder="Search articles"
+                value={searchTerm}
+                onChange={event => setSearchTerm(event.target.value)}
+                aria-label="Search blog articles"
+                className="w-full border-0 border-b border-[#DCD9D0] bg-transparent py-3 pl-7 pr-2 text-sm text-[#171714] placeholder:text-[#929087] outline-none transition-colors focus:border-[#171714]"
+              />
             </div>
 
-            <input
-              type="search"
-              placeholder="Search articles..."
-              value={searchTerm}
-              onChange={event => setSearchTerm(event.target.value)}
-              aria-label="Search blog articles"
-              className="block w-full rounded-xl border border-slate-200 bg-white py-2.5 pl-10 pr-3 leading-5 placeholder-slate-400 shadow-sm transition-all focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            />
-          </div>
-
-          {/* Categories */}
-          <div className="flex flex-wrap justify-center gap-2">
-            {visibleCategories.map(cat => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => handleCategoryClick(cat)}
-                aria-pressed={cat === category}
-                className={`rounded-lg px-4 py-2 text-sm font-medium transition-all duration-200 ${
-                  cat === category
-                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-200"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-
-            {extraCategories.length > 0 && (
-              <div className="relative">
-                <select
-                  aria-label="More blog categories"
-                  onChange={event => handleCategoryClick(event.target.value)}
-                  value={extraCategories.includes(category) ? category : ""}
-                  className={`cursor-pointer appearance-none rounded-lg border py-2 pl-4 pr-10 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
-                    extraCategories.includes(category)
-                      ? "border-indigo-200 bg-indigo-50 text-indigo-700"
-                      : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+            {/* Categories */}
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              {visibleCategories.map(cat => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => handleCategoryClick(cat)}
+                  aria-pressed={cat === category}
+                  className={`relative py-2 text-sm transition-colors ${
+                    cat === category
+                      ? "font-medium text-[#171714]"
+                      : "text-[#77766E] hover:text-[#171714]"
                   }`}
                 >
-                  <option value="" disabled>
-                    More
-                  </option>
+                  {cat}
 
-                  {extraCategories.map(cat => (
-                    <option key={cat} value={cat}>
-                      {cat}
+                  {cat === category && (
+                    <span className="absolute inset-x-0 -bottom-px h-px bg-[#171714]" />
+                  )}
+                </button>
+              ))}
+
+              {extraCategories.length > 0 && (
+                <div className="relative">
+                  <select
+                    aria-label="More blog categories"
+                    onChange={event => handleCategoryClick(event.target.value)}
+                    value={extraCategories.includes(category) ? category : ""}
+                    className={`cursor-pointer appearance-none border-0 border-b bg-transparent py-2 pl-0 pr-6 text-sm outline-none transition-colors ${
+                      extraCategories.includes(category)
+                        ? "border-[#171714] font-medium text-[#171714]"
+                        : "border-transparent text-[#77766E] hover:text-[#171714]"
+                    }`}
+                  >
+                    <option value="" disabled>
+                      More categories
                     </option>
-                  ))}
-                </select>
 
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              </div>
-            )}
+                    {extraCategories.map(cat => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+
+                  <ChevronDown className="pointer-events-none absolute right-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#77766E]" />
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
-        {/* Featured post */}
+        {/* Featured article */}
         {featuredPost && (
-          <article className="mb-16">
-            <Link href={`/blogs/${featuredPost.slug.current}`} className="group block">
-              <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-                <div className="grid gap-0 lg:grid-cols-2">
-                  <div className="relative h-64 overflow-hidden bg-slate-100 lg:min-h-105">
-                    {featuredPost.mainImage ? (
-                      <Image
-                        src={urlFor(featuredPost.mainImage).width(1200).height(800).url()}
-                        alt={featuredPost.title}
-                        fill
-                        priority
-                        sizes="(max-width: 1024px) 100vw, 50vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-slate-400">
-                        Featured Image
-                      </div>
-                    )}
+          <article className="mb-16 sm:mb-20">
+            <Link
+              href={`/blogs/${featuredPost.slug.current}`}
+              className="group grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12"
+            >
+              <div className="relative aspect-16/10 overflow-hidden bg-[#F5F3EC]">
+                {featuredPost.mainImage ? (
+                  <Image
+                    src={urlFor(featuredPost.mainImage).width(1200).height(800).url()}
+                    alt={featuredPost.title}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 60vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-sm text-[#929087]">
+                    Featured article
+                  </div>
+                )}
+              </div>
 
-                    <div className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-indigo-600 shadow-sm backdrop-blur-sm">
-                      Featured
+              <div className="flex flex-col">
+                <div className="mb-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[#77766E]">
+                  <span className="uppercase tracking-[0.14em]">Featured</span>
+
+                  <span className="h-px w-5 bg-[#DCD9D0]" />
+
+                  <span>{featuredPost.categories?.[0]?.title || "Career advice"}</span>
+                </div>
+
+                <h2 className="font-display text-3xl leading-tight tracking-tight transition-colors group-hover:text-[#66655E] sm:text-4xl">
+                  {featuredPost.title}
+                </h2>
+
+                <p className="mt-5 line-clamp-3 text-sm leading-7 text-[#66655E] sm:text-base">
+                  {featuredPost.excerpt}
+                </p>
+
+                <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#77766E]">
+                  <span className="inline-flex items-center gap-2">
+                    <Calendar className="h-3.5 w-3.5" />
+                    {formatDate(featuredPost.publishedAt || featuredPost._createdAt)}
+                  </span>
+
+                  <span className="h-1 w-1 rounded-full bg-[#BDB9AF]" />
+
+                  <span>{calculateReadingTime(featuredPost.excerpt)} min read</span>
+                </div>
+
+                <div className="mt-8 flex items-center justify-between border-t border-[#DCD9D0] pt-5">
+                  <div className="flex items-center gap-3">
+                    <div className="relative h-8 w-8 overflow-hidden rounded-full bg-[#F0EEE7]">
+                      {featuredPost.author?.image ? (
+                        <Image
+                          src={urlFor(featuredPost.author.image).width(100).height(100).url()}
+                          alt={featuredPost.author?.name || "Article author"}
+                          fill
+                          sizes="32px"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <User className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 text-[#929087]" />
+                      )}
                     </div>
+
+                    <span className="text-sm text-[#66655E]">
+                      {featuredPost.author?.name || "NextCV Team"}
+                    </span>
                   </div>
 
-                  <div className="flex flex-col justify-center p-8 lg:p-12">
-                    <div className="mb-4 flex flex-wrap items-center gap-3 text-sm text-slate-500">
-                      <span className="flex items-center gap-1">
-                        <Calendar className="h-4 w-4" />
-
-                        {formatDate(featuredPost.publishedAt || featuredPost._createdAt)}
-                      </span>
-
-                      <span className="h-1 w-1 rounded-full bg-slate-300" />
-
-                      <span className="font-medium text-indigo-600">
-                        {featuredPost.categories?.[0]?.title || "General"}
-                      </span>
-                    </div>
-
-                    <h2 className="mb-4 text-xl font-bold leading-tight text-slate-900 transition-colors group-hover:text-indigo-600 md:text-3xl">
-                      {featuredPost.title}
-                    </h2>
-
-                    <p className="mb-6 line-clamp-3 leading-relaxed text-slate-600">
-                      {featuredPost.excerpt}
-                    </p>
-
-                    <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-6">
-                      <div className="flex items-center gap-3">
-                        <div className="relative h-10 w-10 overflow-hidden rounded-full bg-slate-200">
-                          {featuredPost.author?.image ? (
-                            <Image
-                              src={urlFor(featuredPost.author.image).width(100).height(100).url()}
-                              alt={featuredPost.author?.name || "Article author"}
-                              fill
-                              sizes="40px"
-                              className="object-cover"
-                            />
-                          ) : (
-                            <User className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 text-slate-400" />
-                          )}
-                        </div>
-
-                        <div>
-                          <p className="text-sm font-semibold text-slate-900">
-                            {featuredPost.author?.name || "NextCV Team"}
-                          </p>
-
-                          <p className="text-xs text-slate-500">
-                            {calculateReadingTime(featuredPost.excerpt)} min read
-                          </p>
-                        </div>
-                      </div>
-
-                      <span className="inline-flex items-center text-sm font-semibold text-indigo-600 transition-transform group-hover:translate-x-1">
-                        Read Article
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </span>
-                    </div>
-                  </div>
+                  <span className="inline-flex items-center gap-2 text-sm font-medium text-[#171714]">
+                    Read article
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
                 </div>
               </div>
             </Link>
           </article>
         )}
 
-        {/* Remaining blog posts */}
+        {/* Article list */}
         {remainingPosts.length > 0 && (
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {remainingPosts.map(post => (
-              <article key={post._id} className="h-full">
-                <Link href={`/blogs/${post.slug.current}`} className="group block h-full">
-                  <div className="flex h-full flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-                    <div className="relative aspect-video overflow-hidden bg-slate-100">
+          <div className="border-t border-[#DCD9D0]">
+            <div className="grid grid-cols-1 gap-x-8 md:grid-cols-2 lg:grid-cols-3">
+              {remainingPosts.map((post, index) => (
+                <article key={post._id} className="border-b border-[#DCD9D0] py-8 sm:py-9">
+                  <Link href={`/blogs/${post.slug.current}`} className="group flex h-full flex-col">
+                    <div className="relative mb-6 aspect-16/10 overflow-hidden bg-[#F5F3EC]">
                       {post.mainImage ? (
                         <Image
                           src={urlFor(post.mainImage).width(600).height(338).url()}
                           alt={post.title}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-slate-400">
-                          No Image
-                        </div>
-                      )}
-
-                      {post.categories?.[0]?.title && (
-                        <div className="absolute right-3 top-3 rounded-md bg-white/90 px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-sm backdrop-blur-sm">
-                          {post.categories[0].title}
+                        <div className="flex h-full w-full items-center justify-center text-sm text-[#929087]">
+                          Article
                         </div>
                       )}
                     </div>
 
-                    <div className="flex flex-1 flex-col p-6">
-                      <div className="mb-3 flex items-center gap-2 text-xs text-slate-500">
-                        <Calendar className="h-3 w-3" />
+                    <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-[#77766E]">
+                      <span>{post.categories?.[0]?.title || "Career advice"}</span>
 
-                        {formatDate(post.publishedAt || post._createdAt)}
-                      </div>
+                      <span className="h-1 w-1 rounded-full bg-[#BDB9AF]" />
 
-                      <h2 className="mb-3 line-clamp-2 text-xl font-bold text-slate-900 transition-colors group-hover:text-indigo-600">
-                        {post.title}
-                      </h2>
-
-                      <p className="mb-4 line-clamp-3 flex-1 text-sm text-slate-600">
-                        {post.excerpt}
-                      </p>
-
-                      <div className="mt-auto flex items-center justify-between border-t border-slate-100 pt-4">
-                        <div className="flex items-center gap-2">
-                          <div className="relative h-6 w-6 overflow-hidden rounded-full bg-slate-200">
-                            {post.author?.image ? (
-                              <Image
-                                src={urlFor(post.author.image).width(64).height(64).url()}
-                                alt={post.author?.name || "Article author"}
-                                fill
-                                sizes="24px"
-                                className="object-cover"
-                              />
-                            ) : (
-                              <User className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 text-slate-400" />
-                            )}
-                          </div>
-
-                          <span className="text-xs font-medium text-slate-700">
-                            {post.author?.name || "NextCV Team"}
-                          </span>
-                        </div>
-
-                        <span className="flex items-center text-xs font-semibold text-indigo-600 group-hover:underline">
-                          Read
-                          <ArrowRight className="ml-1 h-3 w-3" />
-                        </span>
-                      </div>
+                      <span>{formatDate(post.publishedAt || post._createdAt)}</span>
                     </div>
-                  </div>
-                </Link>
-              </article>
-            ))}
+
+                    <h2 className="font-display text-2xl leading-snug tracking-tight transition-colors group-hover:text-[#66655E]">
+                      {post.title}
+                    </h2>
+
+                    <p className="mt-4 line-clamp-3 flex-1 text-sm leading-6 text-[#66655E]">
+                      {post.excerpt}
+                    </p>
+
+                    <div className="mt-6 flex items-center justify-between border-t border-[#DCD9D0] pt-4">
+                      <span className="text-xs text-[#77766E]">
+                        {post.author?.name || "NextCV Team"}
+                      </span>
+
+                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#171714]">
+                        Read
+                        <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </Link>
+                </article>
+              ))}
+            </div>
           </div>
         )}
 
         {/* Empty state */}
         {filteredBlogs.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white py-20 text-center">
-            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-slate-100">
-              <Search className="h-8 w-8 text-slate-400" />
-            </div>
+          <div className="border-y border-[#DCD9D0] py-16 text-center sm:py-20">
+            <Search className="mx-auto mb-5 h-6 w-6 text-[#929087]" />
 
-            <h2 className="mb-2 text-xl font-semibold text-slate-900">No articles found</h2>
+            <h2 className="font-display text-2xl tracking-tight">No articles found</h2>
 
-            <p className="mx-auto max-w-sm text-slate-500">
+            <p className="mx-auto mt-3 max-w-sm text-sm leading-6 text-[#66655E]">
               We couldn&apos;t find any articles matching your search. Try different keywords or
               categories.
             </p>
@@ -401,7 +365,7 @@ const Blog = ({ initialBlogs = [] }) => {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-6 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
+                className="mt-6 border-b border-[#171714] pb-1 text-sm font-medium text-[#171714] transition-colors hover:text-[#66655E]"
               >
                 Clear filters
               </button>

@@ -1,38 +1,40 @@
-import React from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Clock, BookOpen } from "lucide-react";
 
 export function CareerHero({ title, eyebrow, description, readTime, category, author, updatedAt }) {
   return (
-    <header className="relative overflow-hidden border-b border-black/10 bg-[#F7F4EA] pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <header className="relative overflow-hidden border-b border-[#EAE8E0] bg-[#F5F3EC] pt-10 pb-14 sm:pt-16 sm:pb-20">
+      {/* Subtle editorial grid */}
       <div
         aria-hidden="true"
-        className="absolute right-0 top-0 h-full w-[38%] border-l border-black/popacity-70 bg-[linear-gradient(90deg,transparent_49.8%,rgba(0,0,0,.06)_50%,transparent_50.2%)] bg-size:[48px_48px]"
+        className="pointer-events-none absolute right-0 top-0 hidden h-full w-[30%] border-l border-[#EAE8E0] bg-[linear-gradient(90deg,transparent_49.8%,rgba(36,35,31,0.035)_50%,transparent_50.2%)] bg-size[:48px_48px] lg:block"
       />
 
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-12">
-        {/* Breadcrumb / Back Link */}
-        <div className="mb-8">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        {/* Breadcrumb */}
+        <div className="mb-10 sm:mb-14">
           <Link
             href="/career"
-            className="inline-flex items-center gap-2 text-sm text-[#646A64] transition hover:text-[#344B93]"
+            className="group inline-flex items-center gap-2 text-sm text-[#62645D] transition-colors hover:text-[#455781]"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
             All Career Guides
           </Link>
         </div>
 
         <div className="max-w-4xl">
-          {/* Eyebrow & Metadata */}
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-bold uppercase tracking-[0.22em] text-black">
+          {/* Eyebrow and metadata */}
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#455781]">
               {eyebrow || "CAREER GUIDE"}
             </span>
 
             {category && (
               <>
-                <span className="text-black/30">•</span>
-                <span className="text-xs font-medium uppercase tracking-wider text-black/60">
+                <span aria-hidden="true" className="text-[#B9B8B0]">
+                  /
+                </span>
+                <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#777970]">
                   {category}
                 </span>
               </>
@@ -40,8 +42,10 @@ export function CareerHero({ title, eyebrow, description, readTime, category, au
 
             {readTime && (
               <>
-                <span className="text-black/30">•</span>
-                <span className="inline-flex items-center gap-1.5 text-xs text-black/60">
+                <span aria-hidden="true" className="text-[#B9B8B0]">
+                  /
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-xs text-[#777970]">
                   <Clock className="h-3.5 w-3.5" />
                   {readTime} min read
                 </span>
@@ -49,26 +53,33 @@ export function CareerHero({ title, eyebrow, description, readTime, category, au
             )}
           </div>
 
-          {/* Main Title */}
-          <h1 className="mt-5 max-w-4xl font-serif text-4xl leading-[1.02] tracking-[-0.045em] text-black sm:text-5xl lg:text-7xl">
+          {/* Title */}
+          <h1 className="mt-6 max-w-4xl font-display text-4xl leading-[1.08] tracking-[-0.04em] text-[#24231F] sm:text-5xl sm:leading-[1.06] lg:text-7xl">
             {title}
           </h1>
 
           {/* Description */}
           {description && (
-            <p className="mt-6 max-w-3xl text-base leading-8 text-black/65 sm:text-lg sm:leading-8">
+            <p className="mt-6 max-w-3xl text-base leading-8 text-[#62645D] sm:mt-7 sm:text-lg sm:leading-8">
               {description}
             </p>
           )}
 
+          {/* Author and update date */}
           {(author || updatedAt) && (
-            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#777A75]">
+            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[#EAE8E0] pt-4 text-xs text-[#777970]">
               {author && (
                 <span>
-                  Reviewed by <strong className="font-semibold text-[#4F5650]">{author}</strong>
+                  Reviewed by <strong className="font-medium text-[#24231F]">{author}</strong>
                 </span>
               )}
-              {author && updatedAt && <span aria-hidden="true">•</span>}
+
+              {author && updatedAt && (
+                <span aria-hidden="true" className="text-[#B9B8B0]">
+                  /
+                </span>
+              )}
+
               {updatedAt && (
                 <time dateTime={updatedAt}>
                   Updated{" "}
@@ -83,20 +94,20 @@ export function CareerHero({ title, eyebrow, description, readTime, category, au
           )}
 
           {/* CTAs */}
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-wrap gap-3 sm:mt-10">
             <Link
               href="/dashboard/builder"
-              className="inline-flex items-center gap-2 bg-[#17201C] px-6 py-3.5 text-sm font-medium text-white transition hover:bg-[#344B93]"
+              className="group inline-flex min-h-12 items-center justify-center gap-2 bg-[#24231F] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#455781] sm:px-6"
             >
               Build Your Resume Free
-              <ArrowUpRight className="h-4 w-4" />
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
 
             <Link
               href="/templates"
-              className="inline-flex items-center gap-2 border border-[#DCDDD7] bg-white/50 px-6 py-3.5 text-sm font-medium text-[#17201C] transition hover:border-[#465B9E] hover:text-[#344B93]"
+              className="group inline-flex min-h-12 items-center justify-center gap-2 border border-[#D8D6CD] bg-transparent px-5 py-3 text-sm font-medium text-[#24231F] transition-colors hover:border-[#68769D] hover:bg-[#F0F1F6] hover:text-[#455781] sm:px-6"
             >
-              <BookOpen className="h-4 w-4 text-[#465B9E]" />
+              <BookOpen className="h-4 w-4 text-[#68769D]" />
               View Resume Templates
             </Link>
           </div>

@@ -53,29 +53,33 @@ const questions = [
 
 export default function FAQSection() {
   return (
-    <section id="faq" className="bg-white py-20 sm:py-24">
+    <section id="faq" className="bg-[#FFFEF9] py-20 sm:py-24">
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#111111]">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#62645D]">
             A few useful details
           </p>
-          <h2 className="mt-3 font-serif text-3xl leading-tight text-[#17201C] sm:text-4xl">
+
+          <h2 className="mt-3 font-serif text-3xl leading-tight text-[#24231F] sm:text-4xl">
             Questions, answered.
           </h2>
         </div>
-        <div className="mt-8 divide-y divide-[#e7e6e0] border-y border-[#e7e6e0]">
+
+        <div className="mt-8 divide-y divide-[#EAE8E0] border-y border-[#EAE8E0]">
           {questions.map(item => (
             <details key={item.question} className="group py-1">
-              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 py-4 text-left text-sm font-semibold text-[#273229] marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#111111] [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-5 py-4 text-left text-sm font-semibold text-[#24231F] marker:content-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#24231F] [&::-webkit-details-marker]:hidden">
                 <span>{item.question}</span>
+
                 <span
                   aria-hidden="true"
-                  className="text-xl font-normal text-[#6574a2] transition-transform group-open:rotate-45 motion-reduce:transition-none"
+                  className="text-xl font-normal text-[#777970] transition-transform group-open:rotate-45 motion-reduce:transition-none"
                 >
                   +
                 </span>
               </summary>
-              <p className="max-w-3xl pb-5 pr-8 text-sm leading-6 text-[#626962]">{item.answer}</p>
+
+              <p className="max-w-3xl pb-5 pr-8 text-sm leading-6 text-[#62645D]">{item.answer}</p>
             </details>
           ))}
         </div>

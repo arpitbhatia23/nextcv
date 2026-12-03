@@ -25,9 +25,7 @@ import {
 
 const clampScore = value => {
   const number = Number(value);
-
   if (!Number.isFinite(number)) return 0;
-
   return Math.min(100, Math.max(0, Math.round(number)));
 };
 
@@ -38,17 +36,15 @@ const humanize = value =>
 
 const getKeywordName = item => {
   if (typeof item === "string") return item;
-
   if (!item || typeof item !== "object") return "";
-
   return item.keyword || item.name || item.term || item.text || item.value || "";
 };
 
 const getScoreColor = score => {
-  if (score >= 80) return "#16A34A";
-  if (score >= 60) return "#2563EB";
-  if (score >= 40) return "#D97706";
-  return "#DC2626";
+  if (score >= 80) return "#527B65";
+  if (score >= 60) return "#68769D";
+  if (score >= 40) return "#B77936";
+  return "#C45D56";
 };
 
 const getScoreLabel = score => {
@@ -82,47 +78,42 @@ const getSeverity = severity => {
 };
 
 const getSeverityStyles = severity => {
-  switch (severity) {
-    case "high":
-      return {
-        icon: XCircle,
-        iconColor: "text-red-600",
-        background: "bg-red-50",
-        border: "border-red-100",
-        label: "High priority",
-        labelColor: "text-red-700",
-      };
+  const styles = {
+    high: {
+      icon: XCircle,
+      iconColor: "text-[#B6534D]",
+      background: "bg-[#FAF0EE]",
+      border: "border-[#EAD2CE]",
+      label: "High priority",
+      labelColor: "text-[#A34842]",
+    },
+    medium: {
+      icon: AlertTriangle,
+      iconColor: "text-[#A8732E]",
+      background: "bg-[#F8F1E5]",
+      border: "border-[#E8D9BD]",
+      label: "Medium priority",
+      labelColor: "text-[#936322]",
+    },
+    low: {
+      icon: Lightbulb,
+      iconColor: "text-[#527B65]",
+      background: "bg-[#EDF3EE]",
+      border: "border-[#D5E3D8]",
+      label: "Suggestion",
+      labelColor: "text-[#456B55]",
+    },
+    info: {
+      icon: Info,
+      iconColor: "text-[#68769D]",
+      background: "bg-[#F0F1F6]",
+      border: "border-[#DDE0EA]",
+      label: "Information",
+      labelColor: "text-[#566486]",
+    },
+  };
 
-    case "medium":
-      return {
-        icon: AlertTriangle,
-        iconColor: "text-amber-600",
-        background: "bg-amber-50",
-        border: "border-amber-100",
-        label: "Medium priority",
-        labelColor: "text-amber-700",
-      };
-
-    case "low":
-      return {
-        icon: Lightbulb,
-        iconColor: "text-emerald-600",
-        background: "bg-emerald-50",
-        border: "border-emerald-100",
-        label: "Suggestion",
-        labelColor: "text-emerald-700",
-      };
-
-    default:
-      return {
-        icon: Info,
-        iconColor: "text-blue-600",
-        background: "bg-blue-50",
-        border: "border-blue-100",
-        label: "Information",
-        labelColor: "text-blue-700",
-      };
-  }
+  return styles[severity] || styles.info;
 };
 
 // ======================================================
@@ -131,38 +122,23 @@ const getSeverityStyles = severity => {
 
 const normalizeRecommendations = data => {
   if (Array.isArray(data)) return data;
-
-  if (Array.isArray(data?.recommendations)) {
-    return data.recommendations;
-  }
-
-  if (Array.isArray(data?.items)) {
-    return data.items;
-  }
-
-  if (Array.isArray(data?.results)) {
-    return data.results;
-  }
-
+  if (Array.isArray(data?.recommendations)) return data.recommendations;
+  if (Array.isArray(data?.items)) return data.items;
+  if (Array.isArray(data?.results)) return data.results;
   return [];
 };
 
 const getRecommendationCategory = item => {
   if (!item || typeof item !== "object") return "";
-
   return String(item.category || item.type || "").trim();
 };
 
 const getRecommendationTitle = item => {
   if (typeof item === "string") return item;
-
-  if (!item || typeof item !== "object") {
-    return "Resume improvement";
-  }
+  if (!item || typeof item !== "object") return "Resume improvement";
 
   const category = getRecommendationCategory(item).toLowerCase();
 
-  // Prefer actual title fields over category/type.
   const candidates = [
     item.title,
     item.heading,
@@ -180,7 +156,6 @@ const getRecommendationTitle = item => {
 
     const value = candidate.trim();
 
-    // Do not display "content", "jd", "contact", etc. as the title.
     if (
       value.toLowerCase() === category ||
       value.toLowerCase() === String(item.type || "").toLowerCase()
@@ -217,9 +192,7 @@ const getRecommendationDescription = item => {
     const value = item[field];
 
     if (typeof value === "string" && value.trim()) {
-      if (value.trim().toLowerCase() !== title) {
-        return value.trim();
-      }
+      if (value.trim().toLowerCase() !== title) return value.trim();
     }
 
     if (value && typeof value === "object" && !Array.isArray(value)) {
@@ -236,7 +209,6 @@ const getRecommendationDescription = item => {
 
 const getRecommendationSeverity = item => {
   if (!item || typeof item !== "object") return "info";
-
   return getSeverity(item.severity || item.priority || item.level);
 };
 
@@ -246,11 +218,8 @@ const getRecommendationSeverity = item => {
 
 const getKeywordArray = (source, keys) => {
   for (const key of keys) {
-    if (Array.isArray(source?.[key])) {
-      return source[key];
-    }
+    if (Array.isArray(source?.[key])) return source[key];
   }
-
   return [];
 };
 
@@ -309,7 +278,6 @@ const normalizeKeywordData = keywordGap => {
   );
 
   const calculatedTotal = matchedCount + partialCount + missingCount;
-
   const apiTotal = Number(source.totalKeywords);
 
   const totalKeywords = Number.isFinite(apiTotal) && apiTotal > 0 ? apiTotal : calculatedTotal;
@@ -346,7 +314,6 @@ function ScoreGauge({ score }) {
 
   const radius = 65;
   const circumference = 2 * Math.PI * radius;
-
   const offset = circumference - (normalizedScore / 100) * circumference;
 
   return (
@@ -357,7 +324,7 @@ function ScoreGauge({ score }) {
         role="img"
         aria-label={`Resume score: ${normalizedScore} out of 100`}
       >
-        <circle cx="80" cy="80" r={radius} fill="none" stroke="#E9EAF1" strokeWidth="11" />
+        <circle cx="80" cy="80" r={radius} fill="none" stroke="#EAE8E0" strokeWidth="10" />
 
         <motion.circle
           cx="80"
@@ -365,7 +332,7 @@ function ScoreGauge({ score }) {
           r={radius}
           fill="none"
           stroke={color}
-          strokeWidth="11"
+          strokeWidth="10"
           strokeLinecap="round"
           strokeDasharray={circumference}
           initial={{ strokeDashoffset: circumference }}
@@ -376,7 +343,7 @@ function ScoreGauge({ score }) {
 
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <motion.span
-          className="text-4xl font-bold tracking-tight text-gray-950"
+          className="text-4xl font-semibold tracking-tight text-[#24231F]"
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
@@ -384,46 +351,46 @@ function ScoreGauge({ score }) {
           {normalizedScore}
         </motion.span>
 
-        <span className="mt-0.5 text-xs font-medium text-gray-500">out of 100</span>
+        <span className="mt-0.5 text-xs text-[#777970]">out of 100</span>
       </div>
     </div>
   );
 }
 
 // ======================================================
-// STAT CARD
+// STAT ITEM
 // ======================================================
 
 function StatCard({ icon: Icon, label, value, description, color = "blue" }) {
-  const colorStyles = {
-    blue: "bg-blue-50 text-blue-600",
-    green: "bg-emerald-50 text-emerald-600",
-    purple: "bg-purple-50 text-purple-600",
+  const iconColors = {
+    blue: "text-[#68769D] bg-[#F0F1F6]",
+    green: "text-[#527B65] bg-[#EDF3EE]",
+    purple: "text-[#68769D] bg-[#F0F1F6]",
   };
 
   return (
-    <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm">
+    <div className="min-w-0 border-t border-[#EAE8E0] px-1 py-4 sm:border-t-0 sm:px-4 sm:py-2">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-sm font-medium text-gray-500">{label}</span>
+        <span className="text-sm text-[#62645D]">{label}</span>
 
         <div
-          className={`flex h-9 w-9 items-center justify-center rounded-xl ${
-            colorStyles[color] || colorStyles.blue
+          className={`flex h-8 w-8 items-center justify-center rounded-lg ${
+            iconColors[color] || iconColors.blue
           }`}
         >
-          <Icon size={17} />
+          <Icon size={16} />
         </div>
       </div>
 
-      <p className="mt-3 text-2xl font-bold text-gray-950">{value}</p>
+      <p className="mt-3 text-2xl font-semibold tabular-nums text-[#24231F]">{value}</p>
 
-      <p className="mt-1 text-xs text-gray-500">{description}</p>
+      <p className="mt-1 text-xs leading-5 text-[#777970]">{description}</p>
     </div>
   );
 }
 
 // ======================================================
-// RECOMMENDATION CARD
+// RECOMMENDATION ITEM
 // ======================================================
 
 function RecommendationCard({ recommendation }) {
@@ -436,21 +403,17 @@ function RecommendationCard({ recommendation }) {
   const category = getRecommendationCategory(recommendation);
 
   return (
-    <div
-      className={`rounded-2xl border ${styles.border} bg-white p-4 transition-shadow hover:shadow-sm`}
-    >
+    <div className="border-t border-[#EAE8E0] py-5 first:border-t-0">
       <div className="flex items-start gap-3">
         <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${styles.background}`}
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${styles.background}`}
         >
-          <Icon size={18} className={styles.iconColor} />
+          <Icon size={17} className={styles.iconColor} />
         </div>
 
         <div className="min-w-0 flex-1">
-          {/* TITLE AND SEVERITY */}
-
           <div className="flex flex-wrap items-center gap-2">
-            <h4 className="text-sm font-semibold text-gray-900">{title}</h4>
+            <h4 className="text-sm font-semibold leading-5 text-[#24231F]">{title}</h4>
 
             <span
               className={`rounded-full px-2.5 py-1 text-[10px] font-semibold ${styles.background} ${styles.labelColor}`}
@@ -459,14 +422,10 @@ function RecommendationCard({ recommendation }) {
             </span>
           </div>
 
-          {/* DESCRIPTION */}
-
-          {description && <p className="mt-2 text-sm leading-6 text-gray-600">{description}</p>}
-
-          {/* CATEGORY - DISPLAYED ONLY ONCE */}
+          {description && <p className="mt-2 text-sm leading-6 text-[#62645D]">{description}</p>}
 
           {category && (
-            <span className="mt-3 inline-flex rounded-md bg-gray-100 px-2 py-1 text-[10px] font-medium capitalize text-gray-500">
+            <span className="mt-3 inline-flex rounded-md bg-[#F5F3EC] px-2 py-1 text-[10px] font-medium capitalize text-[#777970]">
               {humanize(category)}
             </span>
           )}
@@ -484,36 +443,35 @@ function KeywordList({ title, items = [], type }) {
   const styles = {
     matched: {
       icon: CheckCircle2,
-      color: "text-emerald-600",
-      background: "bg-emerald-50",
+      color: "text-[#527B65]",
+      background: "bg-[#EDF3EE]",
     },
     partial: {
       icon: AlertTriangle,
-      color: "text-amber-600",
-      background: "bg-amber-50",
+      color: "text-[#A8732E]",
+      background: "bg-[#F8F1E5]",
     },
     missing: {
       icon: XCircle,
-      color: "text-red-600",
-      background: "bg-red-50",
+      color: "text-[#B6534D]",
+      background: "bg-[#FAF0EE]",
     },
   };
 
   const style = styles[type] || styles.matched;
   const Icon = style.icon;
-
   const validItems = items.filter(item => getKeywordName(item));
 
   return (
-    <div className="rounded-xl border border-gray-100 p-4">
+    <div className="border-t border-[#EAE8E0] py-4">
       <div className="mb-3 flex items-center gap-2">
-        <div className={`flex h-7 w-7 items-center justify-center rounded-lg ${style.background}`}>
-          <Icon size={15} className={style.color} />
+        <div className={`flex h-7 w-7 items-center justify-center rounded-md ${style.background}`}>
+          <Icon size={14} className={style.color} />
         </div>
 
-        <h4 className="text-sm font-semibold text-gray-800">{title}</h4>
+        <h4 className="text-sm font-semibold text-[#24231F]">{title}</h4>
 
-        <span className="ml-auto text-xs font-medium text-gray-400">{validItems.length}</span>
+        <span className="ml-auto text-xs tabular-nums text-[#777970]">{validItems.length}</span>
       </div>
 
       {validItems.length > 0 ? (
@@ -524,7 +482,7 @@ function KeywordList({ title, items = [], type }) {
             return (
               <span
                 key={`${name}-${index}`}
-                className={`rounded-lg px-2.5 py-1.5 text-xs font-medium ${style.background} ${style.color}`}
+                className={`rounded-md px-2.5 py-1.5 text-xs font-medium ${style.background} ${style.color}`}
               >
                 {name}
               </span>
@@ -532,7 +490,7 @@ function KeywordList({ title, items = [], type }) {
           })}
         </div>
       ) : (
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-[#777970]">
           {type === "missing" ? "No missing keywords identified." : "No keywords in this category."}
         </p>
       )}
@@ -578,12 +536,7 @@ export default function ScoreDisplay({
         counts[severity] += 1;
         return counts;
       },
-      {
-        high: 0,
-        medium: 0,
-        low: 0,
-        info: 0,
-      }
+      { high: 0, medium: 0, low: 0, info: 0 }
     );
   }, [recommendationItems]);
 
@@ -595,7 +548,6 @@ export default function ScoreDisplay({
     typeof readability?.score === "number" ? clampScore(readability.score) : null;
 
   const checkItems = Array.isArray(checks) ? checks : [];
-
   const hasJdMatch = typeof jdMatchScore === "number" || keywordData.hasData;
 
   const safeJdMatchScore =
@@ -606,47 +558,24 @@ export default function ScoreDisplay({
         : null;
 
   const filters = [
-    {
-      id: "all",
-      label: "All",
-      count: recommendationItems.length,
-    },
-    {
-      id: "high",
-      label: "High",
-      count: severityCounts.high,
-    },
-    {
-      id: "medium",
-      label: "Medium",
-      count: severityCounts.medium,
-    },
-    {
-      id: "low",
-      label: "Suggestions",
-      count: severityCounts.low,
-    },
-    {
-      id: "info",
-      label: "Info",
-      count: severityCounts.info,
-    },
+    { id: "all", label: "All", count: recommendationItems.length },
+    { id: "high", label: "High", count: severityCounts.high },
+    { id: "medium", label: "Medium", count: severityCounts.medium },
+    { id: "low", label: "Suggestions", count: severityCounts.low },
+    { id: "info", label: "Info", count: severityCounts.info },
   ];
-  console.log(recommendations);
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-6">
-      {/* ==========================================
-          SCORE OVERVIEW
-      ========================================== */}
+    <div className="mx-auto w-full max-w-5xl space-y-6 text-[#24231F]">
+      {/* SCORE OVERVIEW */}
 
       <motion.section
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
-        className="overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm"
+        className="overflow-hidden border border-[#EAE8E0] bg-white"
       >
-        <div className="p-5 sm:p-7">
+        <div className="p-5 sm:p-8">
           <div className="flex flex-col items-center gap-6 sm:flex-row">
             <ScoreGauge score={normalizedScore} />
 
@@ -663,30 +592,30 @@ export default function ScoreDisplay({
                 </span>
 
                 {grade && (
-                  <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-semibold text-gray-600">
+                  <span className="rounded-full bg-[#F5F3EC] px-3 py-1 text-xs font-semibold text-[#62645D]">
                     Grade {grade}
                   </span>
                 )}
               </div>
 
-              <h2 className="text-2xl font-bold tracking-tight text-gray-950 sm:text-3xl">
+              <h2 className="font-display text-2xl font-medium tracking-tight text-[#24231F] sm:text-3xl">
                 Your resume analysis
               </h2>
 
-              <p className="mt-2 max-w-xl text-sm leading-6 text-gray-600">
+              <p className="mt-2 max-w-xl text-sm leading-6 text-[#62645D]">
                 {summary ||
                   "Your resume has been analyzed. Review the findings and recommendations below to identify opportunities for improvement."}
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500">
-                  <ShieldCheck size={14} className="text-emerald-600" />
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+                <span className="inline-flex items-center gap-1.5 text-xs text-[#777970]">
+                  <ShieldCheck size={14} className="text-[#527B65]" />
                   Resume analysis
                 </span>
 
-                <span className="text-gray-300">•</span>
+                <span className="hidden text-[#D5D3CB] sm:inline">·</span>
 
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500">
+                <span className="inline-flex items-center gap-1.5 text-xs text-[#777970]">
                   <FileText size={14} />
                   Actionable feedback
                 </span>
@@ -695,7 +624,7 @@ export default function ScoreDisplay({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 border-t border-gray-100 bg-gray-50/70 p-4 sm:grid-cols-3 sm:p-5">
+        <div className="grid grid-cols-1 border-t border-[#EAE8E0] bg-[#FFFEF9] p-4 sm:grid-cols-3 sm:p-5">
           <StatCard
             icon={Target}
             label="Resume score"
@@ -732,45 +661,44 @@ export default function ScoreDisplay({
         </div>
       </motion.section>
 
-      {/* ==========================================
-          DOCUMENT READABILITY
-      ========================================== */}
+      {/* DOCUMENT READABILITY */}
 
       <motion.section
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6"
+        className="border border-[#EAE8E0] bg-white p-5 sm:p-6"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F0F1F6] text-[#68769D]">
               <FileText size={19} />
             </div>
 
             <div>
-              <h3 className="font-semibold text-gray-900">Document readability</h3>
-
-              <p className="text-xs text-gray-500">
+              <h3 className="font-semibold text-[#24231F]">Document readability</h3>
+              <p className="text-xs text-[#777970]">
                 PDF/DOCX text extraction and formatting checks
               </p>
             </div>
           </div>
 
           {readabilityScore !== null && (
-            <span className="text-xl font-bold text-gray-900">{readabilityScore}/100</span>
+            <span className="text-xl font-semibold tabular-nums text-[#24231F]">
+              {readabilityScore}/100
+            </span>
           )}
         </div>
 
         {readability ? (
           <div className="mt-5 space-y-3">
             {typeof readability.textExtractable === "boolean" && (
-              <div className="flex items-center justify-between gap-3 rounded-xl bg-gray-50 px-4 py-3">
-                <span className="text-sm text-gray-600">Text extraction</span>
+              <div className="flex items-center justify-between gap-3 border-t border-[#EAE8E0] py-3">
+                <span className="text-sm text-[#62645D]">Text extraction</span>
 
                 <span
                   className={`flex items-center gap-1.5 text-sm font-semibold ${
-                    readability.textExtractable ? "text-emerald-600" : "text-red-600"
+                    readability.textExtractable ? "text-[#527B65]" : "text-[#B6534D]"
                   }`}
                 >
                   {readability.textExtractable ? (
@@ -778,19 +706,18 @@ export default function ScoreDisplay({
                   ) : (
                     <AlertCircle size={16} />
                   )}
-
                   {readability.textExtractable ? "Extractable" : "Issue detected"}
                 </span>
               </div>
             )}
 
             {typeof readability.cleanFormatting === "boolean" && (
-              <div className="flex items-center justify-between gap-3 rounded-xl bg-gray-50 px-4 py-3">
-                <span className="text-sm text-gray-600">Document formatting</span>
+              <div className="flex items-center justify-between gap-3 border-t border-[#EAE8E0] py-3">
+                <span className="text-sm text-[#62645D]">Document formatting</span>
 
                 <span
                   className={`flex items-center gap-1.5 text-sm font-semibold ${
-                    readability.cleanFormatting ? "text-emerald-600" : "text-amber-600"
+                    readability.cleanFormatting ? "text-[#527B65]" : "text-[#A8732E]"
                   }`}
                 >
                   {readability.cleanFormatting ? (
@@ -798,19 +725,18 @@ export default function ScoreDisplay({
                   ) : (
                     <AlertTriangle size={16} />
                   )}
-
                   {readability.cleanFormatting ? "No detected issue" : "Needs review"}
                 </span>
               </div>
             )}
 
             {Array.isArray(readability.issues) && readability.issues.length > 0 && (
-              <div className="rounded-xl border border-amber-100 bg-amber-50 p-4">
-                <p className="mb-2 text-sm font-semibold text-amber-800">Detected issues</p>
+              <div className="border border-[#E8D9BD] bg-[#F8F1E5] p-4">
+                <p className="mb-2 text-sm font-semibold text-[#936322]">Detected issues</p>
 
                 <ul className="space-y-2">
                   {readability.issues.map((issue, index) => (
-                    <li key={index} className="flex items-start gap-2 text-sm text-amber-800">
+                    <li key={index} className="flex items-start gap-2 text-sm text-[#936322]">
                       <AlertTriangle size={15} className="mt-0.5 shrink-0" />
                       {issue}
                     </li>
@@ -821,10 +747,13 @@ export default function ScoreDisplay({
 
             {Array.isArray(readability.recommendations) &&
               readability.recommendations.length > 0 && (
-                <div className="space-y-2">
+                <div className="space-y-2 border-t border-[#EAE8E0] pt-4">
                   {readability.recommendations.map((item, index) => (
-                    <p key={index} className="flex items-start gap-2 text-sm text-gray-600">
-                      <Info size={15} className="mt-0.5 shrink-0 text-blue-500" />
+                    <p
+                      key={index}
+                      className="flex items-start gap-2 text-sm leading-6 text-[#62645D]"
+                    >
+                      <Info size={15} className="mt-0.5 shrink-0 text-[#68769D]" />
                       {item}
                     </p>
                   ))}
@@ -832,83 +761,82 @@ export default function ScoreDisplay({
               )}
           </div>
         ) : (
-          <div className="mt-5 flex items-start gap-3 rounded-xl bg-gray-50 p-4">
-            <Info size={17} className="mt-0.5 shrink-0 text-gray-400" />
-
-            <p className="text-sm leading-6 text-gray-500">
+          <div className="mt-5 flex items-start gap-3 bg-[#F5F3EC] p-4">
+            <Info size={17} className="mt-0.5 shrink-0 text-[#777970]" />
+            <p className="text-sm leading-6 text-[#62645D]">
               Document readability details are not available for this analysis.
             </p>
           </div>
         )}
       </motion.section>
 
-      {/* ==========================================
-          JOB DESCRIPTION MATCH
-      ========================================== */}
+      {/* JOB DESCRIPTION MATCH */}
 
       {hasJdMatch && (
         <motion.section
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
-          className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6"
+          className="border border-[#EAE8E0] bg-white p-5 sm:p-6"
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#F0F1F6] text-[#68769D]">
                 <Target size={19} />
               </div>
 
               <div>
-                <h3 className="font-semibold text-gray-900">Job description match</h3>
-
-                <p className="text-xs text-gray-500">Keyword comparison with your target role</p>
+                <h3 className="font-semibold text-[#24231F]">Job description match</h3>
+                <p className="text-xs text-[#777970]">Keyword comparison with your target role</p>
               </div>
             </div>
 
             {safeJdMatchScore !== null && (
               <div className="text-left sm:text-right">
-                <p className="text-3xl font-bold text-gray-950">{safeJdMatchScore}%</p>
-
-                <p className="text-xs text-gray-500">Keyword match score</p>
+                <p className="text-3xl font-semibold tabular-nums text-[#24231F]">
+                  {safeJdMatchScore}%
+                </p>
+                <p className="text-xs text-[#777970]">Keyword match score</p>
               </div>
             )}
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-xl bg-emerald-50 p-4">
-              <p className="text-2xl font-bold text-emerald-700">{keywordData.matchedCount}</p>
-
-              <p className="mt-1 text-xs font-medium text-emerald-700">Matched keywords</p>
+            <div className="bg-[#EDF3EE] p-4">
+              <p className="text-2xl font-semibold tabular-nums text-[#456B55]">
+                {keywordData.matchedCount}
+              </p>
+              <p className="mt-1 text-xs font-medium text-[#456B55]">Matched keywords</p>
             </div>
 
-            <div className="rounded-xl bg-amber-50 p-4">
-              <p className="text-2xl font-bold text-amber-700">{keywordData.partialCount}</p>
-
-              <p className="mt-1 text-xs font-medium text-amber-700">Partial matches</p>
+            <div className="bg-[#F8F1E5] p-4">
+              <p className="text-2xl font-semibold tabular-nums text-[#936322]">
+                {keywordData.partialCount}
+              </p>
+              <p className="mt-1 text-xs font-medium text-[#936322]">Partial matches</p>
             </div>
 
-            <div className="rounded-xl bg-red-50 p-4">
-              <p className="text-2xl font-bold text-red-700">{keywordData.missingCount}</p>
-
-              <p className="mt-1 text-xs font-medium text-red-700">Missing keywords</p>
+            <div className="bg-[#FAF0EE] p-4">
+              <p className="text-2xl font-semibold tabular-nums text-[#A34842]">
+                {keywordData.missingCount}
+              </p>
+              <p className="mt-1 text-xs font-medium text-[#A34842]">Missing keywords</p>
             </div>
           </div>
 
           {keywordData.totalKeywords > 0 && (
             <div className="mt-5">
-              <div className="mb-2 flex items-center justify-between text-xs text-gray-500">
+              <div className="mb-2 flex items-center justify-between gap-3 text-xs text-[#777970]">
                 <span>Weighted keyword coverage</span>
-
-                <span>
+                <span className="tabular-nums">
                   {keywordData.coverage}% · {keywordData.totalKeywords} keywords
                 </span>
               </div>
 
-              <div className="h-2 overflow-hidden rounded-full bg-gray-100">
+              <div className="h-2 overflow-hidden rounded-full bg-[#EAE8E0]">
                 <div className="flex h-full">
                   <div
-                    className="h-full bg-emerald-500"
+                    className="h-full bg-[#527B65]"
                     style={{
                       width: `${
                         (keywordData.matchedCount / (keywordData.totalKeywords || 1)) * 100
@@ -917,7 +845,7 @@ export default function ScoreDisplay({
                   />
 
                   <div
-                    className="h-full bg-amber-400"
+                    className="h-full bg-[#C99A55]"
                     style={{
                       width: `${
                         ((keywordData.partialCount * 0.5) / (keywordData.totalKeywords || 1)) * 100
@@ -927,13 +855,13 @@ export default function ScoreDisplay({
                 </div>
               </div>
 
-              <p className="mt-2 text-xs text-gray-400">
+              <p className="mt-2 text-xs text-[#777970]">
                 Exact matches count fully; partial matches count half.
               </p>
             </div>
           )}
 
-          <div className="mt-5 grid grid-cols-1 gap-3">
+          <div className="mt-5">
             <KeywordList title="Matched keywords" items={keywordData.matchedItems} type="matched" />
 
             <KeywordList
@@ -945,7 +873,7 @@ export default function ScoreDisplay({
             <KeywordList title="Missing keywords" items={keywordData.missingItems} type="missing" />
           </div>
 
-          <p className="mt-4 text-xs leading-5 text-gray-400">
+          <p className="mt-4 text-xs leading-5 text-[#777970]">
             Keyword matching indicates content relevance. It does not guarantee ATS ranking or
             interview selection. Only include skills and experience that accurately reflect your
             background.
@@ -953,36 +881,31 @@ export default function ScoreDisplay({
         </motion.section>
       )}
 
-      {/* ==========================================
-          RESUME CHECKS
-      ========================================== */}
+      {/* RESUME CHECKS */}
 
       {checkItems.length > 0 && (
-        <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
-          <h3 className="mb-4 font-semibold text-gray-900">Resume checks</h3>
+        <section className="border border-[#EAE8E0] bg-white p-5 sm:p-6">
+          <h3 className="mb-4 font-semibold text-[#24231F]">Resume checks</h3>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
             {checkItems.map((check, index) => {
               const passed = check?.passed ?? check?.success ?? check?.status === "passed";
 
               return (
-                <div
-                  key={index}
-                  className="flex items-start gap-3 rounded-xl border border-gray-100 p-4"
-                >
+                <div key={index} className="flex items-start gap-3 border-t border-[#EAE8E0] py-4">
                   {passed ? (
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#527B65]" />
                   ) : (
-                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+                    <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#A8732E]" />
                   )}
 
                   <div>
-                    <p className="font-medium text-gray-900">
+                    <p className="text-sm font-medium text-[#24231F]">
                       {check?.title || check?.name || check?.label || `Check ${index + 1}`}
                     </p>
 
                     {(check?.message || check?.description) && (
-                      <p className="mt-1 text-sm text-gray-500">
+                      <p className="mt-1 text-sm leading-6 text-[#62645D]">
                         {check.message || check.description}
                       </p>
                     )}
@@ -994,32 +917,30 @@ export default function ScoreDisplay({
         </section>
       )}
 
-      {/* ==========================================
-          IMPROVEMENT RECOMMENDATIONS
-      ========================================== */}
+      {/* IMPROVEMENT RECOMMENDATIONS */}
 
       <motion.section
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6"
+        className="border border-[#EAE8E0] bg-white p-5 sm:p-6"
       >
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-                <Sparkles size={18} />
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#F0F1F6] text-[#68769D]">
+                <Sparkles size={17} />
               </div>
 
-              <h3 className="text-lg font-bold text-gray-950">Improvement recommendations</h3>
+              <h3 className="text-lg font-semibold text-[#24231F]">Improvement recommendations</h3>
             </div>
 
-            <p className="mt-2 text-sm text-gray-500">
+            <p className="mt-2 text-sm text-[#62645D]">
               Focus on these changes to strengthen your resume.
             </p>
           </div>
 
-          <span className="text-xs font-medium text-gray-400">
+          <span className="text-xs text-[#777970]">
             {recommendationItems.length} recommendations
           </span>
         </div>
@@ -1038,17 +959,18 @@ export default function ScoreDisplay({
                       key={filter.id}
                       type="button"
                       onClick={() => setActiveFilter(filter.id)}
-                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
+                      aria-pressed={selected}
+                      className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#68769D] focus-visible:ring-offset-2 ${
                         selected
-                          ? "border-gray-900 bg-gray-900 text-white"
-                          : "border-gray-200 bg-white text-gray-600 hover:border-gray-400 hover:bg-gray-50"
+                          ? "border-[#24231F] bg-[#24231F] text-white"
+                          : "border-[#EAE8E0] bg-white text-[#62645D] hover:border-[#B9B9B0] hover:bg-[#F5F3EC]"
                       }`}
                     >
                       {filter.label}
 
                       <span
-                        className={`rounded-full px-1.5 py-0.5 text-[10px] ${
-                          selected ? "bg-white/15 text-white" : "bg-gray-100 text-gray-500"
+                        className={`rounded-full px-1.5 py-0.5 text-[10px] tabular-nums ${
+                          selected ? "bg-white/15 text-white" : "bg-[#F5F3EC] text-[#777970]"
                         }`}
                       >
                         {filter.count}
@@ -1059,9 +981,9 @@ export default function ScoreDisplay({
               </div>
             </div>
 
-            {/* CARDS */}
+            {/* RECOMMENDATION ITEMS */}
 
-            <div className="mt-3 space-y-3">
+            <div className="mt-3">
               {filteredRecommendations.length > 0 ? (
                 filteredRecommendations.map((recommendation, index) => (
                   <motion.div
@@ -1080,14 +1002,14 @@ export default function ScoreDisplay({
                   </motion.div>
                 ))
               ) : (
-                <div className="rounded-xl bg-gray-50 px-4 py-8 text-center">
-                  <CheckCircle2 size={25} className="mx-auto text-emerald-500" />
+                <div className="border-t border-[#EAE8E0] px-4 py-8 text-center">
+                  <CheckCircle2 size={25} className="mx-auto text-[#527B65]" />
 
-                  <p className="mt-2 text-sm font-semibold text-gray-800">
+                  <p className="mt-2 text-sm font-semibold text-[#24231F]">
                     No recommendations in this category
                   </p>
 
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-[#777970]">
                     Try another filter to see more feedback.
                   </p>
                 </div>
@@ -1095,56 +1017,52 @@ export default function ScoreDisplay({
             </div>
           </>
         ) : (
-          <div className="mt-5 rounded-xl bg-gray-50 p-6 text-center">
-            <CheckCircle2 size={28} className="mx-auto text-emerald-500" />
+          <div className="mt-5 border-t border-[#EAE8E0] px-4 py-8 text-center">
+            <CheckCircle2 size={28} className="mx-auto text-[#527B65]" />
 
-            <p className="mt-3 text-sm font-semibold text-gray-800">No recommendations available</p>
+            <p className="mt-3 text-sm font-semibold text-[#24231F]">
+              No recommendations available
+            </p>
 
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-[#777970]">
               There are no additional recommendations in this analysis.
             </p>
           </div>
         )}
       </motion.section>
 
-      {/* ==========================================
-          NEXTCV CTA
-      ========================================== */}
+      {/* NEXTCV CTA */}
 
       <motion.section
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.25 }}
-        className="relative overflow-hidden rounded-3xl bg-gray-950 p-6 text-white shadow-lg sm:p-8"
+        className="border-y border-[#EAE8E0] bg-[#F5F3EC] px-5 py-8 sm:px-8 sm:py-10"
       >
-        <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-purple-500/20 blur-3xl" />
-
-        <div className="pointer-events-none absolute -bottom-20 -left-16 h-56 w-56 rounded-full bg-blue-500/20 blur-3xl" />
-
-        <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-3 py-1.5 text-xs font-medium text-purple-200">
+            <div className="mb-3 inline-flex items-center gap-2 text-xs font-medium text-[#68769D]">
               <Sparkles size={13} />
               Take the next step
             </div>
 
-            <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            <h3 className="font-display text-2xl font-medium tracking-tight text-[#24231F] sm:text-3xl">
               Make your resume stronger.
             </h3>
 
-            <p className="mt-2 text-sm leading-6 text-gray-300">
+            <p className="mt-2 text-sm leading-6 text-[#62645D]">
               Use NextCV to create and improve your resume with AI writing assistance, professional
               templates and a live preview.
             </p>
 
-            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-gray-400">
+            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#777970]">
               <span className="flex items-center gap-1.5">
-                <Check size={13} className="text-emerald-400" />
+                <Check size={13} className="text-[#527B65]" />
                 Free to build and edit
               </span>
 
               <span className="flex items-center gap-1.5">
-                <Check size={13} className="text-emerald-400" />
+                <Check size={13} className="text-[#527B65]" />
                 One-time payment
               </span>
             </div>
@@ -1153,13 +1071,13 @@ export default function ScoreDisplay({
           <div className="w-full shrink-0 sm:w-auto">
             <Link
               href="/dashboard/builder"
-              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-gray-950 transition-all hover:bg-purple-50 hover:shadow-lg sm:w-auto"
+              className="group flex w-full items-center justify-center gap-2 bg-black px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#24231F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#68769D] focus-visible:ring-offset-2 sm:w-auto"
             >
               Improve My Resume
               <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
             </Link>
 
-            <p className="mt-3 text-center text-[11px] text-gray-400 sm:text-right">
+            <p className="mt-3 text-center text-[11px] text-[#777970] sm:text-right">
               Start building your resume
             </p>
           </div>
