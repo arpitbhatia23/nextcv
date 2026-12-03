@@ -55,16 +55,16 @@ function initials(name) {
 
 function SectionTitle({ eyebrow, title, count }) {
   return (
-    <div className="mb-7 flex items-end justify-between gap-4 border-b border-[#E3E2DC] pb-4">
+    <div className="mb-7 flex items-end justify-between gap-4 border-b border-[#DCD9D0] pb-4">
       <div>
-        <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#456B4A]">
+        <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
           {eyebrow}
         </p>
-        <h2 className="font-display text-2xl font-semibold tracking-tight text-[#17201C] sm:text-3xl">
+        <h2 className="font-display text-2xl tracking-[-0.025em] text-[#171714] sm:text-3xl">
           {title}
         </h2>
       </div>
-      {count ? <span className="pb-1 text-xs text-[#66706B]">{count}</span> : null}
+      {count ? <span className="pb-1 text-xs text-[#77766E]">{count}</span> : null}
     </div>
   );
 }
@@ -78,8 +78,8 @@ function TextList({ value, limit }) {
   return (
     <ul className="mt-4 space-y-2.5">
       {visible.map((item, i) => (
-        <li key={i} className="flex items-start gap-3 text-sm leading-7 text-[#66706B]">
-          <span className="mt-2.75 h-1.5 w-1.5 shrink-0 bg-[#456B4A]" />
+        <li key={i} className="flex items-start gap-3 text-sm leading-7 text-[#66655E]">
+          <span className="mt-3 h-px w-3 shrink-0 bg-[#99968D]" />
           <span className="min-w-0">{item}</span>
         </li>
       ))}
@@ -97,13 +97,13 @@ function ContactLink({ href, icon: Icon, children, primary, external }) {
       rel={external ? "noopener noreferrer" : undefined}
       className={[
         "inline-flex min-h-11 items-center justify-center gap-2 px-4 text-sm font-medium",
-        "transition-colors duration-200 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[#344B38]",
+        "transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171714] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFEF9]",
         primary
-          ? "bg-[#344B38] text-white hover:bg-[#27392A]"
-          : "border border-[#E3E2DC] bg-white text-[#17201C] hover:border-[#344B38] hover:text-[#344B38]",
+          ? "bg-[#171714] text-[#FFFEF9] hover:bg-[#393832]"
+          : "border border-[#DCD9D0] bg-transparent text-[#171714] hover:border-[#171714] hover:bg-[#F5F3EC]",
       ].join(" ")}
     >
-      {Icon && <Icon size={16} />}
+      {Icon && <Icon size={16} aria-hidden="true" />}
       {children}
     </a>
   );
@@ -198,21 +198,21 @@ export default function PublicPortfolioViewer({ resume }) {
   };
 
   return (
-    <div className="landing-theme min-h-screen bg-[linear-gradient(180deg,#ffffff_0%,#f8f7f3_24rem)] font-sans text-[#17201C]">
+    <div className="landing-theme min-h-screen bg-[#FFFEF9] font-sans text-[#171714]">
       {/* Navigation */}
-      <header className="sticky top-0 z-40 border-b border-[#E3E2DC] bg-[#F8F7F3]/95 backdrop-blur-md">
-        <div className="mx-auto flex min-h-17 max-w-6xl items-center justify-between gap-3 px-5 sm:px-8">
+      <header className="sticky top-0 z-40 border-b border-[#DCD9D0] bg-[#FFFEF9]/95 backdrop-blur-sm">
+        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-5 sm:px-8 lg:px-10">
           <Link href="/" className="flex min-w-0 items-center gap-3">
             <Image
               src="/logos/nextcvlogo.png"
               alt="NextCV"
-              width={28}
-              height={28}
+              width={26}
+              height={26}
               className="shrink-0 object-contain"
             />
             <span className="hidden text-sm font-semibold tracking-tight sm:inline">Portfolio</span>
-            <span className="hidden text-[#E3E2DC] sm:inline">/</span>
-            <span className="max-w-36 truncate text-sm text-[#66706B]">{name}</span>
+            <span className="hidden text-[#DCD9D0] sm:inline">/</span>
+            <span className="max-w-36 truncate text-sm text-[#66655E]">{name}</span>
           </Link>
 
           <div className="flex shrink-0 items-center gap-2">
@@ -220,9 +220,13 @@ export default function PublicPortfolioViewer({ resume }) {
               type="button"
               onClick={copyLink}
               aria-label="Share portfolio"
-              className="inline-flex h-10 items-center gap-2 border border-[#E3E2DC] bg-white px-3 text-sm transition-colors hover:border-[#344B38] hover:text-[#344B38] sm:px-4"
+              className="inline-flex h-10 items-center gap-2 border border-[#DCD9D0] px-3 text-sm transition-colors hover:border-[#171714] hover:bg-[#F5F3EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171714] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFEF9] sm:px-4"
             >
-              {copied ? <Check size={16} /> : <Share2 size={16} />}
+              {copied ? (
+                <Check size={16} aria-hidden="true" />
+              ) : (
+                <Share2 size={16} aria-hidden="true" />
+              )}
               <span className="hidden sm:inline">{copied ? "Copied" : "Share"}</span>
             </button>
 
@@ -230,9 +234,9 @@ export default function PublicPortfolioViewer({ resume }) {
               type="button"
               onClick={downloadResume}
               disabled={downloading}
-              className="inline-flex h-10 items-center gap-2 bg-[#344B38] px-3 text-sm font-medium text-white transition-colors hover:bg-[#27392A] disabled:opacity-60 sm:px-4"
+              className="inline-flex h-10 items-center gap-2 bg-[#171714] px-3 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171714] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFEF9] disabled:opacity-60 sm:px-4"
             >
-              <Download size={16} />
+              <Download size={16} aria-hidden="true" />
               <span className="hidden sm:inline">
                 {downloading ? "Preparing..." : "Download resume"}
               </span>
@@ -242,33 +246,31 @@ export default function PublicPortfolioViewer({ resume }) {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-5 sm:px-8">
+      <main className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Hero */}
-        <section className="grid gap-10 border-b border-[#E3E2DC] py-14 sm:py-20 lg:grid-cols-[1fr_280px] lg:gap-16 lg:py-24">
+        <section className="grid gap-12 border-b border-[#DCD9D0] py-14 sm:py-20 lg:grid-cols-[1fr_280px] lg:gap-16 lg:py-24">
           <div className="max-w-3xl">
-            <p className="mb-6 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#456B4A]">
-              <span className="h-1.5 w-1.5 bg-[#456B4A]" />
+            <p className="mb-6 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.17em] text-[#77766E]">
+              <span className="h-px w-7 bg-[#99968D]" />
               Independent professional portfolio
             </p>
 
-            <h1 className="wrap-break-word font-display text-5xl font-medium leading-[1.02] sm:text-6xl lg:text-7xl">
+            <h1 className="wrap-break-word font-display text-5xl leading-[1.02] tracking-[-0.045em] text-[#171714] sm:text-6xl lg:text-7xl">
               {name}
-              <span className="text-[#344B38]">.</span>
+              <span className="text-[#99968D]">.</span>
             </h1>
 
-            <p className="mt-5 text-lg font-medium leading-7 text-[#344B38] sm:text-xl">
-              {jobRole}
-            </p>
+            <p className="mt-5 text-lg leading-7 text-[#66655E] sm:text-xl">{jobRole}</p>
 
             {summary && (
-              <p className="mt-7 max-w-2xl whitespace-pre-line text-[15px] leading-8 text-[#66706B]">
+              <p className="mt-7 max-w-2xl whitespace-pre-line text-[15px] leading-8 text-[#66655E]">
                 {summary}
               </p>
             )}
 
             {address && (
-              <p className="mt-5 flex items-start gap-2 text-sm text-[#66706B]">
-                <MapPin size={16} className="mt-0.5 shrink-0 text-[#456B4A]" />
+              <p className="mt-5 flex items-start gap-2 text-sm text-[#77766E]">
+                <MapPin size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
                 {address}
               </p>
             )}
@@ -276,7 +278,8 @@ export default function PublicPortfolioViewer({ resume }) {
             <div className="mt-8 flex flex-wrap gap-2.5">
               {email && (
                 <ContactLink href={`mailto:${email}`} icon={Mail} primary>
-                  Get in touch <ArrowUpRight size={15} />
+                  Get in touch
+                  <ArrowUpRight size={15} aria-hidden="true" />
                 </ContactLink>
               )}
               {linkedin && (
@@ -298,12 +301,12 @@ export default function PublicPortfolioViewer({ resume }) {
           </div>
 
           {/* Profile overview */}
-          <aside className="self-start border-t-2 border-[#344B38] pt-5 lg:mt-14">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#66706B]">
+          <aside className="self-start border-t border-[#171714] pt-5 lg:mt-14">
+            <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
               At a glance
             </p>
 
-            <div className="mt-5 divide-y divide-[#E3E2DC]">
+            <div className="mt-5 divide-y divide-[#DCD9D0]">
               {[
                 { label: "Experience", value: experience.length },
                 { label: "Projects", value: projects.length },
@@ -311,22 +314,22 @@ export default function PublicPortfolioViewer({ resume }) {
                 { label: "Certifications", value: certificates.length },
               ].map(item => (
                 <div key={item.label} className="flex items-center justify-between py-4">
-                  <span className="text-sm text-[#66706B]">{item.label}</span>
-                  <span className="font-display text-2xl font-semibold">
+                  <span className="text-sm text-[#66655E]">{item.label}</span>
+                  <span className="font-display text-2xl text-[#171714]">
                     {item.value.toString().padStart(2, "0")}
                   </span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-5 border border-[#E3E2DC] bg-white p-4">
+            <div className="mt-5 border border-[#DCD9D0] p-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center bg-[#F1F5EF] font-display text-lg font-semibold text-[#344B38]">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#DCD9D0] font-display text-lg text-[#171714]">
                   {initials(name)}
                 </div>
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold">{name}</p>
-                  <p className="mt-1 text-xs text-[#66706B]">Professional profile</p>
+                  <p className="truncate text-sm font-medium">{name}</p>
+                  <p className="mt-1 text-xs text-[#77766E]">Professional profile</p>
                 </div>
               </div>
             </div>
@@ -346,15 +349,15 @@ export default function PublicPortfolioViewer({ resume }) {
               {experience.map((exp, i) => (
                 <article
                   key={`${exp.position || "role"}-${i}`}
-                  className="grid gap-4 border-b border-[#E3E2DC] py-7 first:pt-0 last:border-0 last:pb-0 sm:grid-cols-[1fr_190px] sm:gap-10"
+                  className="grid gap-4 border-b border-[#DCD9D0] py-7 first:pt-0 last:border-0 last:pb-0 sm:grid-cols-[1fr_190px] sm:gap-10"
                 >
                   <div className="min-w-0">
-                    <h3 className="font-display text-xl font-semibold tracking-tight sm:text-2xl">
+                    <h3 className="font-display text-xl tracking-tight text-[#171714] sm:text-2xl">
                       {exp.position || "Position"}
                     </h3>
                     {exp.companyName && (
-                      <p className="mt-2 flex items-center gap-2 text-sm font-medium text-[#456B4A]">
-                        <Briefcase size={15} />
+                      <p className="mt-2 flex items-center gap-2 text-sm font-medium text-[#55544E]">
+                        <Briefcase size={15} aria-hidden="true" />
                         {exp.companyName}
                       </p>
                     )}
@@ -362,8 +365,8 @@ export default function PublicPortfolioViewer({ resume }) {
                   </div>
 
                   {(exp.startDate || exp.endDate) && (
-                    <p className="flex items-start gap-2 text-xs leading-6 text-[#66706B] sm:justify-end">
-                      <Calendar size={14} className="mt-1 shrink-0" />
+                    <p className="flex items-start gap-2 text-xs leading-6 text-[#77766E] sm:justify-end">
+                      <Calendar size={14} className="mt-1 shrink-0" aria-hidden="true" />
                       {dateRange(exp.startDate, exp.endDate)}
                     </p>
                   )}
@@ -375,7 +378,7 @@ export default function PublicPortfolioViewer({ resume }) {
 
         {/* Projects */}
         {projects.length > 0 && (
-          <section className="border-t border-[#E3E2DC] py-14 sm:py-20">
+          <section className="border-t border-[#DCD9D0] py-14 sm:py-20">
             <SectionTitle
               eyebrow="02 / Selected work"
               title="Projects"
@@ -395,27 +398,30 @@ export default function PublicPortfolioViewer({ resume }) {
                 return (
                   <article
                     key={`${project.title || "project"}-${i}`}
-                    className={`flex min-w-0 flex-col border-b border-[#E3E2DC] py-7 first:pt-0 ${i < 2 ? "md:pt-0" : ""}`}
+                    className={`flex min-w-0 flex-col border-b border-[#DCD9D0] py-7 ${
+                      i < 2 ? "md:pt-0" : ""
+                    }`}
                   >
                     <div className="flex items-start justify-between gap-4">
-                      <h3 className="wrap-break-word font-display text-xl font-semibold tracking-tight sm:text-2xl">
+                      <h3 className="wrap-break-word font-display text-xl tracking-tight text-[#171714] sm:text-2xl">
                         {project.title || "Project"}
                       </h3>
+
                       {projectUrl && (
                         <a
                           href={projectUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Open ${project.title || "project"}`}
-                          className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#E3E2DC] bg-white text-[#344B38] transition-colors hover:bg-[#344B38] hover:text-white focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-[#344B38]"
+                          className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#DCD9D0] text-[#171714] transition-colors hover:border-[#171714] hover:bg-[#F5F3EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171714] focus-visible:ring-offset-2"
                         >
-                          <ArrowUpRight size={17} />
+                          <ArrowUpRight size={17} aria-hidden="true" />
                         </a>
                       )}
                     </div>
 
                     {(project.roleOrType || project.organization || project.date) && (
-                      <p className="mt-3 text-xs leading-6 text-[#66706B]">
+                      <p className="mt-3 text-xs leading-6 text-[#77766E]">
                         {[
                           project.roleOrType,
                           project.organization,
@@ -429,9 +435,9 @@ export default function PublicPortfolioViewer({ resume }) {
                     <TextList value={project.description} limit={3} />
 
                     {tags.filter(Boolean).length > 0 && (
-                      <div className="mt-5 flex flex-wrap gap-x-3 gap-y-2 border-t border-[#E3E2DC] pt-4">
+                      <div className="mt-5 flex flex-wrap gap-x-3 gap-y-2 border-t border-[#DCD9D0] pt-4">
                         {tags.map((tag, j) => (
-                          <span key={`${tag}-${j}`} className="text-xs text-[#66706B]">
+                          <span key={`${tag}-${j}`} className="text-xs text-[#77766E]">
                             {String(tag).trim()}
                           </span>
                         ))}
@@ -443,9 +449,10 @@ export default function PublicPortfolioViewer({ resume }) {
                         href={projectUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-5 inline-flex w-fit items-center gap-2 text-xs font-semibold text-[#344B38] hover:text-[#27392A]"
+                        className="mt-5 inline-flex w-fit items-center gap-2 text-xs font-medium text-[#171714] underline decoration-[#B8B5AC] underline-offset-4 hover:decoration-[#171714]"
                       >
-                        Explore project <ArrowUpRight size={14} />
+                        Explore project
+                        <ArrowUpRight size={14} aria-hidden="true" />
                       </a>
                     )}
                   </article>
@@ -457,7 +464,7 @@ export default function PublicPortfolioViewer({ resume }) {
 
         {/* Skills */}
         {skills.length > 0 && (
-          <section className="border-t border-[#E3E2DC] py-14 sm:py-20">
+          <section className="border-t border-[#DCD9D0] py-14 sm:py-20">
             <SectionTitle
               eyebrow="03 / Expertise"
               title="Skills & expertise"
@@ -474,10 +481,10 @@ export default function PublicPortfolioViewer({ resume }) {
                 return (
                   <div
                     key={`${skillName}-${i}`}
-                    className="flex items-center justify-between gap-3 border-b border-[#E3E2DC] py-4"
+                    className="flex items-center justify-between gap-3 border-b border-[#DCD9D0] py-4"
                   >
-                    <span className="text-sm font-medium">{skillName}</span>
-                    {level && <span className="text-xs text-[#66706B]">{level}</span>}
+                    <span className="text-sm font-medium text-[#171714]">{skillName}</span>
+                    {level && <span className="text-xs text-[#77766E]">{level}</span>}
                   </div>
                 );
               })}
@@ -487,7 +494,7 @@ export default function PublicPortfolioViewer({ resume }) {
 
         {/* Education and certifications */}
         {(education.length > 0 || certificates.length > 0) && (
-          <section className="border-t border-[#E3E2DC] py-14 sm:py-20">
+          <section className="border-t border-[#DCD9D0] py-14 sm:py-20">
             <div className="grid items-start gap-14 lg:grid-cols-2 lg:gap-16">
               {education.length > 0 && (
                 <div>
@@ -496,24 +503,28 @@ export default function PublicPortfolioViewer({ resume }) {
                   {education.map((edu, i) => (
                     <article
                       key={`${edu.degree || "education"}-${i}`}
-                      className="border-b border-[#E3E2DC] py-5 first:pt-0 last:border-0"
+                      className="border-b border-[#DCD9D0] py-5 first:pt-0 last:border-0"
                     >
                       <div className="flex items-start gap-3">
-                        <GraduationCap size={18} className="mt-1 shrink-0 text-[#456B4A]" />
+                        <GraduationCap
+                          size={18}
+                          className="mt-1 shrink-0 text-[#77766E]"
+                          aria-hidden="true"
+                        />
                         <div className="min-w-0 flex-1">
-                          <h3 className="font-display text-lg font-semibold">
+                          <h3 className="font-display text-lg text-[#171714]">
                             {edu.degree || "Degree / Course"}
                           </h3>
-                          <p className="mt-2 text-sm text-[#456B4A]">
+                          <p className="mt-2 text-sm text-[#66655E]">
                             {edu.institution || "Institution"}
                           </p>
                           {(edu.startYear || edu.endYear) && (
-                            <p className="mt-2 text-xs text-[#66706B]">
+                            <p className="mt-2 text-xs text-[#77766E]">
                               {[edu.startYear, edu.endYear].filter(Boolean).join(" — ")}
                             </p>
                           )}
                           {edu.grade && (
-                            <p className="mt-2 text-xs text-[#66706B]">
+                            <p className="mt-2 text-xs text-[#77766E]">
                               Grade / Score: {edu.grade}
                             </p>
                           )}
@@ -532,19 +543,23 @@ export default function PublicPortfolioViewer({ resume }) {
                   {certificates.map((cert, i) => (
                     <article
                       key={`${cert.title || "certificate"}-${i}`}
-                      className="border-b border-[#E3E2DC] py-5 first:pt-0 last:border-0"
+                      className="border-b border-[#DCD9D0] py-5 first:pt-0 last:border-0"
                     >
                       <div className="flex items-start gap-3">
-                        <Award size={18} className="mt-1 shrink-0 text-[#456B4A]" />
+                        <Award
+                          size={18}
+                          className="mt-1 shrink-0 text-[#77766E]"
+                          aria-hidden="true"
+                        />
                         <div className="min-w-0 flex-1">
-                          <h3 className="font-display text-lg font-semibold">
+                          <h3 className="font-display text-lg text-[#171714]">
                             {cert.title || "Certification"}
                           </h3>
-                          <p className="mt-2 text-sm text-[#456B4A]">
+                          <p className="mt-2 text-sm text-[#66655E]">
                             {cert.organization || "Issuing organization"}
                           </p>
                           {cert.year && (
-                            <p className="mt-2 text-xs text-[#66706B]">
+                            <p className="mt-2 text-xs text-[#77766E]">
                               Issued: {formatDate(cert.year) || cert.year}
                             </p>
                           )}
@@ -554,9 +569,10 @@ export default function PublicPortfolioViewer({ resume }) {
                             href={url(cert.credentialUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex shrink-0 items-center gap-1.5 border border-[#E3E2DC] bg-white px-3 py-2 text-xs hover:border-[#344B38] hover:text-[#344B38]"
+                            className="inline-flex shrink-0 items-center gap-1.5 border border-[#DCD9D0] px-3 py-2 text-xs transition-colors hover:border-[#171714] hover:bg-[#F5F3EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#171714] focus-visible:ring-offset-2"
                           >
-                            Verify <ExternalLink size={12} />
+                            Verify
+                            <ExternalLink size={12} aria-hidden="true" />
                           </a>
                         )}
                       </div>
@@ -570,17 +586,17 @@ export default function PublicPortfolioViewer({ resume }) {
 
         {/* Contact CTA */}
         {(email || phone_no || linkedin) && (
-          <section className="mb-14 bg-[#17201C] px-6 py-10 text-white sm:mb-20 sm:px-12 sm:py-14">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#C5CBE5]">
+          <section className="mb-14 bg-[#171714] px-6 py-10 text-[#FFFEF9] sm:mb-20 sm:px-12 sm:py-14">
+            <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#C4C1B8]">
               Have a project or opportunity?
             </p>
 
             <div className="mt-4 grid gap-7 sm:grid-cols-[1fr_auto] sm:items-end">
               <div>
-                <h2 className="font-display text-3xl font-medium tracking-tight sm:text-5xl">
+                <h2 className="font-display text-3xl tracking-[-0.03em] sm:text-5xl">
                   Let&apos;s make something meaningful.
                 </h2>
-                <p className="mt-4 max-w-xl text-sm leading-7 text-white/65">
+                <p className="mt-4 max-w-xl text-sm leading-7 text-[#C4C1B8]">
                   Interested in working with {name}? Reach out to discuss opportunities,
                   collaborations, or professional work.
                 </p>
@@ -591,20 +607,22 @@ export default function PublicPortfolioViewer({ resume }) {
                   href={`mailto:${email}?subject=${encodeURIComponent(
                     `Professional opportunity for ${name}`
                   )}`}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 bg-white px-5 text-sm font-semibold text-[#17201C] transition-colors hover:bg-[#F1F0EB]"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#FFFEF9] px-5 text-sm font-medium text-[#171714] transition-colors hover:bg-[#EAE7DE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFEF9] focus-visible:ring-offset-2 focus-visible:ring-offset-[#171714]"
                 >
-                  <Send size={15} /> Get in touch
+                  <Send size={15} aria-hidden="true" />
+                  Get in touch
                 </a>
               )}
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-5 border-t border-white/15 pt-5 text-sm text-white/70">
+            <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3 border-t border-white/15 pt-5 text-sm text-[#C4C1B8]">
               {phone_no && (
                 <a
                   href={`tel:${phone_no}`}
-                  className="inline-flex items-center gap-2 hover:text-white"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
                 >
-                  <Phone size={15} /> Call
+                  <Phone size={15} aria-hidden="true" />
+                  Call
                 </a>
               )}
               {linkedin && (
@@ -612,26 +630,28 @@ export default function PublicPortfolioViewer({ resume }) {
                   href={url(linkedin)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-white"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
                 >
-                  <Linkedin size={15} /> LinkedIn
+                  <Linkedin size={15} aria-hidden="true" />
+                  LinkedIn
                 </a>
               )}
               {email && (
                 <a
                   href={`mailto:${email}`}
-                  className="inline-flex items-center gap-2 hover:text-white"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
                 >
-                  <Mail size={15} /> Email
+                  <Mail size={15} aria-hidden="true" />
+                  Email
                 </a>
               )}
               <button
                 type="button"
                 onClick={downloadResume}
                 disabled={downloading}
-                className="inline-flex items-center gap-2 hover:text-white disabled:opacity-60"
+                className="inline-flex items-center gap-2 transition-colors hover:text-white disabled:opacity-60"
               >
-                <Download size={15} />
+                <Download size={15} aria-hidden="true" />
                 {downloading ? "Preparing..." : "Download resume"}
               </button>
             </div>
@@ -639,7 +659,7 @@ export default function PublicPortfolioViewer({ resume }) {
         )}
 
         {/* Footer */}
-        <footer className="border-t border-[#E3E2DC] py-7">
+        <footer className="border-t border-[#DCD9D0] py-7">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <Link href="/" className="inline-flex w-fit items-center gap-2">
               <Image
@@ -649,8 +669,8 @@ export default function PublicPortfolioViewer({ resume }) {
                 height={23}
                 className="object-contain"
               />
-              <span className="text-xs text-[#66706B]">
-                Portfolio powered by <span className="font-semibold text-[#17201C]">NextCV</span>
+              <span className="text-xs text-[#77766E]">
+                Portfolio powered by <span className="font-semibold text-[#171714]">NextCV</span>
               </span>
             </Link>
 
@@ -658,22 +678,26 @@ export default function PublicPortfolioViewer({ resume }) {
               <button
                 type="button"
                 onClick={copyLink}
-                className="inline-flex items-center gap-1.5 text-[#66706B] hover:text-[#344B38]"
+                className="inline-flex items-center gap-1.5 text-[#77766E] transition-colors hover:text-[#171714]"
               >
-                {copied ? <Check size={14} /> : <Share2 size={14} />}
+                {copied ? (
+                  <Check size={14} aria-hidden="true" />
+                ) : (
+                  <Share2 size={14} aria-hidden="true" />
+                )}
                 {copied ? "Link copied" : "Share portfolio"}
               </button>
 
               <Link
                 href="/resume-to-portfolio"
-                className="font-semibold text-[#344B38] hover:text-[#27392A]"
+                className="font-medium text-[#171714] underline decoration-[#B8B5AC] underline-offset-4 hover:decoration-[#171714]"
               >
                 Build your portfolio →
               </Link>
             </div>
           </div>
 
-          <p className="mt-5 text-[11px] leading-5 text-[#8A918C]">
+          <p className="mt-5 text-[11px] leading-5 text-[#99968D]">
             A professional portfolio showcasing experience, projects, skills, and qualifications.
           </p>
         </footer>
