@@ -1,4 +1,3 @@
-import { Card, CardContent } from "@/shared/components/ui/card";
 import { PostmarkBadge } from "./postmarkBadge";
 import {
   Download,
@@ -9,6 +8,7 @@ import {
   Share2,
   Trash2,
 } from "lucide-react";
+
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -16,6 +16,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/shared/components/ui/dropdown-menu";
+
 import { Button } from "@/shared/components/ui/button";
 import { getTemplateByName } from "../services/templateMap";
 
@@ -30,184 +31,206 @@ const ResumeCard = ({
   getTemplateDisplayName,
 }) => {
   const templateTier = getTemplateByName(resume?.ResumeType)?.tier?.toLowerCase();
+
   const isPaid = resume?.status === "paid";
   const isPremiumOrElite = isPaid && (templateTier === "premium" || templateTier === "elite");
   const isElite = isPaid && templateTier === "elite";
 
   return (
-    <Card
-      className="group relative border rounded-2xl shadow-[0_2px_12px_rgba(52,75,56,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(52,75,56,0.10)] overflow-hidden"
-      style={{ backgroundColor: "#FFFFFF", borderColor: "#DDE2D9" }}
-    >
+    <article className="group relative min-w-0 bg-transparent">
       <PostmarkBadge status={resume.status} />
-      <CardContent className="p-0">
-        {/* Preview area */}
-        <div
-          className="p-6 flex items-center justify-center h-40 relative overflow-hidden cursor-pointer"
-          style={{ backgroundColor: "#F1F5EF" }}
-          onClick={() => onPreview(resume)}
-        >
-          <FileText
-            className="w-10 h-10 transition-colors duration-200"
-            style={{ color: "#B8C2B4" }}
-            strokeWidth={1.25}
-          />
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 bg-[#344B38]/5">
-            <span
-              className="px-4 py-2 text-xs font-medium rounded-lg border transition-colors shadow-xs"
-              style={{
-                backgroundColor: "#FFFFFF",
-                borderColor: "#DDE2D9",
-                color: "#1C261E",
-              }}
-            >
-              Open Preview
-            </span>
-          </div>
+
+      {/* Document preview */}
+      <button
+        type="button"
+        onClick={() => onPreview(resume)}
+        className="
+          relative flex h-44 w-full cursor-pointer
+          items-center justify-center overflow-hidden
+          border border-[#EAE8E0] bg-[#F5F3EC]
+          transition-colors duration-200
+          hover:bg-[#F0EEE6]
+        "
+        aria-label={`Preview ${resume.name || "Untitled Resume"}`}
+      >
+        <div className="flex h-[78%] w-[58%] max-w-37.5 flex-col items-center justify-center border border-[#DCD9D0] bg-[#FFFEF9] px-5 transition-transform duration-200 group-hover:-translate-y-1">
+          <div className="mb-3 h-1 w-10 bg-[#DCD9D0]" />
+          <div className="mb-1 h-1 w-full bg-[#EAE8E0]" />
+          <div className="mb-1 h-1 w-[85%] bg-[#EAE8E0]" />
+          <div className="mb-4 h-1 w-[65%] bg-[#EAE8E0]" />
+
+          <div className="mb-2 h-1 w-full bg-[#DCD9D0]" />
+          <div className="mb-1 h-1 w-full bg-[#EAE8E0]" />
+          <div className="mb-1 h-1 w-[90%] bg-[#EAE8E0]" />
+          <div className="mb-1 h-1 w-[75%] bg-[#EAE8E0]" />
         </div>
 
-        {/* Subtle divider */}
-        <div className="h-px w-full" style={{ backgroundColor: "#DDE2D9" }} />
+        <span
+          className="
+            absolute bottom-3 right-3
+            font-mono text-[10px] uppercase tracking-wider
+            text-[#777970] opacity-0 transition-opacity
+            group-hover:opacity-100
+          "
+        >
+          Preview <span aria-hidden="true">↗</span>
+        </span>
+      </button>
 
-        <div className="px-5 py-4">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex-1 min-w-0">
-              <h2
-                className="text-sm font-semibold truncate leading-snug"
-                style={{ color: "#1C261E" }}
-                title={resume.name}
-              >
-                {resume.name || "Untitled Resume"}
-              </h2>
-              <p className="text-xs truncate mt-0.5" style={{ color: "#5A665B" }}>
-                {getTemplateDisplayName(resume.ResumeType)}
-              </p>
-            </div>
+      {/* Resume details */}
+      <div className="pt-4">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0 flex-1">
+            <h2
+              className="truncate font-display text-base font-medium leading-snug text-[#24231F]"
+              title={resume.name}
+            >
+              {resume.name || "Untitled Resume"}
+            </h2>
 
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-7 w-7 -mr-1.5 rounded-lg hover:bg-[#E8EFE5] transition-colors"
-                  style={{ color: "#5A665B" }}
-                >
-                  <MoreVertical className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-52 rounded-xl border-[#DDE2D9]">
-                <DropdownMenuItem onClick={() => onDownload(resume)} className="rounded-lg text-sm hover:bg-[#E8EFE5]">
-                  <Download className="mr-2 h-4 w-4 text-[#456B4A]" />
-                  <span style={{ color: "#1C261E" }}>Download PDF</span>
-                </DropdownMenuItem>
-
-                {/* Share Resume Link — Premium + Elite */}
-                {isPremiumOrElite && (
-                  <DropdownMenuItem
-                    onClick={() => onShare && onShare(resume)}
-                    className="rounded-lg text-sm hover:bg-[#E8EFE5]"
-                  >
-                    <Share2 className="mr-2 h-4 w-4 text-[#456B4A]" />
-                    <span style={{ color: "#1C261E" }}>Share Resume Link</span>
-                  </DropdownMenuItem>
-                )}
-
-                {/* Share Portfolio — Elite only */}
-                {isElite && (
-                  <DropdownMenuItem
-                    onClick={() => onSharePortfolio && onSharePortfolio(resume)}
-                    className="rounded-lg text-sm hover:bg-[#E8EFE5]"
-                  >
-                    <LayoutDashboard className="mr-2 h-4 w-4 text-[#456B4A]" />
-                    <span style={{ color: "#1C261E" }}>
-                      Share Portfolio{" "}
-                      <span className="text-[10px] font-bold text-[#344B38] ml-1">ELITE</span>
-                    </span>
-                  </DropdownMenuItem>
-                )}
-
-                <DropdownMenuItem
-                  onClick={() => onEdit(resume?._id)}
-                  className="rounded-lg text-sm hover:bg-[#E8EFE5]"
-                >
-                  <Edit2 className="mr-2 h-4 w-4 text-[#5A665B]" />
-                  <span style={{ color: "#1C261E" }}>Edit Resume</span>
-                </DropdownMenuItem>
-                <DropdownMenuSeparator className="bg-[#DDE2D9]" />
-                <DropdownMenuItem
-                  onClick={() => onDelete(resume._id)}
-                  className="rounded-lg text-sm text-red-600 focus:text-red-600 focus:bg-red-50"
-                >
-                  <Trash2 className="mr-2 h-4 w-4" />
-                  Delete
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+            <p className="mt-1 truncate text-xs text-[#777970]">
+              {getTemplateDisplayName(resume.ResumeType)}
+            </p>
           </div>
 
-          {/* Bottom bar — REF + share quick action */}
-          <div
-            className="mt-3 pt-3 border-t flex items-center justify-between"
-            style={{ borderColor: "#DDE2D9" }}
-          >
-            <span className="font-mono text-[10px] tracking-wide" style={{ color: "#5A665B" }}>
-              REF · {(resume?._id || "0000").toString().slice(-6).toUpperCase()}
-            </span>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="
+                  -mr-1.5 h-8 w-8 shrink-0 rounded-none
+                  text-[#777970] hover:bg-[#F5F3EC]
+                  hover:text-[#24231F]
+                "
+                aria-label="Resume actions"
+              >
+                <MoreVertical className="h-4 w-4" strokeWidth={1.5} />
+              </Button>
+            </DropdownMenuTrigger>
 
-            {/* Elite: show both SHARE + PORTFOLIO. Premium: SHARE only. Otherwise: date. */}
-            {isElite ? (
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={e => {
-                    e.stopPropagation();
-                    onShare?.(resume);
-                  }}
-                  className="inline-flex items-center gap-1 font-mono text-[10px] transition-colors cursor-pointer"
-                  style={{ color: "#456B4A" }}
-                  title="Share resume link"
+            <DropdownMenuContent
+              align="end"
+              className="
+                w-52 rounded-none border-[#DCD9D0]
+                bg-[#FFFEF9] p-1 text-[#24231F] shadow-lg
+              "
+            >
+              <DropdownMenuItem
+                onClick={() => onDownload(resume)}
+                className="rounded-none text-sm focus:bg-[#F5F3EC]"
+              >
+                <Download className="mr-2 h-4 w-4 text-[#777970]" />
+                Download PDF
+              </DropdownMenuItem>
+
+              {isPremiumOrElite && (
+                <DropdownMenuItem
+                  onClick={() => onShare && onShare(resume)}
+                  className="rounded-none text-sm focus:bg-[#F5F3EC]"
                 >
-                  <Share2 className="w-3 h-3" />
-                  SHARE
-                </button>
-                <span style={{ color: "#DDE2D9" }}>|</span>
-                <button
-                  onClick={e => {
-                    e.stopPropagation();
-                    onSharePortfolio?.(resume);
-                  }}
-                  className="inline-flex items-center gap-1 font-mono text-[10px] font-bold transition-colors cursor-pointer"
-                  style={{ color: "#344B38" }}
-                  title="Share portfolio page (Elite)"
+                  <Share2 className="mr-2 h-4 w-4 text-[#777970]" />
+                  Share Resume Link
+                </DropdownMenuItem>
+              )}
+
+              {isElite && (
+                <DropdownMenuItem
+                  onClick={() => onSharePortfolio && onSharePortfolio(resume)}
+                  className="rounded-none text-sm focus:bg-[#F5F3EC]"
                 >
-                  <LayoutDashboard className="w-3 h-3" />
-                  PORTFOLIO
-                </button>
-              </div>
-            ) : isPremiumOrElite ? (
+                  <LayoutDashboard className="mr-2 h-4 w-4 text-[#777970]" />
+                  <span>
+                    Share Portfolio
+                    <span className="ml-1.5 font-mono text-[9px] text-[#777970]">ELITE</span>
+                  </span>
+                </DropdownMenuItem>
+              )}
+
+              <DropdownMenuItem
+                onClick={() => onEdit(resume?._id)}
+                className="rounded-none text-sm focus:bg-[#F5F3EC]"
+              >
+                <Edit2 className="mr-2 h-4 w-4 text-[#777970]" />
+                Edit Resume
+              </DropdownMenuItem>
+
+              <DropdownMenuSeparator className="bg-[#EAE8E0]" />
+
+              <DropdownMenuItem
+                onClick={() => onDelete(resume._id)}
+                className="
+                  rounded-none text-sm text-[#9A6B3F]
+                  focus:bg-[#F5F3EC] focus:text-[#7F5432]
+                "
+              >
+                <Trash2 className="mr-2 h-4 w-4" />
+                Delete
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+
+        {/* Reference and quick actions */}
+        <div className="mt-4 flex min-h-9 items-center justify-between gap-2 border-t border-[#EAE8E0] pt-3">
+          <span className="truncate font-mono text-[10px] tracking-wide text-[#85867F]">
+            REF · {(resume?._id || "0000").toString().slice(-6).toUpperCase()}
+          </span>
+
+          {isElite ? (
+            <div className="flex shrink-0 items-center gap-2">
               <button
+                type="button"
                 onClick={e => {
                   e.stopPropagation();
                   onShare?.(resume);
                 }}
-                className="inline-flex items-center gap-1 font-mono text-[10px] transition-colors cursor-pointer"
-                style={{ color: "#456B4A" }}
-                title="Share public link"
+                className="inline-flex cursor-pointer items-center gap-1 font-mono text-[10px] text-[#62645D] transition-colors hover:text-[#24231F]"
+                title="Share resume link"
               >
-                <Share2 className="w-3 h-3" />
+                <Share2 className="h-3 w-3" strokeWidth={1.5} />
                 SHARE
               </button>
-            ) : (
-              <span className="font-mono text-[10px]" style={{ color: "#5A665B" }}>
-                {new Date(resume?.updatedAt || resume?.createdAt).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                })}
-              </span>
-            )}
-          </div>
+
+              <span className="text-[#DCD9D0]">/</span>
+
+              <button
+                type="button"
+                onClick={e => {
+                  e.stopPropagation();
+                  onSharePortfolio?.(resume);
+                }}
+                className="inline-flex cursor-pointer items-center gap-1 font-mono text-[10px] text-[#62645D] transition-colors hover:text-[#24231F]"
+                title="Share portfolio page (Elite)"
+              >
+                <LayoutDashboard className="h-3 w-3" strokeWidth={1.5} />
+                PORTFOLIO
+              </button>
+            </div>
+          ) : isPremiumOrElite ? (
+            <button
+              type="button"
+              onClick={e => {
+                e.stopPropagation();
+                onShare?.(resume);
+              }}
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1 font-mono text-[10px] text-[#62645D] transition-colors hover:text-[#24231F]"
+              title="Share public link"
+            >
+              <Share2 className="h-3 w-3" strokeWidth={1.5} />
+              SHARE
+            </button>
+          ) : (
+            <span className="shrink-0 font-mono text-[10px] text-[#777970]">
+              {new Date(resume?.updatedAt || resume?.createdAt).toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+              })}
+            </span>
+          )}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </article>
   );
 };
 

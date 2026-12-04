@@ -1,7 +1,8 @@
 "use client";
+
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
-import { Edit2, Trash2, GraduationCap, Sparkles, ArrowRight, ArrowLeft } from "lucide-react";
+import { Edit2, Trash2, GraduationCap, Sparkles, ArrowRight, ArrowLeft, Plus } from "lucide-react";
 import {
   Form,
   FormField,
@@ -13,7 +14,6 @@ import {
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
 import { Button } from "@/shared/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui/card";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -25,8 +25,24 @@ import posthog from "@/shared/utils/posthog";
 import { FontImports } from "../fontImport";
 
 const inputClass =
-  "border rounded-none! transition-all h-10 md:h-11 text-xs md:text-sm placeholder:text-xs focus-visible:ring-1 focus-visible:ring-[#465B9E]";
-const inputStyle = { backgroundColor: "#F8F7F3", borderColor: "#E3E2DC", color: "#17201C" };
+  "h-11 rounded-none border-0 border-b transition-colors text-sm placeholder:text-sm placeholder:text-[#AAA79E] focus-visible:ring-0 focus-visible:border-[#24231F]";
+
+const inputStyle = {
+  backgroundColor: "transparent",
+  borderColor: "#DCD9D0",
+  color: "#24231F",
+};
+
+const labelClass = "font-mono text-[10px] tracking-[0.14em] text-[#777970]";
+
+const schema = z.object({
+  degree: z.string().min(2, { message: "Degree is required" }),
+  institution: z.string().min(2, { message: "Institution is required" }),
+  startYear: z.string().min(1, { message: "Start date is required" }),
+  endYear: z.string().min(1, { message: "End date is required" }),
+  grade: z.string().min(1, { message: "Grade is required" }),
+  description: z.string().nonempty("Please click 'Generate with AI' to create a description"),
+});
 
 const EducationStep = () => {
   const formData = useResumeStore(s => s.formData);
@@ -35,18 +51,19 @@ const EducationStep = () => {
   const [educationList, setEducationList] = useState([]);
   const [isEditing, setIsEditing] = useState(false);
   const [editingId, setEditingId] = useState(null);
+
   const router = useRouter();
 
-  // OPTIMIZATION: Prefetch next step on mount
   useEffect(() => {
     posthog.capture("builder_step_viewed", {
       step: "education",
       step_number: 3,
     });
+
     router.prefetch("/dashboard/builder/skills");
   }, [router]);
 
-  const Empty_from = {
+  const EmptyForm = {
     degree: "",
     institution: "",
     startYear: "",
@@ -54,48 +71,38 @@ const EducationStep = () => {
     grade: "",
     description: "",
   };
-  const schema = z.object({
-    degree: z.string().min(2, { message: "degree is required" }),
-    institution: z.string().min(2, { message: "intustion is required" }),
-    startYear: z.string({ message: "date is required" }),
-    endYear: z.string({ message: "end date is required" }),
-    grade: z.string({ message: "grade is required" }),
-    description: z.string().nonempty("Please click 'Generate with AI' to create a description"),
-  });
+
   const form = useForm({
     resolver: zodResolver(schema),
     defaultValues: {
-      degree: "",
-      institution: "",
-      startYear: "",
-      endYear: "",
-      grade: "",
-      description: "",
-      jobDescription: formData.jobDescription,
+      ...EmptyForm,
+      jobDescription: formData?.jobDescription ?? "",
     },
   });
 
   useEffect(() => {
     setEducationList(
-      (formData?.education || []).map((e, i) => ({ ...e, id: e.id ?? Date.now() + i }))
+      (formData?.education || []).map((education, index) => ({
+        ...education,
+        id: education.id ?? Date.now() + index,
+      }))
     );
   }, [formData?.education]);
 
-  // useEffect(() => {
-  //   if (educationList.length > 0) {
-  //     updateForm({ education: educationList });
-  //   }
-  // }, [educationList]);
-
   const onSubmit = values => {
     if (isEditing) {
-      const updatedEducation = { ...values, id: editingId };
-      setEducationList(prev => prev.map(edu => (edu.id === editingId ? updatedEducation : edu)));
-      updateForm({
-        education: formData.education.map(item =>
-          item.id === editingId ? updatedEducation : item
-        ),
-      });
+      const updatedEducation = {
+        ...values,
+        id: editingId,
+      };
+
+      const updatedList = educationList.map(education =>
+        education.id === editingId ? updatedEducation : education
+      );
+
+      setEducationList(updatedList);
+      updateForm({ education: updatedList });
+
       setIsEditing(false);
       setEditingId(null);
     } else {
@@ -104,114 +111,115 @@ const EducationStep = () => {
         id: Date.now(),
       };
 
-      setEducationList(prev => [...prev, newEducation]);
+      const updatedList = [...educationList, newEducation];
 
-      updateForm({
-        education: [...formData?.education, newEducation],
-      });
+      setEducationList(updatedList);
+      updateForm({ education: updatedList });
     }
 
-    form.reset(Empty_from);
+    form.reset(EmptyForm);
   };
 
   const handleEdit = education => {
-    // Normalise description: imported data may be an array of bullet strings
-    const descValue = Array.isArray(education.description)
+    const descriptionValue = Array.isArray(education.description)
       ? education.description.join("\n")
       : String(education.description ?? "");
 
-    form.reset({ ...education, description: descValue });
+    form.reset({
+      ...EmptyForm,
+      ...education,
+      description: descriptionValue,
+    });
+
     setIsEditing(true);
     setEditingId(education.id);
   };
 
   const handleDelete = id => {
-    const updatedEducation = educationList.filter(edu => edu.id !== id);
+    const updatedList = educationList.filter(education => education.id !== id);
 
-    setEducationList(updatedEducation);
+    setEducationList(updatedList);
+    updateForm({ education: updatedList });
 
-    updateForm({
-      education: updatedEducation,
-    });
+    if (editingId === id) {
+      cancelEdit();
+    }
   };
 
   const cancelEdit = () => {
-    form.reset(Empty_from);
+    form.reset(EmptyForm);
     setIsEditing(false);
     setEditingId(null);
   };
 
-  const { handleAiGeneration, isGenerating } = useAiGeneration({ form, type: "education" });
+  const { handleAiGeneration, isGenerating } = useAiGeneration({
+    form,
+    type: "education",
+  });
 
   return (
-    <div className="py-4 md:py-8 bg-[#F8F7F3]">
+    <div className="bg-[#FFFEF9] py-6 md:py-12">
       <FontImports />
 
-      <div className="mb-2 pb-4 border-b border-[#E3E2DC]">
-        <div className="font-mono text-[10px] tracking-widest mb-1 text-[#465B9E]">
-          STEP 03 — EDUCATION
-        </div>
-        <h2 className="font-display text-xl md:text-2xl font-medium text-[#17201C]">
-          Education (optional)
-        </h2>
-        <p className="text-xs md:text-sm mt-1 text-[#5B625C]">
-          Add your academic background and qualifications
-        </p>
-      </div>
+      <div className="mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
+        {/* Editorial page heading */}
+        <div className="mb-8 border-b border-[#EAE8E0] pb-6 md:mb-10 md:pb-8">
+          <div className="mb-3 flex items-center gap-3">
+            <span className="font-mono text-[10px] tracking-[0.16em] text-[#777970]">03</span>
+            <span className="h-px w-8 bg-[#DCD9D0]" />
+            <span className="font-mono text-[10px] tracking-[0.14em] text-[#777970]">
+              YOUR BACKGROUND
+            </span>
+          </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 items-start">
-        {/* Form Section */}
-        <Card
-          className="border rounded-none! border-[#E3E2DC] shadow-[0_4px_20px_rgba(23,32,28,0.04)] py-0 overflow-hidden bg-white"
-          id="tour-education-form"
-        >
-          <CardHeader
-            className="border-b p-3 gap-0 pb-0 flex flex-row justify-between items-center"
-            style={{ borderColor: "#E4E2DC" }}
-          >
-            <div>
-              <CardTitle
-                className="font-mono text-[10px] md:text-xs tracking-widest"
-                style={{ color: "#6B7280" }}
-              >
-                {isEditing ? "EDIT EDUCATION" : "ADD EDUCATION"}
-              </CardTitle>
+          <h2 className="font-display text-3xl font-medium tracking-tight text-[#24231F] md:text-4xl">
+            Education
+            <span className="ml-3 font-display text-xl font-normal italic text-[#AAA79E] md:text-2xl">
+              optional
+            </span>
+          </h2>
+
+          <p className="mt-3 max-w-xl text-sm leading-6 text-[#777970] md:text-base">
+            Add your academic background, qualifications, and achievements.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          {/* Education form */}
+          <section id="tour-education-form">
+            <div className="mb-6 flex items-baseline justify-between border-b border-[#EAE8E0] pb-3">
+              <h3 className="font-display text-lg text-[#24231F]">
+                {isEditing ? "Edit qualification" : "Add qualification"}
+              </h3>
+
+              {isEditing && (
+                <button
+                  type="button"
+                  onClick={cancelEdit}
+                  className="font-mono text-[10px] tracking-widest text-[#777970] transition-colors hover:text-[#24231F]"
+                >
+                  CANCEL
+                </button>
+              )}
             </div>
-            {isEditing && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={cancelEdit}
-                className="h-6 rounded-none! font-mono text-[10px] md:text-xs hover:bg-transparent"
-                style={{ color: "#6B7280" }}
-              >
-                Cancel
-              </Button>
-            )}
-          </CardHeader>
-          <CardContent className="p-3 md:p-4 px-2">
+
             <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-7 md:space-y-8">
                 <FormField
                   control={form.control}
                   name="degree"
                   render={({ field }) => (
-                    <FormItem>
-                      <FormLabel
-                        className="font-mono text-[10px] md:text-xs tracking-widest"
-                        style={{ color: "#6B7280" }}
-                      >
-                        DEGREE/QUALIFICATION
-                      </FormLabel>
+                    <FormItem className="space-y-2">
+                      <FormLabel className={labelClass}>DEGREE / QUALIFICATION</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="e.g. B.Tech CS"
+                          placeholder="e.g. B.Tech Computer Science"
                           {...field}
                           className={inputClass}
                           style={inputStyle}
                         />
                       </FormControl>
-                      <FormMessage className="text-[10px]" style={{ color: "#B3382C" }} />
+                      <FormMessage className="text-xs text-[#B3382C]" />
                     </FormItem>
                   )}
                 />
@@ -220,13 +228,8 @@ const EducationStep = () => {
                   control={form.control}
                   name="institution"
                   render={({ field }) => (
-                    <FormItem>
-                      <FormLabel
-                        className="font-mono text-[10px] md:text-xs tracking-widest"
-                        style={{ color: "#6B7280" }}
-                      >
-                        INSTITUTION/SCHOOL
-                      </FormLabel>
+                    <FormItem className="space-y-2">
+                      <FormLabel className={labelClass}>INSTITUTION / SCHOOL</FormLabel>
                       <FormControl>
                         <Input
                           placeholder="e.g. NIT Delhi"
@@ -235,23 +238,18 @@ const EducationStep = () => {
                           style={inputStyle}
                         />
                       </FormControl>
-                      <FormMessage className="text-[10px]" style={{ color: "#B3382C" }} />
+                      <FormMessage className="text-xs text-[#B3382C]" />
                     </FormItem>
                   )}
                 />
 
-                <div className="grid grid-cols-2 gap-3 md:gap-4">
+                <div className="grid grid-cols-2 gap-6">
                   <FormField
                     control={form.control}
                     name="startYear"
                     render={({ field }) => (
-                      <FormItem>
-                        <FormLabel
-                          className="font-mono text-[10px] md:text-xs tracking-widest"
-                          style={{ color: "#6B7280" }}
-                        >
-                          START DATE
-                        </FormLabel>
+                      <FormItem className="space-y-2">
+                        <FormLabel className={labelClass}>START DATE</FormLabel>
                         <FormControl>
                           <Input
                             type="month"
@@ -260,21 +258,17 @@ const EducationStep = () => {
                             style={inputStyle}
                           />
                         </FormControl>
-                        <FormMessage className="text-[10px]" style={{ color: "#B3382C" }} />
+                        <FormMessage className="text-xs text-[#B3382C]" />
                       </FormItem>
                     )}
                   />
+
                   <FormField
                     control={form.control}
                     name="endYear"
                     render={({ field }) => (
-                      <FormItem>
-                        <FormLabel
-                          className="font-mono text-[10px] md:text-xs tracking-widest"
-                          style={{ color: "#6B7280" }}
-                        >
-                          END DATE
-                        </FormLabel>
+                      <FormItem className="space-y-2">
+                        <FormLabel className={labelClass}>END DATE</FormLabel>
                         <FormControl>
                           <Input
                             type="month"
@@ -283,7 +277,7 @@ const EducationStep = () => {
                             style={inputStyle}
                           />
                         </FormControl>
-                        <FormMessage className="text-[10px]" style={{ color: "#B3382C" }} />
+                        <FormMessage className="text-xs text-[#B3382C]" />
                       </FormItem>
                     )}
                   />
@@ -293,199 +287,212 @@ const EducationStep = () => {
                   control={form.control}
                   name="grade"
                   render={({ field }) => (
-                    <FormItem>
-                      <FormLabel
-                        className="font-mono text-[10px] md:text-xs tracking-widest"
-                        style={{ color: "#6B7280" }}
-                      >
-                        GRADE/GPA
-                      </FormLabel>
+                    <FormItem className="space-y-2">
+                      <FormLabel className={labelClass}>GRADE / GPA</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="e.g. 8.5 CGPA"
+                          placeholder="e.g. 8.5 CGPA or 85%"
                           {...field}
                           className={inputClass}
                           style={inputStyle}
                         />
                       </FormControl>
-                      <FormMessage className="text-[10px]" style={{ color: "#B3382C" }} />
+                      <FormMessage className="text-xs text-[#B3382C]" />
                     </FormItem>
                   )}
                 />
 
+                {/* AI description */}
                 <FormField
                   control={form.control}
                   name="description"
                   render={({ field }) => (
-                    <FormItem>
-                      <FormLabel
-                        className="flex justify-between items-center font-mono text-[10px] md:text-xs tracking-widest"
-                        style={{ color: "#6B7280" }}
-                      >
-                        DESCRIPTION
+                    <FormItem className="space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <FormLabel className={labelClass}>ACHIEVEMENTS & COURSEWORK</FormLabel>
+
                         <Button
                           type="button"
                           variant="ghost"
                           size="sm"
-                          className="h-6 rounded-none! font-mono text-[10px] tracking-widest hover:bg-transparent"
-                          style={{ color: "#B3382C" }}
+                          className="h-auto rounded-none px-0 py-1 font-mono text-[10px] tracking-widest text-[#777970] hover:bg-transparent hover:text-[#24231F]"
                           disabled={isGenerating}
                           onClick={handleAiGeneration}
                           id="tour-ai-button"
                         >
-                          <Sparkles className="w-3 h-3 mr-1" />
+                          <Sparkles className="mr-2 h-3.5 w-3.5" />
                           {isGenerating
-                            ? "AI WRITING..."
-                            : form?.watch("description")?.trim()
-                              ? "REFINE AI"
-                              : "AI BULLET POINTS"}
+                            ? "WRITING..."
+                            : field.value?.trim()
+                              ? "REFINE WITH AI"
+                              : "GENERATE WITH AI"}
                         </Button>
-                      </FormLabel>
+                      </div>
+
                       <div className="relative">
                         <FormControl>
                           <Textarea
-                            placeholder="Brief achievements..."
-                            rows={3}
+                            placeholder="Add relevant coursework, academic projects, honors, or achievements..."
+                            rows={5}
                             {...field}
-                            className={`rounded-none! border resize-none text-xs md:text-sm placeholder:text-[10px] md:placeholder:text-sm transition-all ${
-                              isGenerating ? "opacity-50" : ""
-                            }`}
+                            className="resize-y rounded-none border-0 border-b text-sm leading-6 placeholder:text-sm placeholder:text-[#AAA79E] focus-visible:ring-0 focus-visible:border-[#24231F]"
                             style={inputStyle}
                             disabled={isGenerating}
                           />
                         </FormControl>
 
                         {isGenerating && (
-                          <div
-                            className="absolute inset-0 flex items-center justify-center backdrop-blur-[1px]"
-                            style={{ backgroundColor: "rgba(255,255,255,0.5)" }}
-                          >
-                            <div
-                              className="flex items-center gap-2 font-mono text-[10px] tracking-widest animate-pulse"
-                              style={{ color: "#B3382C" }}
-                            >
-                              <Sparkles className="w-3 h-3" /> GENERATING...
+                          <div className="absolute inset-0 flex items-center justify-center bg-[#FFFEF9]/70 backdrop-blur-[1px]">
+                            <div className="flex items-center gap-2 font-mono text-[10px] tracking-widest text-[#777970]">
+                              <Sparkles className="h-3.5 w-3.5 animate-pulse" />
+                              GENERATING TEXT
                             </div>
                           </div>
                         )}
                       </div>
-                      <FormMessage className="text-[10px]" style={{ color: "#B3382C" }} />
+
+                      <p className="text-xs leading-5 text-[#777970]">
+                        Focus on relevant coursework, projects, awards, or academic accomplishments.
+                        Keep it concise.
+                      </p>
+
+                      <FormMessage className="text-xs text-[#B3382C]" />
                     </FormItem>
                   )}
                 />
 
-                <div className="pt-2">
+                <div className="border-t border-[#EAE8E0] pt-5">
                   <Button
                     type="submit"
-                    className="w-full text-white shadow-xs h-10 md:h-11 font-sans text-xs md:text-sm font-medium tracking-wide bg-[#344B38]  transition-colors"
+                    className="h-12 w-full rounded-none bg-[#24231F] text-sm font-medium tracking-wide text-[#FFFEF9] shadow-none transition-colors hover:bg-[#3A3933]"
                   >
-                    {isEditing ? "Update Qualification" : "Save Qualification"}
+                    {isEditing ? "Update qualification" : "Save qualification"}
+                    <ArrowRight className="ml-3 h-4 w-4" />
                   </Button>
                 </div>
               </form>
             </Form>
-          </CardContent>
-        </Card>
+          </section>
 
-        {/* List Section */}
-        <div className="space-y-6">
-          <div
-            className="border p-4 md:p-5 shadow-[0_2px_12px_rgba(23,32,28,0.04)] bg-white"
-            style={{ borderColor: "#E3E2DC" }}
-            id="tour-education-list"
-          >
-            <h3 className="font-mono text-[10px] md:text-xs font-medium mb-4 flex items-center gap-2 uppercase tracking-widest text-[#5B625C]">
-              <GraduationCap className="w-4 h-4 text-[#465B9E]" /> Academic Timeline
-            </h3>
+          {/* Academic timeline */}
+          <section id="tour-education-list">
+            <div className="mb-6 flex items-baseline justify-between border-b border-[#EAE8E0] pb-3">
+              <div className="flex items-center gap-3">
+                <GraduationCap className="h-4 w-4 text-[#777970]" />
+                <h3 className="font-display text-lg text-[#24231F]">Academic timeline</h3>
+              </div>
 
-            {educationList?.length === 0 ? (
-              <div
-                className="text-center py-8 md:py-10 border border-dashed"
-                style={{ borderColor: "#E4E2DC", backgroundColor: "#F7F7F5" }}
-              >
-                <p className="text-xs" style={{ color: "#B7B5AC" }}>
-                  No records added.
+              <span className="font-mono text-[10px] tracking-widest text-[#AAA79E]">
+                {String(educationList.length).padStart(2, "0")}
+              </span>
+            </div>
+
+            {educationList.length === 0 ? (
+              <div className="py-12">
+                <div className="mb-5 flex h-10 w-10 items-center justify-center border border-dashed border-[#DCD9D0]">
+                  <Plus className="h-4 w-4 text-[#AAA79E]" />
+                </div>
+
+                <p className="font-display text-xl text-[#24231F]">Your education starts here.</p>
+
+                <p className="mt-2 max-w-sm text-sm leading-6 text-[#777970]">
+                  Add a degree, diploma, or school qualification to build your academic timeline.
                 </p>
               </div>
             ) : (
-              <div className="space-y-3">
-                {educationList &&
-                  educationList?.map((edu, index) => (
-                    <div
-                      key={edu?.id || index}
-                      className="p-3 md:p-4 border flex justify-between group transition-colors"
-                      style={{ backgroundColor: "#FFFFFF", borderColor: "#E4E2DC" }}
-                    >
-                      <div className="min-w-0 flex-1">
-                        <h4
-                          className="font-display font-medium text-xs md:text-sm truncate"
-                          style={{ color: "#1C2333" }}
-                        >
-                          {edu.degree}
-                        </h4>
-                        <div
-                          className="font-mono text-[10px] md:text-xs truncate mt-0.5"
-                          style={{ color: "#6B7280" }}
-                        >
-                          {edu.institution}
+              <div className="relative">
+                <div className="absolute bottom-3 left-1.24 top-3 w-px bg-[#EAE8E0]" />
+
+                <div className="space-y-8">
+                  {educationList.map((education, index) => (
+                    <article key={education.id || index} className="group relative pl-7">
+                      <span className="absolute left-0 top-1.5 h-2.75 w-2.75 rounded-full border border-[#BDB9AE] bg-[#FFFEF9]" />
+
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="min-w-0 flex-1">
+                          <p className="font-mono text-[10px] tracking-wider text-[#777970]">
+                            {education.startYear || "START"} — {education.endYear || "PRESENT"}
+                          </p>
+
+                          <h4 className="mt-2 font-display text-lg font-medium leading-snug text-[#24231F]">
+                            {education.degree}
+                          </h4>
+
+                          <p className="mt-1 text-sm leading-5 text-[#777970]">
+                            {education.institution}
+                          </p>
+
+                          {education.grade && (
+                            <p className="mt-2 font-mono text-[10px] tracking-wide text-[#AAA79E]">
+                              {education.grade}
+                            </p>
+                          )}
                         </div>
-                        <div
-                          className="font-mono text-[9px] md:text-xs mt-1"
-                          style={{ color: "#B7B5AC" }}
-                        >
-                          {edu.startYear} - {edu.endYear || "Present"}
+
+                        <div className="flex shrink-0 items-center gap-1 opacity-100 transition-opacity md:opacity-0 md:group-hover:opacity-100">
+                          <Button
+                            type="button"
+                            size="icon"
+                            variant="ghost"
+                            aria-label="Edit qualification"
+                            className="h-8 w-8 rounded-none text-[#AAA79E] hover:bg-transparent hover:text-[#24231F]"
+                            onClick={() => handleEdit(education)}
+                          >
+                            <Edit2 className="h-3.5 w-3.5" />
+                          </Button>
+
+                          <Button
+                            type="button"
+                            size="icon"
+                            variant="ghost"
+                            aria-label="Delete qualification"
+                            className="h-8 w-8 rounded-none text-[#AAA79E] hover:bg-transparent hover:text-[#B3382C]"
+                            onClick={() => handleDelete(education.id)}
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </Button>
                         </div>
                       </div>
-                      <div className="flex flex-col gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity ml-2 shrink-0">
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          className="h-6 w-6 md:h-8 md:w-8 rounded-none! hover:bg-transparent"
-                          style={{ color: "#B7B5AC" }}
-                          onClick={() => handleEdit(edu)}
-                        >
-                          <Edit2 className="w-3 h-3 md:w-3.5 md:h-3.5" />
-                        </Button>
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          className="h-6 w-6 md:h-8 md:w-8 rounded-none! hover:bg-transparent"
-                          style={{ color: "#B7B5AC" }}
-                          onClick={() => handleDelete(edu.id)}
-                        >
-                          <Trash2 className="w-3 h-3 md:w-3.5 md:h-3.5" />
-                        </Button>
-                      </div>
-                    </div>
+                    </article>
                   ))}
+                </div>
               </div>
             )}
-          </div>
 
-          <Tips section={"education"} />
+            <div className="mt-10 border-t border-[#EAE8E0] pt-6">
+              <Tips section="education" />
+            </div>
 
-          <div className="flex justify-between items-center pt-3">
-            <Button
-              variant="outline"
-              onClick={() => router.push("/dashboard/builder/basicInfo")}
-              className="h-10 px-4 md:px-5 font-sans text-xs md:text-sm font-medium border-[#E3E2DC] text-[#17201C] bg-white hover:bg-[#F1F0EB]"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" /> Previous
-            </Button>
-            <Button
-              onClick={() => {
-                posthog.capture("builder_step_complete", {
-                  step: "education",
-                  step_number: 3,
-                });
-                router.push("/dashboard/builder/skills");
-              }}
-              className="text-white shadow-xs h-10 px-5 md:px-6 font-sans text-xs md:text-sm font-medium bg-[#344B38] transition-colors"
-              id="tour-next-button"
-            >
-              Skills Info <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-          </div>
+            {/* Navigation */}
+            <div className="mt-8 flex items-center justify-between gap-4 border-t border-[#EAE8E0] pt-6">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => router.push("/dashboard/builder/basicInfo")}
+                className="h-11 rounded-none px-0 text-sm text-[#777970] hover:bg-transparent hover:text-[#24231F]"
+              >
+                <ArrowLeft className="mr-2 h-4 w-4" />
+                Previous
+              </Button>
+
+              <Button
+                type="button"
+                onClick={() => {
+                  posthog.capture("builder_step_complete", {
+                    step: "education",
+                    step_number: 3,
+                  });
+
+                  router.push("/dashboard/builder/skills");
+                }}
+                className="h-11 rounded-none bg-[#24231F] px-6 text-sm font-medium text-[#FFFEF9] shadow-none transition-colors hover:bg-[#3A3933]"
+                id="tour-next-button"
+              >
+                Continue to skills
+                <ArrowRight className="ml-3 h-4 w-4" />
+              </Button>
+            </div>
+          </section>
         </div>
       </div>
     </div>

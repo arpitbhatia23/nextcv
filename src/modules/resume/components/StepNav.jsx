@@ -82,14 +82,21 @@ const stepEncouragement = {
 const FontImports = () => (
   <style>{`
     @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&display=swap');
-    .font-display { font-family: 'Fraunces', serif; }
-    .font-mono { font-family: 'IBM Plex Mono', monospace; }
+
+    .font-display {
+      font-family: 'Fraunces', serif;
+    }
+
+    .font-mono {
+      font-family: 'IBM Plex Mono', monospace;
+    }
   `}</style>
 );
 
 export default function StepNav() {
   const pathname = usePathname();
   const router = useRouter();
+
   const saveStatus = useResumeStore(state => state.saveStatus);
   const { activeResume } = useResumeAutoSave();
 
@@ -97,9 +104,13 @@ export default function StepNav() {
     if (pathname === "/dashboard/builder" || pathname === "/dashboard/builder/") {
       return 0;
     }
+
     const builderPath = pathname.replace("/dashboard/builder/", "");
+
     if (builderPath === "template-selection") return 1;
-    const index = stepsConfig?.findIndex(step => step.key === builderPath);
+
+    const index = stepsConfig.findIndex(step => step.key === builderPath);
+
     return index >= 0 ? index : 1;
   }, [pathname]);
 
@@ -110,41 +121,58 @@ export default function StepNav() {
 
   const handleNavigation = index => {
     const step = stepsConfig[index];
+
     if (!step) return;
 
     if (step.key === "start") {
       router.push("/dashboard/builder");
       return;
     }
+
     if (step.key === "template") {
       router.push("/dashboard/builder/template-selection");
       return;
     }
+
     if (index <= currentStep) {
       router.push(`/dashboard/builder/${step.key}`);
     }
   };
 
+  const saveStatusText =
+    saveStatus === "error"
+      ? "AUTO-SAVE FAILED"
+      : saveStatus === "saving"
+        ? "SAVING..."
+        : "AUTO-SAVE: SAVED";
+
+  const saveStatusMobile =
+    saveStatus === "error" ? "FAILED" : saveStatus === "saving" ? "SAVING" : "SAVED";
+
   return (
-    <div className="sticky top-0 z-40 border-b border-[#DDE3D9] bg-white/95 backdrop-blur-xl">
+    <div className="sticky top-0 z-40 border-b border-[#EAE8E0] bg-[#FFFEF9]/95 backdrop-blur-sm">
       <FontImports />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        {/* Header */}
         <div className="flex h-14 items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <h2 className="font-display whitespace-nowrap text-base font-medium text-[#263A2A]">
+            <h2 className="font-display whitespace-nowrap text-base font-medium text-[#24231F]">
               Resume Studio
             </h2>
+
             {activeResume?.title && (
               <>
-                <span className="hidden h-1.5 w-1.5 bg-[#DDE3D9] sm:inline-block" />
-                <span className="hidden max-w-45 truncate text-xs font-medium text-[#456B4A] sm:inline-block">
+                <span className="hidden h-px w-5 bg-[#DCD9D0] sm:inline-block" />
+                <span className="hidden max-w-45 truncate text-xs text-[#62645D] sm:inline-block">
                   {activeResume.title}
                 </span>
               </>
             )}
-            <span className="hidden h-1.5 w-1.5 bg-[#DDE3D9] sm:inline-block" />
-            <span className="hidden font-mono text-[11px] tracking-wider text-[#667466] sm:inline-block">
+
+            <span className="hidden h-px w-5 bg-[#DCD9D0] sm:inline-block" />
+
+            <span className="hidden font-mono text-[10px] tracking-wider text-[#777970] sm:inline-block">
               ATS-OPTIMIZED
             </span>
           </div>
@@ -154,40 +182,35 @@ export default function StepNav() {
               aria-live="polite"
               className={`flex items-center gap-1.5 font-mono text-[10px] tracking-wider ${
                 saveStatus === "error"
-                  ? "text-red-600"
+                  ? "text-red-700"
                   : saveStatus === "saving"
-                    ? "text-[#687568]"
-                    : "text-[#356344]"
+                    ? "text-[#777970]"
+                    : "text-[#62645D]"
               }`}
             >
               <span
                 className={`h-1.5 w-1.5 ${
                   saveStatus === "error"
-                    ? "bg-red-600"
+                    ? "bg-red-700"
                     : saveStatus === "saving"
-                      ? "animate-pulse bg-amber-500"
-                      : "bg-[#3F7950]"
+                      ? "animate-pulse bg-[#A18A61]"
+                      : "bg-[#777970]"
                 }`}
               />
-              <span className="hidden sm:inline">
-                {saveStatus === "error"
-                  ? "AUTO-SAVE FAILED"
-                  : saveStatus === "saving"
-                    ? "SAVING..."
-                    : "AUTO-SAVE: SAVED"}
-              </span>
-              <span className="sm:hidden">
-                {saveStatus === "error" ? "FAILED" : saveStatus === "saving" ? "SAVING" : "SAVED"}
-              </span>
+
+              <span className="hidden sm:inline">{saveStatusText}</span>
+              <span className="sm:hidden">{saveStatusMobile}</span>
             </div>
-            <div className="font-mono text-[10px] tracking-widest text-[#788477]">
+
+            <div className="font-mono text-[10px] tracking-widest text-[#777970]">
               {currentStep + 1}/{stepsConfig.length}
             </div>
           </div>
         </div>
 
+        {/* Progress */}
         <div
-          className="h-1 overflow-hidden bg-[#E7EBE4]"
+          className="h-px overflow-hidden bg-[#EAE8E0]"
           role="progressbar"
           aria-label="Resume completion progress"
           aria-valuemin={0}
@@ -195,11 +218,12 @@ export default function StepNav() {
           aria-valuenow={Math.round(progress)}
         >
           <div
-            className="h-full origin-left bg-[#456B4A] transition-transform duration-300"
+            className="h-full origin-left bg-[#24231F] transition-transform duration-300"
             style={{ transform: `scaleX(${progress / 100})` }}
           />
         </div>
 
+        {/* Step navigation */}
         <nav
           aria-label="Resume builder steps"
           className="scrollbar-hide flex items-center gap-1 overflow-x-auto py-3 sm:gap-2"
@@ -217,25 +241,17 @@ export default function StepNav() {
                 onClick={() => handleNavigation(index)}
                 disabled={!isAccessible}
                 aria-current={isActive ? "step" : undefined}
-                className={`group flex shrink-0 select-none items-center gap-2 px-2.5 py-1.5 transition-colors duration-200 ${
+                className={`group flex shrink-0 select-none items-center gap-2 border-b px-2.5 py-2 transition-colors duration-200 ${
                   isActive
-                    ? "bg-[#EAF0E8] font-medium text-[#344B38]"
+                    ? "border-[#24231F] text-[#24231F]"
                     : isCompleted
-                      ? "text-[#344B38] hover:bg-[#F0F4EE]"
-                      : isAccessible
-                        ? "text-[#5B695B] hover:bg-[#F0F4EE]"
-                        : "cursor-not-allowed text-[#8A9388] opacity-60"
+                      ? "border-transparent text-[#62645D] hover:text-[#24231F]"
+                      : "cursor-not-allowed border-transparent text-[#B0ADA4]"
                 }`}
               >
                 <span
-                  className={`flex h-6 w-6 items-center justify-center border text-xs transition-colors ${
-                    isActive
-                      ? "border-[#456B4A] bg-[#456B4A] text-white"
-                      : isCompleted
-                        ? "border-[#B8D0B8] bg-[#EAF3E8] text-[#356344]"
-                        : isAccessible
-                          ? "border-[#DDE3D9] bg-white text-[#667466]"
-                          : "border-[#E3E7E0] bg-[#F8F9F6] text-[#8A9388]"
+                  className={`flex h-5 w-5 items-center justify-center ${
+                    isActive ? "text-[#24231F]" : isCompleted ? "text-[#777970]" : "text-[#B0ADA4]"
                   }`}
                 >
                   {isCompleted ? (
@@ -244,25 +260,30 @@ export default function StepNav() {
                     <Icon className="h-3.5 w-3.5" />
                   )}
                 </span>
+
                 <span className="font-sans text-xs tracking-wide">{step.label}</span>
               </button>
             );
           })}
         </nav>
 
-        <div className="flex items-start gap-3 border-t border-[#EDF0EA] py-3 sm:items-center">
-          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center bg-[#EAF0E8] text-[#456B4A] sm:mt-0">
+        {/* Editorial encouragement */}
+        <div className="flex items-start gap-3 border-t border-[#EAE8E0] py-4 sm:items-center">
+          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-[#EAE8E0] text-[#777970] sm:mt-0">
             <Leaf className="h-4 w-4" />
           </span>
+
           <div className="min-w-0">
-            <p className="text-sm font-semibold leading-5 text-[#2F4632]">
+            <p className="font-display text-base font-medium leading-5 text-[#24231F]">
               {currentStepInfo.title}
             </p>
-            <p className="mt-0.5 text-xs leading-5 text-[#687568] sm:text-[13px]">
+
+            <p className="mt-1 text-xs leading-5 text-[#62645D] sm:text-[13px]">
               {currentStepInfo.description}
             </p>
           </div>
-          <span className="ml-auto hidden shrink-0 font-mono text-[10px] tracking-wider text-[#72806F] md:block">
+
+          <span className="ml-auto hidden shrink-0 font-mono text-[10px] tracking-wider text-[#777970] md:block">
             {Math.round(progress)}% COMPLETE
           </span>
         </div>

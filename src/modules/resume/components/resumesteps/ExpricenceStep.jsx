@@ -1,7 +1,9 @@
 "use client";
+
 import React, { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Briefcase, Edit2, Trash2, Sparkles, ArrowRight, ArrowLeft } from "lucide-react";
+
 import {
   Form,
   FormField,
@@ -12,7 +14,6 @@ import {
 } from "@/shared/components/ui/form";
 import { Input } from "@/shared/components/ui/input";
 import { Button } from "@/shared/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/components/ui/card";
 import { Textarea } from "@/shared/components/ui/textarea";
 
 import { Tips } from "../Tips";
@@ -22,88 +23,109 @@ import { useRouter } from "next/navigation";
 import posthog from "@/shared/utils/posthog";
 import { FontImports } from "../fontImport";
 
+const EMPTY_FORM = {
+  companyName: "",
+  position: "",
+  startDate: "",
+  endDate: "",
+  work: [],
+  tools: [],
+  description: "",
+};
+
 const inputClass =
-  " rounded-none! border transition-all h-10 md:h-11 text-xs md:text-sm placeholder:text-xs focus-visible:ring-1 focus-visible:ring-[#465B9E]";
-const inputStyle = { backgroundColor: "#F8F7F3", borderColor: "#E3E2DC", color: "#17201C" };
+  "h-11 rounded-none! border-0 border-b border-[#DCD9D0] bg-transparent! px-0 text-sm shadow-none transition-colors placeholder:text-[#B0ADA4] focus-visible:border-[#24231F] focus-visible:ring-0";
+
+const labelClass = "font-mono text-[10px] tracking-[0.12em] text-[#777970]";
 
 const ExperienceStep = () => {
   const formData = useResumeStore(s => s.formData);
   const updateForm = useResumeStore(s => s.updateForm);
   const router = useRouter();
+
   const [experienceList, setExperienceList] = useState([]);
   const [isEditing, setIsEditing] = useState(false);
   const [editingId, setEditingId] = useState(null);
 
-  // OPTIMIZATION: Prefetch next step on mount
   useEffect(() => {
     posthog.capture("builder_step_viewed", {
       step: "experience",
       step_number: 5,
     });
+
     router.prefetch("/dashboard/builder/projects");
   }, [router]);
-  const EMPTY_FORM = {
-    companyName: "",
-    position: "",
-    startDate: "",
-    endDate: "",
-    work: [],
-    tools: [],
-    description: "",
-  };
+
   const form = useForm({
-    defaultValues: {
-      companyName: "",
-      position: "",
-      startDate: "",
-      endDate: "",
-      work: [],
-      tools: [],
-      description: "",
-    },
+    defaultValues: EMPTY_FORM,
   });
 
   useEffect(() => {
     setExperienceList(
-      (formData?.experience || []).map((e, i) => ({ ...e, id: e.id ?? Date.now() + i }))
+      (formData?.experience || []).map((experience, index) => ({
+        ...experience,
+        id: experience.id ?? Date.now() + index,
+      }))
     );
   }, [formData?.experience]);
 
   const onSubmit = values => {
+    const currentExperience = formData?.experience || [];
+
     if (isEditing) {
-      const updatedexperince = { ...values, id: editingId };
-      setExperienceList(prev => prev.map(exp => (exp.id === editingId ? updatedexperince : exp)));
-      updateForm({
-        experience: formData.experience.map(item =>
-          item.id === editingId ? updatedexperince : item
-        ),
-      });
+      const updatedExperience = {
+        ...values,
+        id: editingId,
+      };
+
+      const updatedList = currentExperience.map(experience =>
+        experience.id === editingId ? updatedExperience : experience
+      );
+
+      setExperienceList(updatedList);
+      updateForm({ experience: updatedList });
 
       setIsEditing(false);
       setEditingId(null);
     } else {
-      const updatedExprience = { ...values, id: Date.now() };
-      setExperienceList(prev => [...prev, updatedExprience]);
-      updateForm({ experience: [...formData.experience, updatedExprience] });
+      const newExperience = {
+        ...values,
+        id: Date.now(),
+      };
+
+      const updatedList = [...currentExperience, newExperience];
+
+      setExperienceList(updatedList);
+      updateForm({ experience: updatedList });
     }
+
     form.reset(EMPTY_FORM);
   };
 
   const handleEdit = experience => {
-    // Imported data may have description as a string[] of bullet points
-    const descValue = Array.isArray(experience.description)
+    const description = Array.isArray(experience.description)
       ? experience.description.join("\n")
       : String(experience.description ?? "");
 
-    form.reset({ ...experience, description: descValue });
+    form.reset({
+      ...EMPTY_FORM,
+      ...experience,
+      description,
+    });
+
     setIsEditing(true);
     setEditingId(experience.id);
   };
 
   const handleDelete = id => {
-    const updatedExprience = experienceList.filter(exp => exp.id !== id);
-    setExperienceList(updatedExprience);
-    updateForm({ experience: updatedExprience });
+    const updatedList = experienceList.filter(experience => experience.id !== id);
+
+    setExperienceList(updatedList);
+    updateForm({ experience: updatedList });
+
+    if (editingId === id) {
+      cancelEdit();
+    }
   };
 
   const cancelEdit = () => {
@@ -117,387 +139,376 @@ const ExperienceStep = () => {
     type: "experience",
     jobDescription: formData.jobDescription,
   });
+
   return (
-    <div className="py-4 md:py-8 bg-[#F8F7F3]">
+    <div className="bg-[#FFFEF9] py-6 text-[#24231F] md:py-10 px-10">
       <FontImports />
 
-      <div className="mb-2 pb-4 border-b border-[#E3E2DC]">
-        <div className="font-mono text-[10px] tracking-widest mb-1 text-[#465B9E]">
-          STEP 05 — WORK EXPERIENCE
-        </div>
-        <h2 className="font-display text-xl md:text-2xl font-medium text-[#17201C]">
-          Work Experience (optional)
-        </h2>
-        <p className="text-xs md:text-sm mt-1 text-[#5B625C]">
-          Add your professional experience and key achievements
+      {/* Section heading */}
+      <header className="mb-8 border-b border-[#DCD9D0] pb-6">
+        <p className="mb-3 font-mono text-[10px] tracking-[0.16em] text-[#777970]">
+          05 / PROFESSIONAL HISTORY
         </p>
-      </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 items-start">
-        {/* Form Section */}
-        <Card
-          className="border rounded-none! border-[#E3E2DC] shadow-[0_4px_20px_rgba(23,32,28,0.04)] py-0 overflow-hidden bg-white"
-          id="tour-experience-form"
-        >
-          <CardHeader className="border-b border-[#E3E2DC] p-4 flex flex-row justify-between items-center">
-            <CardTitle
-              className="font-mono text-[10px] md:text-xs tracking-widest"
-              style={{ color: "#6B7280" }}
-            >
-              {isEditing ? "EDIT EXPERIENCE" : "ADD EXPERIENCE"}
-            </CardTitle>
-            {isEditing && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={cancelEdit}
-                className="h-7 rounded-none! font-mono text-[10px] md:text-xs hover:bg-transparent"
-                style={{ color: "#6B7280" }}
-              >
-                Cancel
-              </Button>
-            )}
-          </CardHeader>
-          <CardContent className="p-3 md:p-4">
-            <Form {...form}>
-              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                <FormField
-                  control={form.control}
-                  name="companyName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel
-                        className="font-mono text-[10px] md:text-xs tracking-widest"
-                        style={{ color: "#6B7280" }}
-                      >
-                        COMPANY NAME
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="e.g. Google"
-                          {...field}
-                          className={inputClass}
-                          style={inputStyle}
-                        />
-                      </FormControl>
-                      <FormMessage className="text-[10px]" style={{ color: "#344B38" }} />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="position"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel
-                        className="font-mono text-[10px] md:text-xs tracking-widest"
-                        style={{ color: "#6B7280" }}
-                      >
-                        POSITION/ROLE
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="e.g. Developer"
-                          {...field}
-                          className={inputClass}
-                          style={inputStyle}
-                        />
-                      </FormControl>
-                      <FormMessage className="text-[10px]" style={{ color: "#344B38" }} />
-                    </FormItem>
-                  )}
-                />
-                <div className="grid grid-cols-2 gap-3 md:gap-4">
-                  <FormField
-                    control={form.control}
-                    name="startDate"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel
-                          className="font-mono text-[10px] md:text-xs tracking-widest"
-                          style={{ color: "#6B7280" }}
-                        >
-                          START DATE
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            type="month"
-                            {...field}
-                            className={inputClass}
-                            style={inputStyle}
-                          />
-                        </FormControl>
-                        <FormMessage className="text-[10px]" style={{ color: "#344B38" }} />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="endDate"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel
-                          className="font-mono text-[10px] md:text-xs tracking-widest"
-                          style={{ color: "#6B7280" }}
-                        >
-                          END DATE
-                        </FormLabel>
-                        <FormControl>
-                          <Input
-                            type="month"
-                            {...field}
-                            className={inputClass}
-                            style={inputStyle}
-                          />
-                        </FormControl>
-                        <FormMessage className="text-[10px]" style={{ color: "#344B38" }} />
-                      </FormItem>
-                    )}
-                  />
-                </div>
-                <FormField
-                  control={form.control}
-                  name="work"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel
-                        className="font-mono text-[10px] md:text-xs tracking-widest"
-                        style={{ color: "#6B7280" }}
-                      >
-                        RESPONSIBILITIES (COMMA SEPARATED)
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="e.g. UI dev, API"
-                          className={inputClass}
-                          style={inputStyle}
-                          value={
-                            Array.isArray(field.value) ? field.value.join(", ") : field.value || ""
-                          }
-                          onChange={e =>
-                            field.onChange(
-                              e.target.value ? e.target.value.split(",").map(s => s.trim()) : []
-                            )
-                          }
-                        />
-                      </FormControl>
-                      <FormMessage className="text-[10px]" style={{ color: "#344B38" }} />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="tools"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel
-                        className="font-mono text-[10px] md:text-xs tracking-widest"
-                        style={{ color: "#6B7280" }}
-                      >
-                        TOOLS (COMMA SEPARATED)
-                      </FormLabel>
-                      <FormControl>
-                        <Input
-                          placeholder="e.g. React, Docker"
-                          className={inputClass}
-                          style={inputStyle}
-                          value={
-                            Array.isArray(field.value) ? field.value.join(", ") : field.value || ""
-                          }
-                          onChange={e =>
-                            field.onChange(
-                              e.target.value ? e.target.value.split(",").map(s => s.trim()) : []
-                            )
-                          }
-                        />
-                      </FormControl>
-                      <FormMessage className="text-[10px]" style={{ color: "#344B38" }} />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="description"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel
-                        className="flex justify-between items-center font-mono text-[10px] md:text-xs tracking-widest"
-                        style={{ color: "#6B7280" }}
-                      >
-                        DESCRIPTION
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="sm"
-                          className="h-6 rounded-none! font-mono text-[10px] tracking-widest hover:bg-transparent"
-                          style={{ color: "#344B38" }}
-                          disabled={isGenerating}
-                          onClick={handleAiGeneration}
-                          id="tour-ai-button"
-                        >
-                          <Sparkles className="w-3 h-3 mr-1" />
-                          {isGenerating
-                            ? "AI WRITING..."
-                            : String(form?.watch("description") ?? "").trim()
-                              ? "REFINE AI"
-                              : "AI GENERATED"}
-                        </Button>
-                      </FormLabel>
-                      <div className="relative">
-                        <FormControl>
-                          <Textarea
-                            placeholder="Brief records..."
-                            rows={3}
-                            {...field}
-                            className={`rounded-none! border resize-none text-xs md:text-sm placeholder:text-[10px] md:placeholder:text-sm transition-all ${
-                              isGenerating ? "opacity-50" : ""
-                            }`}
-                            style={inputStyle}
-                            disabled={isGenerating}
-                          />
-                        </FormControl>
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 className="font-display text-3xl font-medium tracking-tight md:text-4xl">
+            Work experience
+          </h2>
 
-                        {isGenerating && (
-                          <div
-                            className="absolute inset-0 flex items-center justify-center backdrop-blur-[1px]"
-                            style={{ backgroundColor: "rgba(255,255,255,0.5)" }}
-                          >
-                            <div
-                              className="flex items-center gap-2 font-mono text-[10px] tracking-widest animate-pulse"
-                              style={{ color: "#344B38" }}
-                            >
-                              <Sparkles className="w-3 h-3" /> GENERATING...
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                      <FormMessage className="text-[10px]" style={{ color: "#344B38" }} />
-                    </FormItem>
-                  )}
-                />
+          <span className="font-mono text-[10px] tracking-widest text-[#96948B]">OPTIONAL</span>
+        </div>
 
-                <div className="pt-2">
-                  <Button
-                    type="submit"
-                    className="w-full text-white shadow-xs h-10 md:h-11 font-sans text-xs md:text-sm font-medium tracking-wide bg-[#344B38]  transition-colors"
-                  >
-                    {isEditing ? "Update Experience" : "Save Experience"}
-                  </Button>
-                </div>
-              </form>
-            </Form>
-          </CardContent>
-        </Card>
+        <p className="mt-3 max-w-xl text-sm leading-6 text-[#777970]">
+          Describe where you have worked, what you contributed, and the impact you made. Internships
+          and freelance work count, too.
+        </p>
+      </header>
 
-        {/* List Section */}
-        <div className="space-y-6">
-          <div
-            className="border p-4 md:p-5 shadow-[0_2px_12px_rgba(23,32,28,0.04)] bg-white"
-            style={{ borderColor: "#E3E2DC" }}
-            id="tour-experience-list"
-          >
-            <h3 className="font-mono text-[10px] md:text-xs font-medium uppercase tracking-widest flex items-center gap-2 mb-4 text-[#5B625C]">
-              <Briefcase className="w-4 h-4 text-[#344B38]" /> Career Journey
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        {/* Experience form */}
+        <section id="tour-experience-form">
+          <div className="mb-6 flex items-center justify-between border-b border-[#DCD9D0] pb-3">
+            <h3 className="font-mono text-[10px] tracking-[0.12em] text-[#777970]">
+              {isEditing ? "EDIT ENTRY" : "ADD AN EXPERIENCE"}
             </h3>
 
-            {experienceList.length === 0 ? (
-              <div
-                className="text-center py-8 md:py-10 border border-dashed"
-                style={{ borderColor: "#E4E2DC", backgroundColor: "#F7F7F5" }}
+            {isEditing && (
+              <button
+                type="button"
+                onClick={cancelEdit}
+                className="text-xs text-[#777970] underline underline-offset-4 hover:text-[#24231F]"
               >
-                <p className="text-xs" style={{ color: "#B7B5AC" }}>
-                  No experience added.
+                Cancel editing
+              </button>
+            )}
+          </div>
+
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+              <FormField
+                control={form.control}
+                name="companyName"
+                rules={{ required: "Company name is required" }}
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className={labelClass}>COMPANY / ORGANIZATION</FormLabel>
+                    <FormControl>
+                      <Input placeholder="e.g. Google" {...field} className={inputClass} />
+                    </FormControl>
+                    <FormMessage className="text-xs text-[#9A5547]" />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="position"
+                rules={{ required: "Position is required" }}
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className={labelClass}>POSITION / ROLE</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="e.g. Software Developer"
+                        {...field}
+                        className={inputClass}
+                      />
+                    </FormControl>
+                    <FormMessage className="text-xs text-[#9A5547]" />
+                  </FormItem>
+                )}
+              />
+
+              <div className="grid grid-cols-2 gap-5">
+                <FormField
+                  control={form.control}
+                  name="startDate"
+                  rules={{ required: "Start date is required" }}
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className={labelClass}>START DATE</FormLabel>
+                      <FormControl>
+                        <Input type="month" {...field} className={inputClass} />
+                      </FormControl>
+                      <FormMessage className="text-xs text-[#9A5547]" />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="endDate"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className={labelClass}>END DATE</FormLabel>
+                      <FormControl>
+                        <Input type="month" {...field} className={inputClass} />
+                      </FormControl>
+                      <FormMessage className="text-xs text-[#9A5547]" />
+                    </FormItem>
+                  )}
+                />
+              </div>
+
+              <FormField
+                control={form.control}
+                name="work"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className={labelClass}>
+                      RESPONSIBILITIES
+                      <span className="ml-2 normal-case tracking-normal text-[#A19E95]">
+                        / comma separated
+                      </span>
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="UI development, API integration"
+                        className={inputClass}
+                        value={
+                          Array.isArray(field.value) ? field.value.join(", ") : field.value || ""
+                        }
+                        onChange={event =>
+                          field.onChange(
+                            event.target.value
+                              ? event.target.value.split(",").map(item => item.trim())
+                              : []
+                          )
+                        }
+                      />
+                    </FormControl>
+                    <FormMessage className="text-xs text-[#9A5547]" />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="tools"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className={labelClass}>
+                      TOOLS & TECHNOLOGIES
+                      <span className="ml-2 normal-case tracking-normal text-[#A19E95]">
+                        / comma separated
+                      </span>
+                    </FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="React, Node.js, Docker"
+                        className={inputClass}
+                        value={
+                          Array.isArray(field.value) ? field.value.join(", ") : field.value || ""
+                        }
+                        onChange={event =>
+                          field.onChange(
+                            event.target.value
+                              ? event.target.value.split(",").map(item => item.trim())
+                              : []
+                          )
+                        }
+                      />
+                    </FormControl>
+                    <FormMessage className="text-xs text-[#9A5547]" />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="description"
+                render={({ field }) => (
+                  <FormItem>
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <FormLabel className={labelClass}>ACHIEVEMENTS & DESCRIPTION</FormLabel>
+
+                      <button
+                        type="button"
+                        disabled={isGenerating}
+                        onClick={handleAiGeneration}
+                        id="tour-ai-button"
+                        className="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.08em] text-[#777970] transition-colors hover:text-[#24231F] disabled:opacity-50"
+                      >
+                        <Sparkles className="h-3 w-3" />
+                        {isGenerating
+                          ? "WRITING..."
+                          : String(form.watch("description") ?? "").trim()
+                            ? "REFINE WITH AI"
+                            : "WRITE WITH AI"}
+                      </button>
+                    </div>
+
+                    <div className="relative">
+                      <FormControl>
+                        <Textarea
+                          placeholder="Describe your contribution, achievements, and measurable results..."
+                          rows={5}
+                          {...field}
+                          className={`min-h-35 resize-y rounded-none! border border-[#DCD9D0] bg-transparent! px-3 py-3 text-sm leading-6 shadow-none placeholder:text-[#B0ADA4] focus-visible:border-[#24231F] focus-visible:ring-0 ${
+                            isGenerating ? "opacity-50" : ""
+                          }`}
+                          disabled={isGenerating}
+                        />
+                      </FormControl>
+
+                      {isGenerating && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-[#FFFEF9]/70">
+                          <span className="flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-[#777970]">
+                            <Sparkles className="h-3 w-3 animate-pulse" />
+                            GENERATING DESCRIPTION
+                          </span>
+                        </div>
+                      )}
+                    </div>
+
+                    <p className="text-[11px] leading-5 text-[#96948B]">
+                      Focus on what you did and why it mattered. Use specific outcomes where
+                      possible.
+                    </p>
+
+                    <FormMessage className="text-xs text-[#9A5547]" />
+                  </FormItem>
+                )}
+              />
+
+              <div className="flex items-center justify-between gap-4 border-t border-[#EAE8E0] pt-5">
+                <p className="text-xs text-[#96948B]">
+                  {isEditing
+                    ? "Changes will update this entry."
+                    : "You can add more than one role."}
+                </p>
+
+                <Button
+                  type="submit"
+                  className="h-11 rounded-none bg-[#24231F] px-5 text-xs font-medium text-[#FFFEF9] shadow-none transition-colors hover:bg-[#3D3B35]"
+                >
+                  {isEditing ? "Update entry" : "Save entry"}
+                </Button>
+              </div>
+            </form>
+          </Form>
+        </section>
+
+        {/* Career journey */}
+        <section className="lg:pt-1">
+          <div id="tour-experience-list" className="mb-8">
+            <div className="mb-5 flex items-center justify-between border-b border-[#DCD9D0] pb-3">
+              <h3 className="flex items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-[#777970]">
+                <Briefcase className="h-3.5 w-3.5" />
+                CAREER JOURNEY
+              </h3>
+
+              <span className="font-mono text-[10px] text-[#96948B]">
+                {String(experienceList.length).padStart(2, "0")} ENTRIES
+              </span>
+            </div>
+
+            {experienceList.length === 0 ? (
+              <div className="py-8">
+                <p className="font-display text-2xl text-[#B0ADA4]">Your story starts here.</p>
+                <p className="mt-2 max-w-sm text-sm leading-6 text-[#96948B]">
+                  Add a role, internship, freelance project, or other experience that belongs on
+                  your resume.
                 </p>
               </div>
             ) : (
-              <div className="space-y-3">
-                {experienceList.map((exp, index) => (
-                  <div
-                    key={index}
-                    className="p-3 md:p-4 border flex flex-col gap-2 group transition-colors"
-                    style={{ backgroundColor: "#FFFFFF", borderColor: "#E4E2DC" }}
+              <div>
+                {experienceList.map((experience, index) => (
+                  <article
+                    key={experience.id ?? index}
+                    className="group border-b border-[#EAE8E0] py-5 first:pt-0"
                   >
-                    <div className="flex justify-between items-start">
-                      <div className="min-w-0 flex-1">
-                        <h4
-                          className="font-display font-medium text-xs md:text-sm truncate"
-                          style={{ color: "#1C2333" }}
-                        >
-                          {exp.position}
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="min-w-0">
+                        <p className="mb-2 font-mono text-[10px] tracking-widest text-[#96948B]">
+                          {String(index + 1).padStart(2, "0")}
+                        </p>
+
+                        <h4 className="font-display text-xl leading-snug text-[#24231F]">
+                          {experience.position || "Untitled position"}
                         </h4>
-                        <div
-                          className="font-mono text-[10px] md:text-xs truncate mt-0.5"
-                          style={{ color: "#344B38" }}
-                        >
-                          {exp.companyName}
-                        </div>
+
+                        <p className="mt-1 text-sm text-[#777970]">{experience.companyName}</p>
                       </div>
-                      <div className="flex flex-col gap-1 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity ml-2 shrink-0">
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          className="h-6 w-6 md:h-8 md:w-8 rounded-none! hover:bg-transparent"
-                          style={{ color: "#B7B5AC" }}
-                          onClick={() => handleEdit(exp)}
+
+                      <div className="flex shrink-0 items-center gap-1">
+                        <button
+                          type="button"
+                          aria-label="Edit experience"
+                          onClick={() => handleEdit(experience)}
+                          className="p-2 text-[#96948B] transition-colors hover:text-[#24231F]"
                         >
-                          <Edit2 className="w-3 h-3 md:w-3.5 md:h-3.5" />
-                        </Button>
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          className="h-6 w-6 md:h-8 md:w-8 rounded-none! hover:bg-transparent"
-                          style={{ color: "#B7B5AC" }}
-                          onClick={() => handleDelete(exp.id)}
+                          <Edit2 className="h-3.5 w-3.5" />
+                        </button>
+
+                        <button
+                          type="button"
+                          aria-label="Delete experience"
+                          onClick={() => handleDelete(experience.id)}
+                          className="p-2 text-[#96948B] transition-colors hover:text-[#9A5547]"
                         >
-                          <Trash2 className="w-3 h-3 md:w-3.5 md:h-3.5" />
-                        </Button>
+                          <Trash2 className="h-3.5 w-3.5" />
+                        </button>
                       </div>
                     </div>
 
-                    <div
-                      className="font-mono text-[9px] md:text-xs self-start px-2 py-0.5 md:py-1"
-                      style={{ color: "#6B7280", backgroundColor: "#F7F7F5" }}
-                    >
-                      {exp.startDate} - {exp.endDate || "Present"}
-                    </div>
+                    <p className="mt-3 font-mono text-[10px] tracking-[0.04em] text-[#96948B]">
+                      {experience.startDate || "Start date not set"}
+                      {" — "}
+                      {experience.endDate || "Present"}
+                    </p>
 
-                    {exp.description && (
-                      <p
-                        className="text-[10px] md:text-xs line-clamp-2 mt-1 italic border-l-2 pl-2"
-                        style={{ color: "#6B7280", borderColor: "#E4E2DC" }}
-                      >
-                        {exp.description}
+                    {experience.description && (
+                      <p className="mt-3 line-clamp-3 max-w-xl text-xs leading-6 text-[#777970]">
+                        {Array.isArray(experience.description)
+                          ? experience.description.join(" ")
+                          : experience.description}
                       </p>
                     )}
-                  </div>
+
+                    {experience.tools?.length > 0 && (
+                      <p className="mt-3 text-[11px] leading-5 text-[#96948B]">
+                        {Array.isArray(experience.tools)
+                          ? experience.tools.join(" · ")
+                          : experience.tools}
+                      </p>
+                    )}
+                  </article>
                 ))}
               </div>
             )}
           </div>
-          <Tips section={"experience"} />
-          <div className="flex justify-between items-center pt-4">
+
+          <Tips section="experience" />
+
+          {/* Step navigation */}
+          <div className="mt-10 flex items-center justify-between border-t border-[#DCD9D0] pt-5">
             <Button
               variant="outline"
               onClick={() => router.push("/dashboard/builder/skills")}
-              className="h-10 px-4 md:px-5 font-sans text-xs md:text-sm font-medium border-[#E3E2DC] text-[#17201C] bg-white hover:bg-[#F1F0EB]"
+              className="h-10 rounded-none border-[#DCD9D0] bg-transparent px-3 text-xs text-[#5F6059] shadow-none hover:bg-[#F5F3EC] hover:text-[#24231F] md:px-4"
             >
-              <ArrowLeft className="w-4 h-4 mr-2" /> Previous
+              <ArrowLeft className="mr-2 h-3.5 w-3.5" />
+              Previous
             </Button>
+
             <Button
               onClick={() => {
                 posthog.capture("builder_step_complete", {
                   step: "experience",
                   step_number: 5,
                 });
+
                 router.push("/dashboard/builder/projects");
               }}
-              className="text-white shadow-xs h-10 px-5 md:px-6 font-sans text-xs md:text-sm font-medium bg-[#344B38]  transition-colors"
               id="tour-next-button"
+              className="h-10 rounded-none bg-[#24231F] px-4 text-xs font-medium text-[#FFFEF9] shadow-none hover:bg-[#3D3B35] md:px-5"
             >
-              Projects Info <ArrowRight className="w-4 h-4 ml-2" />
+              Projects
+              <ArrowRight className="ml-2 h-3.5 w-3.5" />
             </Button>
           </div>
-        </div>
+        </section>
       </div>
     </div>
   );

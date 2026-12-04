@@ -31,8 +31,8 @@ export default function Nav() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 lg:px-10">
         {isLoginPage ? (
           <>
-            <span className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-[#456B4A]">
-              <span className="h-2 w-2 bg-[#456B4A]" aria-hidden="true" />
+            <span className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-black">
+              <span className="h-2 w-2 bg-black" aria-hidden="true" />
               Member access
             </span>
             <Link

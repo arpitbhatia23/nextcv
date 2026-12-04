@@ -14,7 +14,9 @@ const PDFPreview = ({ pdfUrl, variant = "desktop", paid = false }) => {
   const isModal = variant === "modal";
 
   useEffect(() => {
-    if (!isModal || !previewContainerRef.current || typeof ResizeObserver === "undefined") return;
+    if (!isModal || !previewContainerRef.current || typeof ResizeObserver === "undefined") {
+      return;
+    }
 
     const observer = new ResizeObserver(([entry]) => {
       const availableWidth = Math.floor(entry.contentRect.width - 44);
@@ -22,6 +24,7 @@ const PDFPreview = ({ pdfUrl, variant = "desktop", paid = false }) => {
     });
 
     observer.observe(previewContainerRef.current);
+
     return () => observer.disconnect();
   }, [isModal]);
 
@@ -44,7 +47,7 @@ const PDFPreview = ({ pdfUrl, variant = "desktop", paid = false }) => {
         w-full
         justify-center
         overflow-auto
-        bg-[#F8F7F3]
+        bg-[#F5F3EC]
         ${containerPadding}
       `}
       onContextMenu={e => e.preventDefault()}
@@ -57,20 +60,15 @@ const PDFPreview = ({ pdfUrl, variant = "desktop", paid = false }) => {
           loading={<PDFLoadingState isMobile={isMobile} isCoverLetter={isCoverLetter} />}
           error={<PDFErrorState isMobile={isMobile} isCoverLetter={isCoverLetter} />}
         >
-          {/* 
-            Fixed preview viewport.
-            Multiple pages scroll vertically inside this area
-            instead of increasing the entire page height.
-          */}
+          {/* Pages scroll vertically within a fixed preview viewport. */}
           <div
             className={`
               w-full
               overflow-y-auto
               overflow-x-hidden
-              rounded-xl
               border
-              border-[#E3E2DC]
-              bg-[#F1F0EB]
+              border-[#DCD9D0]
+              bg-[#EAE8E0]
               ${
                 isModal
                   ? "h-full max-h-full"
@@ -91,20 +89,9 @@ const PDFPreview = ({ pdfUrl, variant = "desktop", paid = false }) => {
                 ${isMobile || isCoverLetter ? "gap-3 p-3" : "gap-5 p-4 sm:p-5"}
               `}
             >
-              {Array.from({
-                length: numPages || 0,
-              }).map((_, idx) => (
+              {Array.from({ length: numPages || 0 }).map((_, idx) => (
                 <div key={idx} className="relative shrink-0">
-                  {/* Page */}
-                  <div
-                    className="
-                      overflow-hidden
-                      bg-white
-                      border
-                      border-[#E3E2DC]
-                      shadow-[0_12px_35px_rgba(23,32,28,0.10)]
-                    "
-                  >
+                  <div className="overflow-hidden border border-[#E3E0D8] bg-white">
                     <Page
                       pageNumber={idx + 1}
                       width={pageWidth}
@@ -114,7 +101,6 @@ const PDFPreview = ({ pdfUrl, variant = "desktop", paid = false }) => {
                     />
                   </div>
 
-                  {/* Watermark */}
                   {!paid && <WatermarkLayer />}
                 </div>
               ))}
@@ -140,15 +126,17 @@ const PDFLoadingState = ({ isMobile, isCoverLetter }) => {
         w-full
         items-center
         justify-center
-        bg-[#F8F7F3]
-        p-8
-        sm:p-12
+        bg-[#F5F3EC]
+        px-6
+        py-12
+        sm:px-10
+        sm:py-16
       "
       role="status"
       aria-live="polite"
     >
       {isMobile ? (
-        <div className="flex items-center gap-2 text-sm text-[#66706B]">
+        <div className="flex items-center gap-3 text-sm text-[#777970]">
           <span
             className="
               h-4
@@ -156,56 +144,32 @@ const PDFLoadingState = ({ isMobile, isCoverLetter }) => {
               animate-spin
               rounded-full
               border-2
-              border-[#E3E2DC]
-              border-t-[#465B9E]
+              border-[#DCD9D0]
+              border-t-[#24231F]
             "
           />
           <span>Loading preview...</span>
         </div>
       ) : (
-        <div
-          className="
-            flex
-            flex-col
-            items-center
-            gap-4
-            rounded-2xl
-            border
-            border-[#E3E2DC]
-            bg-white
-            px-8
-            py-10
-            shadow-[0_10px_40px_rgba(23,32,28,0.06)]
-          "
-        >
-          <div
+        <div className="flex flex-col items-center gap-5 py-4 text-center">
+          <span
             className="
-              flex
-              h-10
-              w-10
-              items-center
-              justify-center
-              rounded-xl
-              bg-[#EEF0F7]
+              h-6
+              w-6
+              animate-spin
+              rounded-full
+              border-2
+              border-[#DCD9D0]
+              border-t-[#24231F]
             "
-          >
-            <span
-              className="
-                h-5
-                w-5
-                animate-spin
-                rounded-full
-                border-2
-                border-[#D9DDEB]
-                border-t-[#465B9E]
-              "
-            />
-          </div>
+          />
 
-          <div className="text-center">
-            <p className="text-sm font-medium text-[#17201C]">Rendering preview</p>
+          <div>
+            <p className="font-display text-xl font-medium tracking-tight text-[#24231F]">
+              Rendering preview
+            </p>
 
-            <p className="mt-1 text-xs text-[#66706B]">
+            <p className="mt-2 text-sm leading-relaxed text-[#777970]">
               {isCoverLetter ? "Preparing your cover letter..." : "Preparing your resume..."}
             </p>
           </div>
@@ -227,8 +191,8 @@ const PDFEmptyState = ({ isMobile, isCoverLetter }) => {
         items-center
         justify-center
         border
-        border-[#E3E2DC]
-        bg-white
+        border-[#DCD9D0]
+        bg-[#FFFEF9]
         text-center
         ${
           isMobile
@@ -241,35 +205,14 @@ const PDFEmptyState = ({ isMobile, isCoverLetter }) => {
       role="status"
       aria-live="polite"
     >
-      <div className="px-6">
-        <div
-          className="
-            mx-auto
-            flex
-            h-10
-            w-10
-            items-center
-            justify-center
-            rounded-xl
-            bg-[#F1F0EB]
-          "
-        >
-          <div
-            className="
-              h-3
-              w-3
-              rounded-full
-              bg-[#465B9E]
-              opacity-70
-            "
-          />
-        </div>
+      <div className="px-6 py-10">
+        <div className="mx-auto mb-5 h-px w-10 bg-[#B9B5AA]" />
 
-        <p className="mt-4 text-sm font-medium text-[#17201C]">
+        <p className="font-display text-xl font-medium tracking-tight text-[#24231F]">
           {isCoverLetter ? "Loading cover letter preview" : "Loading resume preview"}
         </p>
 
-        <p className="mt-1 text-xs text-[#66706B]">Please wait a moment...</p>
+        <p className="mt-2 text-sm leading-relaxed text-[#777970]">Please wait a moment...</p>
       </div>
     </div>
   );
@@ -289,33 +232,21 @@ const PDFErrorState = ({ isMobile, isCoverLetter }) => {
         items-center
         justify-center
         border
-        border-[#E3E2DC]
-        bg-white
+        border-[#DCD9D0]
+        bg-[#FFFEF9]
         p-6
         text-center
       "
       role="alert"
     >
-      <div>
-        <div
-          className="
-            mx-auto
-            flex
-            h-10
-            w-10
-            items-center
-            justify-center
-            rounded-xl
-            bg-[#F1F0EB]
-            text-[#66706B]
-          "
-        >
-          !
-        </div>
+      <div className="max-w-sm">
+        <p className="mb-4 font-display text-xl font-medium tracking-tight text-[#24231F]">
+          Unable to load preview
+        </p>
 
-        <p className="mt-4 text-sm font-medium text-[#17201C]">Unable to load preview</p>
+        <div className="mx-auto mb-4 h-px w-10 bg-[#B9B5AA]" />
 
-        <p className="mt-1 text-xs text-[#66706B]">
+        <p className="text-sm leading-relaxed text-[#777970]">
           {isCoverLetter
             ? "The cover letter preview could not be rendered."
             : "The resume preview could not be rendered."}

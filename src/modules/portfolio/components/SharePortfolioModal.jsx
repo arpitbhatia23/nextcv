@@ -4,37 +4,39 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { toast } from "sonner";
 import {
-  LayoutDashboard,
+  Share2,
   Copy,
   Check,
   ExternalLink,
   X,
   Globe,
-  Crown,
+  Sparkles,
   AlertCircle,
   Loader2,
   Pause,
   Play,
   Trash2,
+  Link2,
 } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 
-export default function SharePortfolioModal({ isOpen, onClose, resume }) {
+export default function ShareResumeModal({ isOpen, onClose, resume }) {
   const [initialLoading, setInitialLoading] = useState(false);
   const [loading, setLoading] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
-  const [portfolioUrl, setPortfolioUrl] = useState("");
+  const [shareUrl, setShareUrl] = useState("");
   const [isPublic, setIsPublic] = useState(true);
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
 
-  // Fetch existing portfolio status when modal opens. Reset state when closed or resume changes.
+  // Fetch existing share link when modal opens.
+  // Reset state when closed or resume changes.
   useEffect(() => {
     let isMounted = true;
 
     if (!isOpen || !resume?._id) {
-      setPortfolioUrl("");
+      setShareUrl("");
       setIsPublic(true);
       setError("");
       setCopied(false);
@@ -45,38 +47,40 @@ export default function SharePortfolioModal({ isOpen, onClose, resume }) {
       return;
     }
 
-    const fetchPortfolioStatus = async () => {
+    const fetchShareStatus = async () => {
       setInitialLoading(true);
       setError("");
       setConfirmDelete(false);
 
       try {
-        const res = await axios.get(`/api/p/status?resumeId=${resume._id}`);
+        const res = await axios.get(`/api/r/status?resumeId=${resume._id}`);
+
         if (!isMounted) return;
 
         if (res.data?.success && res.data?.data?.slug) {
           const origin = window.location.origin;
-          setPortfolioUrl(`${origin}/p/${res.data.data.slug}`);
+
+          setShareUrl(`${origin}/r/${res.data.data.slug}`);
           setIsPublic(res.data.data.isPublic !== false);
         } else {
-          // No portfolio link exists yet
-          setPortfolioUrl("");
+          setShareUrl("");
           setIsPublic(true);
         }
       } catch (err) {
         if (!isMounted) return;
+
         const status = axios.isAxiosError(err) ? err.response?.status : undefined;
 
         if (status === 404) {
-          // Record does not exist yet; show Generate Portfolio view
-          setPortfolioUrl("");
+          setShareUrl("");
           setIsPublic(true);
         } else {
           const message =
             err.response?.data?.message ||
             (status === 403
-              ? "Portfolio pages are only available for Elite tier resumes."
-              : "Could not load portfolio status.");
+              ? "You do not have permission to view this resume's sharing status."
+              : "Could not load sharing status.");
+
           setError(message);
         }
       } finally {
@@ -86,35 +90,36 @@ export default function SharePortfolioModal({ isOpen, onClose, resume }) {
       }
     };
 
-    fetchPortfolioStatus();
+    fetchShareStatus();
 
     return () => {
       isMounted = false;
     };
   }, [isOpen, resume?._id]);
 
-  // Create or fetch the portfolio only after an explicit click.
-  const handleGeneratePortfolio = async () => {
+  // Generate the public link only after an explicit user action.
+  const handleGenerateLink = async () => {
     if (!resume?._id || loading || actionLoading || initialLoading) return;
 
     setLoading(true);
     setError("");
+    setConfirmDelete(false);
 
     try {
-      const res = await axios.post("/api/p/create", {
+      const res = await axios.post("/api/r/create", {
         resumeId: resume._id,
       });
 
       if (res.data?.success && res.data?.data?.slug) {
         const origin = window.location.origin;
-        const url = `${origin}/p/${res.data.data.slug}`;
+        const url = `${origin}/r/${res.data.data.slug}`;
 
-        setPortfolioUrl(url);
+        setShareUrl(url);
         setIsPublic(res.data.data.isPublic !== false);
 
-        toast.success("Portfolio created successfully!");
+        toast.success("Resume share link is ready!");
       } else {
-        const message = res.data?.message || "Failed to generate portfolio link";
+        const message = res.data?.message || "Failed to generate public share link";
 
         setError(message);
         toast.error(message);
@@ -123,37 +128,29 @@ export default function SharePortfolioModal({ isOpen, onClose, resume }) {
       const status = axios.isAxiosError(err) ? err.response?.status : undefined;
 
       const message =
-        (axios.isAxiosError(err) && err.response?.data?.message) ||
-        (err instanceof Error ? err.message : "") ||
-        "Could not create portfolio page for this resume";
+        err.response?.data?.message ||
+        (status === 403
+          ? "You are not authorized to create a public share link for this resume."
+          : err.message || "Could not create a share link.");
 
-      if (status === 403) {
-        const upgradeMessage =
-          "Portfolio pages are only available for Elite tier resumes. Upgrade to an Elite template to unlock this feature.";
-
-        setError(upgradeMessage);
-        toast.error("Elite tier required for portfolio pages.");
-      } else {
-        setError(message);
-        toast.error(message);
-      }
+      setError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
   };
 
   const handleManualCopy = async () => {
-    if (!portfolioUrl) return;
+    if (!shareUrl) return;
 
     try {
       if (!navigator.clipboard) {
-        toast.error("Clipboard access is not available in this browser");
-        return;
+        throw new Error("Clipboard access is unavailable");
       }
 
-      await navigator.clipboard.writeText(portfolioUrl);
+      await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
-      toast.success("Portfolio link copied to clipboard!");
+      toast.success("Link copied to clipboard!");
 
       setTimeout(() => setCopied(false), 2500);
     } catch {
@@ -169,7 +166,7 @@ export default function SharePortfolioModal({ isOpen, onClose, resume }) {
     try {
       const nextState = !isPublic;
 
-      const res = await axios.post("/api/p/toggle", {
+      const res = await axios.post("/api/r/toggle", {
         resumeId: resume._id,
         isPublic: nextState,
       });
@@ -179,40 +176,40 @@ export default function SharePortfolioModal({ isOpen, onClose, resume }) {
 
         toast.success(
           nextState
-            ? "Portfolio is now live and public!"
-            : "Portfolio paused. The link is now private."
+            ? "Resume sharing is now live and public!"
+            : "Resume sharing paused. The link is now private."
         );
       } else {
-        toast.error(res.data?.message || "Failed to update portfolio status");
+        toast.error(res.data?.message || "Failed to update sharing status");
       }
     } catch (err) {
-      toast.error(err.response?.data?.message || "Failed to toggle portfolio status");
+      toast.error(err.response?.data?.message || "Failed to toggle sharing status");
     } finally {
       setActionLoading(false);
     }
   };
 
-  const handleDeletePortfolio = async () => {
+  const handleDeleteSharedLink = async () => {
     if (!resume?._id || actionLoading || initialLoading) return;
 
     setActionLoading(true);
 
     try {
-      const res = await axios.post("/api/p/delete", {
+      const res = await axios.post("/api/r/delete", {
         resumeId: resume._id,
       });
 
       if (res.data?.success) {
-        toast.success("Portfolio deleted successfully");
+        toast.success("Shared resume link deleted successfully");
 
-        setPortfolioUrl("");
+        setShareUrl("");
         setIsPublic(true);
         setConfirmDelete(false);
       } else {
-        toast.error(res.data?.message || "Failed to delete portfolio");
+        toast.error(res.data?.message || "Failed to delete share link");
       }
     } catch (err) {
-      toast.error(err.response?.data?.message || "Failed to delete portfolio");
+      toast.error(err.response?.data?.message || "Failed to delete share link");
     } finally {
       setActionLoading(false);
     }
@@ -220,30 +217,29 @@ export default function SharePortfolioModal({ isOpen, onClose, resume }) {
 
   if (!isOpen) return null;
 
+  const hasShareLink = Boolean(shareUrl);
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C2333]/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg bg-white rounded-none shadow-2xl overflow-hidden border border-slate-200 animate-in zoom-in-95 duration-200">
-        {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-slate-100 bg-slate-50/70">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-none bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600">
-              <LayoutDashboard className="w-4 h-4" />
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#24231F]/45 backdrop-blur-[2px] p-4 animate-in fade-in duration-200">
+      <div className="relative w-full max-w-lg overflow-hidden border border-[#DCD9D0] bg-[#FFFEF9] shadow-xl animate-in zoom-in-95 duration-200">
+        {/* Editorial Header */}
+        <div className="flex items-start justify-between gap-4 border-b border-[#EAE8E0] px-6 py-5 sm:px-7">
+          <div className="flex items-start gap-3">
+            <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center border border-[#DCD9D0] text-[#62645D]">
+              <Share2 className="h-4 w-4" strokeWidth={1.5} />
             </div>
 
             <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-semibold text-sm sm:text-base text-slate-900 leading-tight">
-                  Share Portfolio Page
-                </h3>
+              <p className="mb-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#777970]">
+                NextCV / Resume
+              </p>
 
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none bg-indigo-100 border border-indigo-200 text-indigo-700 text-[10px] font-bold uppercase tracking-wider">
-                  <Crown className="w-3 h-3" />
-                  Elite
-                </span>
-              </div>
+              <h3 className="font-display text-xl font-medium tracking-tight text-[#24231F] sm:text-2xl">
+                Share your resume
+              </h3>
 
-              <p className="text-xs text-slate-500">
-                {resume?.name || "Professional"} • Live Web Portfolio
+              <p className="mt-1 text-xs text-[#777970]">
+                {resume?.name || "Professional"} · Public web link
               </p>
             </div>
           </div>
@@ -252,239 +248,260 @@ export default function SharePortfolioModal({ isOpen, onClose, resume }) {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-none text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="p-1 text-[#777970] transition-colors hover:text-[#24231F]"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-6 space-y-5">
+        <div className="px-6 py-6 sm:px-7">
           {initialLoading ? (
-            <div className="py-8 flex flex-col items-center justify-center gap-3 text-center">
-              <Loader2 className="w-7 h-7 text-indigo-600 animate-spin" />
-              <p className="text-xs text-slate-500">Checking portfolio status...</p>
+            <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
+              <Loader2 className="h-6 w-6 animate-spin text-[#777970]" strokeWidth={1.5} />
+              <p className="text-xs text-[#777970]">Checking sharing status...</p>
             </div>
           ) : loading ? (
-            <div className="py-8 flex flex-col items-center justify-center gap-3 text-center">
-              <Loader2 className="w-7 h-7 text-indigo-600 animate-spin" />
-              <p className="text-xs text-slate-500">Generating your portfolio page...</p>
+            <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
+              <Loader2 className="h-6 w-6 animate-spin text-[#777970]" strokeWidth={1.5} />
+              <p className="text-xs text-[#777970]">Generating secure public link...</p>
             </div>
-          ) : error && !portfolioUrl ? (
-            <div className="p-4 rounded-none bg-amber-50 border border-amber-200/80 flex items-start gap-3 text-amber-900">
-              <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+          ) : error && !hasShareLink ? (
+            <div className="py-3">
+              <div className="flex items-start gap-3">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6B3F]" strokeWidth={1.5} />
 
-              <div className="text-xs space-y-1">
-                <p className="font-semibold text-amber-950">Portfolio Unavailable</p>
-                <p className="text-amber-800 leading-relaxed">{error}</p>
+                <div className="space-y-2">
+                  <p className="font-display text-lg text-[#24231F]">Sharing unavailable</p>
 
-                <Button
-                  type="button"
-                  onClick={() => {
-                    setError("");
-                  }}
-                  variant="outline"
-                  size="sm"
-                  className="mt-2 rounded-none"
-                >
-                  Dismiss
-                </Button>
+                  <p className="text-sm leading-relaxed text-[#62645D]">{error}</p>
+
+                  <Button
+                    type="button"
+                    onClick={() => setError("")}
+                    variant="outline"
+                    size="sm"
+                    className="mt-2 h-8 rounded-none border-[#DCD9D0] bg-transparent text-xs text-[#62645D] hover:bg-[#F5F3EC] hover:text-[#24231F]"
+                  >
+                    Dismiss
+                  </Button>
+                </div>
               </div>
             </div>
-          ) : !portfolioUrl ? (
-            /* Generate Portfolio */
-            <div className="py-8 flex flex-col items-center justify-center gap-4 text-center">
-              <div className="w-14 h-14 rounded-none bg-indigo-50 border border-indigo-100 flex items-center justify-center">
-                <LayoutDashboard className="w-7 h-7 text-indigo-600" />
+          ) : !hasShareLink ? (
+            /* Generate Share Link */
+            <div className="py-7">
+              <div className="mb-5 flex h-11 w-11 items-center justify-center border border-[#DCD9D0] text-[#62645D]">
+                <Link2 className="h-5 w-5" strokeWidth={1.4} />
               </div>
 
-              <div className="space-y-2">
-                <h4 className="text-base font-semibold text-slate-900">
-                  Create your portfolio page
-                </h4>
+              <p className="mb-2 text-[10px] font-medium uppercase tracking-[0.16em] text-[#777970]">
+                A resume worth sharing
+              </p>
 
-                <p className="text-sm text-slate-500 leading-relaxed max-w-sm">
-                  Turn your resume into a shareable online portfolio. Let recruiters view your
-                  experience, projects, and skills through one professional link.
+              <h4 className="mb-3 font-display text-2xl font-medium tracking-tight text-[#24231F]">
+                Create your public resume link
+              </h4>
+
+              <p className="max-w-sm text-sm leading-relaxed text-[#62645D]">
+                Generate a shareable link so recruiters and others can view your resume without
+                signing in.
+              </p>
+
+              <section className="mt-6 border-y border-[#EAE8E0] py-4">
+                <div className="mb-2 flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-[#777970]" strokeWidth={1.5} />
+                  <h5 className="font-display text-base font-medium text-[#24231F]">
+                    Public resume profile
+                  </h5>
+                </div>
+
+                <p className="text-xs leading-relaxed text-[#62645D]">
+                  You control sharing. Pause public access or delete the link whenever you need to.
                 </p>
-              </div>
+              </section>
 
               <Button
                 type="button"
-                onClick={handleGeneratePortfolio}
+                onClick={handleGenerateLink}
                 disabled={!resume?._id || loading}
-                className="h-10 px-5 gap-2 rounded-none bg-[#1C2333] hover:bg-slate-800 text-white"
+                className="mt-6 h-10 w-full gap-2 rounded-none bg-[#24231F] text-sm font-medium text-[#FFFEF9] hover:bg-[#3A3933]"
               >
-                <Globe className="w-4 h-4" />
-                Generate Portfolio
+                <Share2 className="h-4 w-4" strokeWidth={1.5} />
+                Generate share link
               </Button>
-
-              <p className="text-[11px] text-slate-400">Available for Elite tier resumes</p>
             </div>
           ) : (
-            /* Portfolio Management */
-            <div className="space-y-4">
+            /* Share Link Management */
+            <div className="space-y-6">
               {/* URL and status */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <label className="text-xs font-medium text-slate-700 flex items-center gap-1.5">
-                    <Globe className="w-3.5 h-3.5 text-slate-400" />
-                    <span>Your Portfolio URL</span>
+              <section>
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <label className="flex items-center gap-2 text-xs font-medium text-[#62645D]">
+                    <Globe className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    Public view URL
                   </label>
 
                   {isPublic ? (
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      <span className="w-1.5 h-1.5 rounded-none bg-emerald-500 animate-pulse" />
-                      Live &amp; Public
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-widest text-[#62645D]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#777970]" />
+                      Live &amp; public
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-none text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
-                      <Pause className="w-3 h-3 text-amber-600" />
-                      Paused (Private)
+                    <span className="inline-flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-widest text-[#9A6B3F]">
+                      <Pause className="h-3 w-3" strokeWidth={1.5} />
+                      Paused · Private
                     </span>
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-stretch gap-2">
                   <input
                     type="text"
                     readOnly
-                    value={portfolioUrl}
-                    aria-label="Your portfolio URL"
-                    className="min-w-0 flex-1 px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-none text-slate-700 select-all focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                    value={shareUrl}
+                    aria-label="Public resume URL"
+                    className="min-w-0 flex-1 border-b border-[#DCD9D0] bg-transparent px-0 py-2 text-xs text-[#62645D] focus:border-[#777970] focus:outline-none select-all"
                   />
 
                   <Button
                     type="button"
                     onClick={handleManualCopy}
                     size="sm"
-                    className="shrink-0 gap-1.5 text-xs bg-[#1C2333] hover:bg-slate-800 text-white rounded-none h-9"
+                    className="h-9 shrink-0 gap-1.5 rounded-none bg-[#24231F] px-3 text-xs text-[#FFFEF9] hover:bg-[#3A3933]"
                   >
                     {copied ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <Check className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
                         <span>Copy</span>
                       </>
                     )}
                   </Button>
                 </div>
-              </div>
+              </section>
 
               {/* Paused notice */}
               {!isPublic && (
-                <div className="p-3 rounded-none bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                <div className="flex items-start gap-2 border-l-2 border-[#B58A5A] py-1 pl-3 text-xs leading-relaxed text-[#62645D]">
+                  <AlertCircle
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#9A6B3F]"
+                    strokeWidth={1.5}
+                  />
                   <span>
-                    Your portfolio is currently <strong>paused</strong>. Anyone visiting this link
-                    will see a private notice until you resume.
+                    Resume sharing is currently paused. Anyone visiting this link will see a private
+                    notice until you resume.
                   </span>
                 </div>
               )}
 
-              {/* Pause/resume and delete controls */}
-              <div className="p-3.5 rounded-none bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
-                <Button
-                  type="button"
-                  onClick={handleTogglePause}
-                  disabled={actionLoading}
-                  variant="outline"
-                  size="sm"
-                  className="text-xs h-8 gap-1.5 rounded-none border-slate-300 hover:bg-white"
-                >
-                  {actionLoading ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  ) : isPublic ? (
-                    <>
-                      <Pause className="w-3.5 h-3.5 text-amber-600" />
-                      <span>Pause Portfolio</span>
-                    </>
-                  ) : (
-                    <>
-                      <Play className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Resume Portfolio</span>
-                    </>
-                  )}
-                </Button>
-
-                {!confirmDelete ? (
+              {/* Sharing controls */}
+              <section className="border-y border-[#EAE8E0] py-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                   <Button
                     type="button"
-                    onClick={() => setConfirmDelete(true)}
+                    onClick={handleTogglePause}
                     disabled={actionLoading}
-                    variant="ghost"
+                    variant="outline"
                     size="sm"
-                    className="text-xs h-8 gap-1.5 rounded-none text-rose-600 hover:text-rose-700 hover:bg-rose-50"
+                    className="h-8 gap-1.5 rounded-none border-[#DCD9D0] bg-transparent text-xs text-[#62645D] hover:bg-[#F5F3EC] hover:text-[#24231F]"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Delete Portfolio</span>
+                    {actionLoading ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : isPublic ? (
+                      <>
+                        <Pause className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <span>Pause sharing</span>
+                      </>
+                    ) : (
+                      <>
+                        <Play className="h-3.5 w-3.5" strokeWidth={1.5} />
+                        <span>Resume sharing</span>
+                      </>
+                    )}
                   </Button>
-                ) : (
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold text-rose-600">Delete portfolio?</span>
 
+                  {!confirmDelete ? (
                     <Button
                       type="button"
-                      onClick={handleDeletePortfolio}
+                      onClick={() => setConfirmDelete(true)}
                       disabled={actionLoading}
+                      variant="ghost"
                       size="sm"
-                      className="text-xs h-7 px-2.5 rounded-none bg-rose-600 hover:bg-rose-700 text-white"
+                      className="h-8 gap-1.5 rounded-none px-2 text-xs text-[#9A6B3F] hover:bg-[#F5F3EC] hover:text-[#7F5432]"
                     >
-                      {actionLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : "Confirm"}
+                      <Trash2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      <span>Delete link</span>
                     </Button>
+                  ) : (
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs text-[#9A6B3F]">Delete this link?</span>
 
-                    <Button
-                      type="button"
-                      onClick={() => setConfirmDelete(false)}
-                      disabled={actionLoading}
-                      variant="outline"
-                      size="sm"
-                      className="text-xs h-7 px-2 rounded-none text-slate-600"
-                    >
-                      Cancel
-                    </Button>
-                  </div>
-                )}
-              </div>
+                      <Button
+                        type="button"
+                        onClick={handleDeleteSharedLink}
+                        disabled={actionLoading}
+                        size="sm"
+                        className="h-7 rounded-none bg-[#24231F] px-3 text-xs text-[#FFFEF9] hover:bg-[#3A3933]"
+                      >
+                        {actionLoading ? <Loader2 className="h-3 w-3 animate-spin" /> : "Confirm"}
+                      </Button>
 
-              {/* What's included */}
-              <div className="p-3.5 rounded-none bg-indigo-50/60 border border-indigo-100 text-indigo-950 space-y-2">
-                <div className="flex items-center gap-1.5 font-medium text-xs text-indigo-900">
-                  <Crown className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                  <span>Elite Portfolio — What recruiters see</span>
+                      <Button
+                        type="button"
+                        onClick={() => setConfirmDelete(false)}
+                        disabled={actionLoading}
+                        variant="outline"
+                        size="sm"
+                        className="h-7 rounded-none border-[#DCD9D0] bg-transparent px-2 text-xs text-[#62645D] hover:bg-[#F5F3EC]"
+                      >
+                        Cancel
+                      </Button>
+                    </div>
+                  )}
+                </div>
+              </section>
+
+              {/* Information */}
+              <section>
+                <div className="mb-3 flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-[#777970]" strokeWidth={1.5} />
+                  <h4 className="font-display text-lg font-medium text-[#24231F]">
+                    Public resume profile
+                  </h4>
                 </div>
 
-                <ul className="text-[11px] text-indigo-800/80 leading-relaxed space-y-1 pl-1">
-                  <li>• Full profile with experience, projects &amp; skills</li>
-                  <li>• One-click ATS PDF download for recruiters</li>
-                  <li>• Verified NextCV badge &amp; direct email contact</li>
-                  <li>• Works seamlessly on mobile &amp; desktop</li>
-                </ul>
-              </div>
+                <p className="text-xs leading-relaxed text-[#62645D]">
+                  Anyone with this link can view your resume and download it without requiring an
+                  account.
+                </p>
+              </section>
 
-              {error && <p className="text-xs text-rose-600">{error}</p>}
+              {error && <p className="text-xs leading-relaxed text-[#9A6B3F]">{error}</p>}
             </div>
           )}
         </div>
 
-        {/* Footer */}
-        <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-3">
-          {portfolioUrl && !error ? (
+        {/* Editorial Footer */}
+        <div className="flex items-center justify-between gap-3 border-t border-[#EAE8E0] px-6 py-4 sm:px-7">
+          {hasShareLink && !error ? (
             <a
-              href={portfolioUrl}
+              href={shareUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-800 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs text-[#62645D] transition-colors hover:text-[#24231F]"
             >
-              <span>Preview Portfolio Page</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Preview public page</span>
+              <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.5} />
             </a>
           ) : (
-            <span className="text-[11px] text-slate-400">NextCV Elite Portfolio</span>
+            <span className="text-[10px] uppercase tracking-[0.12em] text-[#A5A298]">
+              NextCV · Resume sharing
+            </span>
           )}
 
           <Button
@@ -492,7 +509,7 @@ export default function SharePortfolioModal({ isOpen, onClose, resume }) {
             onClick={onClose}
             variant="outline"
             size="sm"
-            className="text-xs rounded-none"
+            className="h-8 rounded-none border-[#DCD9D0] bg-transparent px-4 text-xs text-[#62645D] hover:bg-[#F5F3EC] hover:text-[#24231F]"
           >
             Close
           </Button>

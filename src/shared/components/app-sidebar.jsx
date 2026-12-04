@@ -32,13 +32,17 @@ const userData = {
     { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
     { title: "My Resumes", url: "/dashboard/my-resume", icon: FileUser },
     { title: "Cover Letter", url: "/dashboard/cover-letter", icon: PenLine },
-    { title: "My Cover Letters", url: "/dashboard/my-cover-letter", icon: Files },
+    {
+      title: "My Cover Letters",
+      url: "/dashboard/my-cover-letter",
+      icon: Files,
+    },
   ],
 };
 
 const adminData = {
   navMain: [
-    { title: "DASHBOARD", url: "/dashboard", icon: LayoutDashboard },
+    { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
     { title: "Analytics", url: "/dashboard/analytics", icon: ChartSpline },
     { title: "Coupons", url: "/dashboard/coupons", icon: TicketPercent },
     { title: "Payments", url: "/dashboard/payment", icon: IndianRupee },
@@ -50,11 +54,19 @@ export function AppSidebar({ ...props }) {
   const data = user?.role === "admin" ? adminData : userData;
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-[#DDE2D9] bg-[#F1F5EF]" {...props}>
+    <Sidebar
+      collapsible="icon"
+      className="border-r border-[#EAE8E0] bg-[#FFFEF9] text-[#24231F]"
+      {...props}
+    >
       <SidebarHeader className="p-2">
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton asChild className="h-12 justify-center" tooltip="NextCV">
+            <SidebarMenuButton
+              asChild
+              className="h-12 justify-center rounded-md hover:bg-[#F5F3EC]"
+              tooltip="NextCV"
+            >
               <Link href="/" className="flex items-center justify-center">
                 <Logo2 size={32} />
               </Link>
@@ -64,22 +76,22 @@ export function AppSidebar({ ...props }) {
       </SidebarHeader>
 
       <div className="px-2">
-        <Separator className="bg-[#DDE2D9]" />
+        <Separator className="bg-[#EAE8E0]" />
       </div>
 
       <SidebarContent
         className="
-    min-w-0 overflow-x-hidden
-    px-2 py-6
-    group-data-[collapsible=icon]:px-1
-    group-data-[collapsible=icon]:py-4
-  "
+          min-w-0 overflow-x-hidden
+          px-3 py-6
+          group-data-[collapsible=icon]:px-1
+          group-data-[collapsible=icon]:py-4
+        "
       >
         <NavMain items={data.navMain} />
       </SidebarContent>
 
       <div className="px-2">
-        <Separator className="bg-[#DDE2D9]" />
+        <Separator className="bg-[#EAE8E0]" />
       </div>
 
       <SidebarFooter className="mb-2 min-w-0 p-2 group-data-[collapsible=icon]:p-1">

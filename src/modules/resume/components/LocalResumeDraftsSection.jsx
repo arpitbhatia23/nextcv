@@ -2,31 +2,63 @@
 
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Check, Clock, Edit3, FileText, Pencil, Plus, Trash2, X } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  Clock,
+  Edit3,
+  FileText,
+  Pencil,
+  Plus,
+  Trash2,
+  X,
+  CheckCircle2,
+} from "lucide-react";
+
 import useResumeStore from "@/store/useResumeStore";
 import { getRouteForStep } from "@/modules/resume/hooks/useResumeAutoSave";
 
+const INK = "#24231F";
+const MUTED = "#777970";
+const FAINT = "#A09E95";
+const BORDER = "#DCD9D0";
+const PAPER = "#FFFEF9";
+const SOFT_PAPER = "#F5F3EC";
+
 export function calculateResumeCompletion(formData = {}) {
   let score = 0;
+
   if (formData.name?.trim()) score += 15;
   if (formData.email?.trim() || formData.phone_no?.trim()) score += 15;
   if (formData.jobRole?.trim()) score += 10;
-  if (Array.isArray(formData.education) && formData.education.length > 0) score += 15;
-  if (Array.isArray(formData.skills) && formData.skills.length > 0) score += 15;
+
+  if (Array.isArray(formData.education) && formData.education.length > 0) {
+    score += 15;
+  }
+
+  if (Array.isArray(formData.skills) && formData.skills.length > 0) {
+    score += 15;
+  }
+
   if (
     (Array.isArray(formData.experience) && formData.experience.length > 0) ||
     (Array.isArray(formData.projects) && formData.projects.length > 0)
   ) {
     score += 15;
   }
+
   if (formData.summary?.trim()) score += 15;
+
   return Math.min(100, score);
 }
 
 function formatLastEdited(isoString) {
   if (!isoString) return "Just now";
+
   const date = new Date(isoString);
+
   if (Number.isNaN(date.getTime())) return "Recently";
+
   return date.toLocaleDateString("en-IN", {
     day: "numeric",
     month: "short",
@@ -36,9 +68,11 @@ function formatLastEdited(isoString) {
 
 export default function LocalResumeDraftsSection({ showCompleted = true }) {
   const router = useRouter();
+
   const hasHydrated = useResumeStore(s => s._hasHydrated);
   const resumes = useResumeStore(s => s.resumes);
   const activeResumeId = useResumeStore(s => s.activeResumeId);
+
   const createResume = useResumeStore(s => s.createResume);
   const renameResume = useResumeStore(s => s.renameResume);
   const deleteResume = useResumeStore(s => s.deleteResume);
@@ -50,10 +84,18 @@ export default function LocalResumeDraftsSection({ showCompleted = true }) {
     const sorted = [...(resumes || [])].sort(
       (a, b) => new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime()
     );
-    const draftList = sorted.filter(r => r.status !== "completed");
-    const completedList = sorted.filter(r => r.status === "completed");
-    const active = draftList.find(r => r.id === activeResumeId) || draftList[0] || null;
-    return { drafts: draftList, completed: completedList, lastSession: active };
+
+    const draftList = sorted.filter(resume => resume.status !== "completed");
+
+    const completedList = sorted.filter(resume => resume.status === "completed");
+
+    const active = draftList.find(resume => resume.id === activeResumeId) || draftList[0] || null;
+
+    return {
+      drafts: draftList,
+      completed: completedList,
+      lastSession: active,
+    };
   }, [resumes, activeResumeId]);
 
   const handleCreateNew = () => {
@@ -70,7 +112,7 @@ export default function LocalResumeDraftsSection({ showCompleted = true }) {
   };
 
   const saveRename = id => {
-    renameResume(id, titleInput);
+    renameResume(id, titleInput.trim() || "Untitled Resume");
     setEditingId(null);
   };
 
@@ -79,29 +121,51 @@ export default function LocalResumeDraftsSection({ showCompleted = true }) {
   const visibleResumes = showCompleted ? [...drafts, ...completed] : drafts;
 
   return (
-    <section className="space-y-6">
-      {/* Resume Where You Left Off banner */}
+    <section className="min-w-0 space-y-8">
+      {/* Continue editing feature */}
       {lastSession && (
-        <div className="border border-[#344B38] bg-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="min-w-0">
-            <div className="font-mono text-[10px] tracking-widest uppercase text-[#456B4A]">
-              Resume Where You Left Off
+        <div className="relative overflow-hidden border border-[#DCD9D0] bg-[#F5F3EC]">
+          <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+            <div className="min-w-0">
+              <div className="mb-4 flex items-center gap-3">
+                <span className="font-mono text-[10px] tracking-[0.16em] text-[#777970]">
+                  PICK UP WHERE YOU LEFT OFF
+                </span>
+                <span className="h-px w-8 bg-[#DCD9D0]" />
+                <span className="font-mono text-[10px] text-[#A09E95]">RECENT</span>
+              </div>
+
+              <h3 className="max-w-2xl truncate font-display text-2xl font-medium leading-tight tracking-[-0.03em] text-[#24231F] sm:text-3xl">
+                {lastSession.title || "Untitled Resume"}
+              </h3>
+
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10px] tracking-wide text-[#777970]">
+                <span>
+                  TEMPLATE:{" "}
+                  <span className="text-[#24231F]">
+                    {lastSession.selectedTemplate || "InfographicLite"}
+                  </span>
+                </span>
+
+                <span className="text-[#A09E95]">/</span>
+
+                <span>{calculateResumeCompletion(lastSession.formData)}% COMPLETE</span>
+
+                <span className="text-[#A09E95]">/</span>
+
+                <span>EDITED {formatLastEdited(lastSession.updatedAt)}</span>
+              </div>
+
+              <div className="mt-5 h-px max-w-md bg-[#DCD9D0]">
+                <div
+                  className="h-px bg-[#24231F] transition-all duration-300"
+                  style={{
+                    width: `${calculateResumeCompletion(lastSession.formData)}%`,
+                  }}
+                />
+              </div>
             </div>
-            <h3 className="font-display text-lg font-medium text-[#1C261E] truncate mt-1">
-              {lastSession.title || "Untitled Resume"}
-            </h3>
-            <p className="text-xs text-[#5A665B] mt-1">
-              Template:{" "}
-              <span className="font-medium">
-                {lastSession.selectedTemplate || "InfographicLite"}
-              </span>
-              {" · "}
-              {calculateResumeCompletion(lastSession.formData)}% complete
-              {" · "}
-              Last edited {formatLastEdited(lastSession.updatedAt)}
-            </p>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
+
             <button
               type="button"
               onClick={() =>
@@ -111,164 +175,243 @@ export default function LocalResumeDraftsSection({ showCompleted = true }) {
                     : "/dashboard/builder"
                 )
               }
-              className="inline-flex items-center gap-2 bg-[#344B38] hover:bg-[#27392A] text-white px-5 py-2.5 text-sm font-medium transition-colors cursor-pointer"
+              className="inline-flex h-11 shrink-0 items-center justify-center gap-3 bg-[#24231F] px-5 font-mono text-[10px] tracking-[0.12em] text-[#FFFEF9] transition-colors hover:bg-[#3B3933] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24231F]"
             >
-              Continue Editing
-              <ArrowRight className="w-4 h-4" />
+              CONTINUE EDITING
+              <ArrowRight className="h-4 w-4" />
             </button>
           </div>
+
+          <div className="absolute right-0 top-0 hidden h-full w-1 bg-[#DCD9D0] sm:block" />
         </div>
       )}
 
-      {/* Section Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <h3 className="font-mono text-[10px] tracking-widest uppercase text-[#5A665B] whitespace-nowrap">
-            Resume Drafts ({drafts.length})
-          </h3>
-          {showCompleted && completed.length > 0 && (
-            <span className="font-mono text-[10px] tracking-widest uppercase text-[#356344]">
-              · My Resumes ({completed.length})
+      {/* Section heading */}
+      <div className="flex flex-wrap items-end justify-between gap-5 border-b border-[#DCD9D0] pb-5">
+        <div>
+          <div className="mb-3 flex items-center gap-3">
+            <span className="font-mono text-[10px] tracking-[0.16em] text-[#777970]">
+              YOUR WORKSPACE
             </span>
-          )}
+            <span className="h-px w-8 bg-[#DCD9D0]" />
+          </div>
+
+          <h3 className="font-display text-2xl font-medium tracking-[-0.03em] text-[#24231F] sm:text-3xl">
+            Your resumes
+          </h3>
+
+          <p className="mt-2 text-sm leading-6 text-[#777970]">
+            Pick up a draft or revisit a finished document.
+          </p>
         </div>
 
         <button
           type="button"
           onClick={handleCreateNew}
-          className="inline-flex items-center gap-1.5 border border-[#344B38] bg-white hover:bg-[#E8EFE5] text-[#344B38] px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer"
+          className="inline-flex h-10 items-center gap-2 border border-[#24231F] bg-[#24231F] px-4 font-mono text-[10px] tracking-widest text-[#FFFEF9] transition-colors hover:bg-[#3B3933] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24231F]"
         >
-          <Plus className="w-3.5 h-3.5" />
-          Create New Resume
+          <Plus className="h-4 w-4" />
+          NEW RESUME
         </button>
       </div>
 
+      {/* Resume counts */}
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <span className="font-mono text-[10px] tracking-[0.12em] text-[#24231F]">
+          DRAFTS <span className="ml-1 text-[#777970]">{drafts.length}</span>
+        </span>
+
+        {showCompleted && (
+          <>
+            <span className="h-3 w-px bg-[#DCD9D0]" />
+
+            <span className="font-mono text-[10px] tracking-[0.12em] text-[#777970]">
+              COMPLETED <span className="ml-1 text-[#24231F]">{completed.length}</span>
+            </span>
+          </>
+        )}
+      </div>
+
+      {/* Empty state */}
       {visibleResumes.length === 0 ? (
-        <div className="border border-dashed border-[#DDE2D9] bg-white p-6 text-center">
-          <FileText className="w-6 h-6 mx-auto text-[#8A9388] mb-2" />
-          <p className="text-sm font-medium text-[#1C261E]">No saved resume drafts yet</p>
-          <p className="text-xs text-[#5A665B] mt-1">
-            Click &ldquo;Create New Resume&rdquo; to start a draft with automatic local saving.
+        <div className="border border-dashed border-[#DCD9D0] bg-[#FFFEF9] px-6 py-16 text-center">
+          <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center border border-[#DCD9D0] text-[#777970]">
+            <FileText className="h-5 w-5 stroke-[1.3]" />
+          </div>
+
+          <p className="font-display text-xl font-medium text-[#24231F]">
+            A blank page, full of possibility.
           </p>
+
+          <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-[#777970]">
+            Your saved resume drafts will appear here. Start a new document to begin building your
+            next application.
+          </p>
+
+          <button
+            type="button"
+            onClick={handleCreateNew}
+            className="mt-6 inline-flex h-10 items-center gap-2 border border-[#DCD9D0] px-4 font-mono text-[10px] tracking-widest text-[#24231F] transition-colors hover:bg-[#F5F3EC]"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            CREATE YOUR FIRST RESUME
+          </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {visibleResumes.map(resume => {
+        <div className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-0 md:grid-cols-2">
+          {visibleResumes.map((resume, index) => {
             const completion = calculateResumeCompletion(resume.formData);
+
             const isCompleted = resume.status === "completed";
             const isRenaming = editingId === resume.id;
 
             return (
-              <div
+              <article
                 key={resume.id}
-                className="border border-[#DDE2D9] bg-white p-5 flex flex-col justify-between gap-4 transition-colors hover:border-[#B8C2B4]"
+                className="group flex min-w-0 flex-col justify-between border-b border-[#DCD9D0] py-6 first:pt-0 md:nth-[2n]:pl-4 md:nth-[2n+1]:pr-4 md:nth-[2n]:border-l md:nth-[2n]:border-[#DCD9D0]"
               >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    {isRenaming ? (
-                      <div className="flex items-center gap-1.5 flex-1">
-                        <input
-                          type="text"
-                          value={titleInput}
-                          onChange={e => setTitleInput(e.target.value)}
-                          onKeyDown={e => {
-                            if (e.key === "Enter") saveRename(resume.id);
-                            if (e.key === "Escape") setEditingId(null);
-                          }}
-                          className="flex-1 border border-[#344B38] px-2 py-1 text-sm text-[#1C261E] focus:outline-none"
-                          autoFocus
-                        />
-                        <button
-                          type="button"
-                          onClick={() => saveRename(resume.id)}
-                          aria-label="Save title"
-                          className="p-1 text-[#356344] hover:bg-[#E8EFE5]"
-                        >
-                          <Check className="w-4 h-4" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setEditingId(null)}
-                          aria-label="Cancel rename"
-                          className="p-1 text-[#5A665B] hover:bg-[#F1F5EF]"
-                        >
-                          <X className="w-4 h-4" />
-                        </button>
-                      </div>
-                    ) : (
-                      <div className="flex items-center gap-1.5 min-w-0">
-                        <h4 className="font-display text-base font-medium text-[#1C261E] truncate">
-                          {resume.title || "Untitled Resume"}
-                        </h4>
-                        <button
-                          type="button"
-                          onClick={() => startRename(resume)}
-                          aria-label="Rename resume"
-                          className="p-1 text-[#8A9388] hover:text-[#1C261E] shrink-0"
-                        >
-                          <Pencil className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    )}
+                <div className="min-w-0">
+                  {/* Card top metadata */}
+                  <div className="mb-5 flex items-center justify-between gap-3">
+                    <span className="font-mono text-[10px] tracking-[0.12em] text-[#A09E95]">
+                      RESUME {String(index + 1).padStart(2, "0")}
+                    </span>
 
                     <span
-                      className={`shrink-0 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider border ${
-                        isCompleted
-                          ? "bg-[#EAF3E8] border-[#B8D0B8] text-[#356344]"
-                          : "bg-[#F8F7F3] border-[#DDE2D9] text-[#5A665B]"
+                      className={`inline-flex items-center gap-2 font-mono text-[9px] tracking-widest ${
+                        isCompleted ? "text-[#24231F]" : "text-[#777970]"
                       }`}
                     >
-                      {isCompleted ? "Completed" : "Draft"}
+                      <span
+                        className={`h-1.5 w-1.5 ${isCompleted ? "bg-[#24231F]" : "bg-[#A09E95]"}`}
+                      />
+                      {isCompleted ? "COMPLETED" : "DRAFT"}
                     </span>
                   </div>
 
-                  <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#5A665B]">
-                    <span>{resume.selectedTemplate || "InfographicLite"}</span>
-                    <span>·</span>
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="w-3 h-3" />
+                  {/* Title / rename */}
+                  {isRenaming ? (
+                    <div className="flex min-w-0 items-center gap-2">
+                      <input
+                        type="text"
+                        value={titleInput}
+                        onChange={event => setTitleInput(event.target.value)}
+                        onKeyDown={event => {
+                          if (event.key === "Enter") {
+                            saveRename(resume.id);
+                          }
+
+                          if (event.key === "Escape") {
+                            setEditingId(null);
+                          }
+                        }}
+                        className="h-10 min-w-0 flex-1 border-b border-[#24231F] bg-transparent px-1 font-display text-lg text-[#24231F] outline-none"
+                        autoFocus
+                      />
+
+                      <button
+                        type="button"
+                        onClick={() => saveRename(resume.id)}
+                        aria-label="Save title"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center text-[#24231F] hover:bg-[#F5F3EC]"
+                      >
+                        <Check className="h-4 w-4" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setEditingId(null)}
+                        aria-label="Cancel rename"
+                        className="flex h-8 w-8 shrink-0 items-center justify-center text-[#777970] hover:bg-[#F5F3EC]"
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex min-w-0 items-start gap-2">
+                      <h4 className="min-w-0 flex-1 truncate font-display text-xl font-medium leading-tight tracking-[-0.02em] text-[#24231F]">
+                        {resume.title || "Untitled Resume"}
+                      </h4>
+
+                      <button
+                        type="button"
+                        onClick={() => startRename(resume)}
+                        aria-label="Rename resume"
+                        className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center text-[#A09E95] transition-colors hover:text-[#24231F]"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Resume details */}
+                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10px] tracking-wide text-[#777970]">
+                    <span className="truncate">{resume.selectedTemplate || "InfographicLite"}</span>
+
+                    <span className="text-[#DCD9D0]">/</span>
+
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="h-3 w-3" />
                       {formatLastEdited(resume.updatedAt)}
                     </span>
                   </div>
 
-                  {/* Completion bar */}
-                  <div className="mt-3">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-[#5A665B] mb-1">
-                      <span>COMPLETION</span>
-                      <span>{completion}%</span>
+                  {/* Completion */}
+                  <div className="mt-6">
+                    <div className="mb-2 flex items-center justify-between">
+                      <span className="font-mono text-[9px] tracking-[0.14em] text-[#777970]">
+                        COMPLETION
+                      </span>
+
+                      <span className="font-mono text-[10px] tabular-nums text-[#24231F]">
+                        {completion}%
+                      </span>
                     </div>
-                    <div className="h-1.5 w-full bg-[#E7EBE4] overflow-hidden">
+
+                    <div className="h-0.75 w-full bg-[#EAE8E0]">
                       <div
-                        className="h-full bg-[#456B4A] transition-all duration-300"
+                        className="h-full bg-[#24231F] transition-all duration-300"
                         style={{ width: `${completion}%` }}
                       />
                     </div>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#EDF0EA]">
+                {/* Card actions */}
+                <div className="mt-6 flex items-center justify-between gap-3">
                   <button
                     type="button"
                     onClick={() => handleContinueEditing(resume.id)}
-                    className="inline-flex items-center gap-1.5 bg-[#344B38] hover:bg-[#27392A] text-white px-3.5 py-2 text-xs font-medium transition-colors cursor-pointer"
+                    className="inline-flex h-10 items-center gap-2 bg-[#24231F] px-4 font-mono text-[10px] tracking-widest text-[#FFFEF9] transition-colors hover:bg-[#3B3933] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#24231F]"
                   >
-                    <Edit3 className="w-3.5 h-3.5" />
-                    Continue Editing
+                    {isCompleted ? "EDIT RESUME" : "CONTINUE"}
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => deleteResume(resume.id)}
                     aria-label={`Delete ${resume.title || "resume"}`}
-                    className="inline-flex items-center gap-1 text-xs text-[#6B7280] hover:text-red-600 px-2.5 py-2 transition-colors cursor-pointer"
+                    className="inline-flex h-10 items-center gap-2 px-2 font-mono text-[9px] tracking-widest text-[#A09E95] transition-colors hover:text-[#24231F]"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    Delete
+                    <Trash2 className="h-3.5 w-3.5" />
+                    DELETE
                   </button>
                 </div>
-              </div>
+              </article>
             );
           })}
+        </div>
+      )}
+
+      {/* Closing note */}
+      {visibleResumes.length > 0 && (
+        <div className="flex items-center gap-3 border-t border-[#DCD9D0] pt-5">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#777970]" />
+
+          <p className="font-mono text-[9px] leading-5 tracking-wider text-[#A09E95]">
+            YOUR PROGRESS IS SAVED LOCALLY AS YOU WORK
+          </p>
         </div>
       )}
     </section>

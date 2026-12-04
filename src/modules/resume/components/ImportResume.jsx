@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { ArrowLeft, CheckCircle2, FileText, Loader2, Upload, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2, FileText, Loader2, Upload, X } from "lucide-react";
 
 export default function ResumeImport({ onBack, onImportComplete }) {
   const inputRef = useRef(null);
@@ -25,14 +25,18 @@ export default function ResumeImport({ onBack, onImportComplete }) {
     ];
 
     if (!allowedTypes.includes(selectedFile.type)) {
+      setFile(null);
       setError("Please choose a PDF or DOCX resume.");
+      event.target.value = "";
       return;
     }
 
     const maxSize = 10 * 1024 * 1024;
 
     if (selectedFile.size > maxSize) {
+      setFile(null);
       setError("Your resume must be smaller than 10 MB.");
+      event.target.value = "";
       return;
     }
 
@@ -51,7 +55,6 @@ export default function ResumeImport({ onBack, onImportComplete }) {
 
     try {
       const formData = new FormData();
-
       formData.append("file", file);
 
       const response = await fetch("/api/resume/import", {
@@ -66,7 +69,6 @@ export default function ResumeImport({ onBack, onImportComplete }) {
       }
 
       setSuccess(true);
-      console.log(data.resume);
       onImportComplete(data.resume);
     } catch (err) {
       setError(
@@ -88,65 +90,138 @@ export default function ResumeImport({ onBack, onImportComplete }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8F7F3]">
-      <div className="mx-auto max-w-2xl px-6 py-12 sm:py-16">
-        {/* Back */}
+    <main
+      className="nextcv-sans min-h-screen"
+      style={{
+        backgroundColor: "#FFFEF9",
+        color: "#24231F",
+      }}
+    >
+      <div className="mx-auto max-w-3xl px-5 py-8 sm:px-8 sm:py-12">
+        {/* Back navigation */}
         <button
           type="button"
           onClick={onBack}
-          className="mb-10 inline-flex items-center text-sm font-medium text-[#5B625C] transition hover:text-[#17201C]"
+          className="group mb-10 inline-flex items-center gap-2 text-sm transition-colors hover:text-[#24231F]"
+          style={{ color: "#777970" }}
         >
-          <ArrowLeft size={15} className="mr-1.5" />
-          Back
+          <ArrowLeft
+            size={15}
+            strokeWidth={1.5}
+            className="transition-transform group-hover:-translate-x-0.5"
+          />
+          Back to start
         </button>
 
-        {/* Header */}
-        <div className="mb-8">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#344B38]">
-            Import Resume
+        {/* Editorial heading */}
+        <header className="mb-9 border-b pb-8" style={{ borderColor: "#DCD9D0" }}>
+          <p
+            className="mb-4 text-[10px] font-medium uppercase tracking-[0.18em]"
+            style={{ color: "#777970" }}
+          >
+            Resume builder / Import
           </p>
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#17201C]">
-            Bring your resume to NextCV
+
+          <h1
+            className="max-w-2xl font-serif text-4xl font-normal tracking-[-0.035em] sm:text-5xl"
+            style={{ color: "#24231F" }}
+          >
+            Bring your resume
+            <br className="hidden sm:block" /> to NextCV.
           </h1>
-          <p className="mt-3 text-sm leading-7 text-[#5B625C]">
-            Upload your existing resume and we&apos;ll organize your information into the NextCV
-            builder automatically.
+
+          <p
+            className="mt-5 max-w-xl text-sm leading-7 sm:text-[15px]"
+            style={{ color: "#62645D" }}
+          >
+            Upload your existing resume. We&apos;ll organize your information into the builder so
+            you can review, refine, and make it your own.
           </p>
-        </div>
+        </header>
 
-        {/* Upload box */}
-        <div className="border border-[#E3E3DD] bg-white">
-          {!file ? (
-            <button
-              type="button"
-              onClick={() => inputRef.current?.click()}
-              className="flex min-h-56 w-full flex-col items-center justify-center border border-dashed border-[#CFCFC8] bg-[#F8F7F3] px-6 text-center transition hover:border-[#344B38]"
+        {/* Upload section */}
+        <section>
+          <div className="mb-4 flex items-center justify-between">
+            <p
+              className="text-[10px] font-medium uppercase tracking-[0.15em]"
+              style={{ color: "#777970" }}
             >
-              <div className="flex h-12 w-12 items-center justify-center border border-[#E3E3DD] bg-white">
-                <Upload size={22} strokeWidth={1.7} className="text-[#344B38]" />
-              </div>
+              Your document
+            </p>
 
-              <h2 className="mt-5 text-base font-semibold text-[#17201C]">Upload your resume</h2>
+            <p className="text-xs" style={{ color: "#777970" }}>
+              PDF or DOCX · Up to 10 MB
+            </p>
+          </div>
 
-              <p className="mt-1.5 text-sm text-[#646A64]">PDF or DOCX · Max 10 MB</p>
+          <div
+            className="border"
+            style={{
+              borderColor: "#DCD9D0",
+              backgroundColor: "#FFFEF9",
+            }}
+          >
+            {!file ? (
+              <button
+                type="button"
+                onClick={() => inputRef.current?.click()}
+                className="group flex min-h-64 w-full flex-col items-center justify-center border border-dashed px-6 py-10 text-center transition-colors hover:bg-[#F5F3EC]"
+                style={{ borderColor: "#DCD9D0" }}
+              >
+                <div
+                  className="flex h-12 w-12 items-center justify-center"
+                  style={{
+                    backgroundColor: "#F5F3EC",
+                    color: "#24231F",
+                  }}
+                >
+                  <Upload size={21} strokeWidth={1.4} />
+                </div>
 
-              <span className="mt-6 inline-flex items-center bg-[#344B38] px-5 py-2.5 text-sm font-semibold text-white">
-                Choose file
-              </span>
-            </button>
-          ) : (
-            <div className="p-6">
-              {/* Selected file */}
-              <div className="border border-[#E3E3DD] bg-[#F8F7F3] p-4">
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#E3E3DD] bg-white">
-                      <FileText size={18} className="text-[#344B38]" />
+                <h2 className="mt-6 font-serif text-2xl font-normal" style={{ color: "#24231F" }}>
+                  Select your resume
+                </h2>
+
+                <p className="mt-2 text-sm leading-6" style={{ color: "#62645D" }}>
+                  Choose a file from your computer to get started.
+                </p>
+
+                <span
+                  className="mt-6 inline-flex items-center gap-2 border px-5 py-3 text-sm font-medium transition-colors group-hover:border-[#24231F]"
+                  style={{
+                    borderColor: "#DCD9D0",
+                    color: "#24231F",
+                    backgroundColor: "#FFFEF9",
+                  }}
+                >
+                  Choose file
+                  <ArrowRight size={15} strokeWidth={1.5} />
+                </span>
+              </button>
+            ) : (
+              <div className="p-5 sm:p-7">
+                {/* Selected file */}
+                <div
+                  className="flex items-center justify-between gap-4 border-b pb-5"
+                  style={{ borderColor: "#EAE8E0" }}
+                >
+                  <div className="flex min-w-0 items-center gap-4">
+                    <div
+                      className="flex h-11 w-11 shrink-0 items-center justify-center"
+                      style={{
+                        backgroundColor: "#F5F3EC",
+                        color: "#24231F",
+                      }}
+                    >
+                      <FileText size={20} strokeWidth={1.4} />
                     </div>
 
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-[#17201C]">{file.name}</p>
-                      <p className="mt-0.5 text-xs text-[#646A64]">
+                      <p className="truncate text-sm font-medium" style={{ color: "#24231F" }}>
+                        {file.name}
+                      </p>
+
+                      <p className="mt-1 text-xs" style={{ color: "#777970" }}>
                         {(file.size / 1024 / 1024).toFixed(2)} MB
                       </p>
                     </div>
@@ -156,108 +231,155 @@ export default function ResumeImport({ onBack, onImportComplete }) {
                     <button
                       type="button"
                       onClick={removeFile}
-                      className="shrink-0 text-[#646A64] transition hover:text-[#17201C]"
+                      className="shrink-0 p-2 transition-colors hover:text-[#24231F]"
+                      style={{ color: "#777970" }}
                       aria-label="Remove resume"
                     >
-                      <X size={17} />
+                      <X size={17} strokeWidth={1.5} />
                     </button>
                   )}
                 </div>
+
+                {/* Ready state */}
+                {!isParsing && !success && (
+                  <div className="py-5">
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2
+                        size={17}
+                        strokeWidth={1.5}
+                        className="mt-0.5 shrink-0"
+                        style={{ color: "#62645D" }}
+                      />
+
+                      <div>
+                        <p className="text-sm font-medium" style={{ color: "#24231F" }}>
+                          Ready to import
+                        </p>
+
+                        <p className="mt-1 text-sm leading-6" style={{ color: "#62645D" }}>
+                          NextCV will extract your resume details and place them into the relevant
+                          sections. You can edit everything afterward.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Parsing state */}
+                {isParsing && (
+                  <div className="py-5">
+                    <div className="flex items-start gap-3">
+                      <Loader2
+                        size={17}
+                        strokeWidth={1.5}
+                        className="mt-0.5 shrink-0 animate-spin"
+                        style={{ color: "#62645D" }}
+                      />
+
+                      <div>
+                        <p className="text-sm font-medium" style={{ color: "#24231F" }}>
+                          Reading your resume
+                        </p>
+
+                        <p className="mt-1 text-sm leading-6" style={{ color: "#62645D" }}>
+                          Organizing your information for the NextCV builder. This may take a
+                          moment.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Success state */}
+                {success && (
+                  <div className="py-5">
+                    <div className="flex items-start gap-3">
+                      <CheckCircle2
+                        size={17}
+                        strokeWidth={1.5}
+                        className="mt-0.5 shrink-0"
+                        style={{ color: "#24231F" }}
+                      />
+
+                      <div>
+                        <p className="text-sm font-medium" style={{ color: "#24231F" }}>
+                          Import complete
+                        </p>
+
+                        <p className="mt-1 text-sm leading-6" style={{ color: "#62645D" }}>
+                          Your information has been added to the builder. You can review and edit it
+                          before finishing your resume.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* Continue action */}
+                {!success && (
+                  <button
+                    type="button"
+                    disabled={isParsing}
+                    onClick={handleImport}
+                    className="inline-flex min-h-12 w-full items-center justify-center gap-2 px-6 text-sm font-medium transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
+                    style={{
+                      backgroundColor: "#24231F",
+                      color: "#FFFEF9",
+                    }}
+                  >
+                    {isParsing ? (
+                      <>
+                        <Loader2 size={16} className="animate-spin" />
+                        Reading resume...
+                      </>
+                    ) : (
+                      <>
+                        Continue with this resume
+                        <ArrowRight size={16} strokeWidth={1.5} />
+                      </>
+                    )}
+                  </button>
+                )}
               </div>
+            )}
+          </div>
 
-              {/* Ready state */}
-              {!isParsing && !success && (
-                <div className="mt-4 border border-[#E3E3DD] bg-[#F8F7F3] p-4">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-[#344B38]" />
-                    <div>
-                      <p className="text-sm font-semibold text-[#17201C]">Ready to import</p>
-                      <p className="mt-1 text-sm leading-6 text-[#646A64]">
-                        NextCV will read your resume and organize your details into the right
-                        sections. You can review and edit everything afterward.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
+          {/* File input */}
+          <input
+            ref={inputRef}
+            type="file"
+            accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            onChange={handleFileChange}
+            className="hidden"
+          />
 
-              {/* Parsing */}
-              {isParsing && (
-                <div className="mt-4 border border-[#E3E3DD] bg-[#F8F7F3] p-4">
-                  <div className="flex items-center gap-3">
-                    <Loader2 size={17} className="shrink-0 animate-spin text-[#344B38]" />
-                    <div>
-                      <p className="text-sm font-semibold text-[#17201C]">Reading your resume...</p>
-                      <p className="mt-0.5 text-xs text-[#646A64]">
-                        Organizing your information for the NextCV builder.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Success */}
-              {success && (
-                <div className="mt-4 border border-[#D8E5DC] bg-[#F3F8F4] p-4">
-                  <div className="flex items-start gap-3">
-                    <CheckCircle2 size={17} className="mt-0.5 shrink-0 text-green-700" />
-                    <div>
-                      <p className="text-sm font-semibold text-[#17201C]">Import successful</p>
-                      <p className="mt-1 text-sm leading-6 text-[#646A64]">
-                        Your information has been added to the NextCV builder. Review and edit it
-                        before finishing.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Continue button */}
-              {!success && (
-                <button
-                  type="button"
-                  disabled={isParsing}
-                  onClick={handleImport}
-                  className="mt-4 inline-flex min-h-11 w-full items-center justify-center bg-[#344B38] px-6 text-sm font-semibold text-white transition hover:bg-[#2D4181] disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {isParsing ? (
-                    <>
-                      <Loader2 size={16} className="mr-2 animate-spin" />
-                      Reading resume...
-                    </>
-                  ) : (
-                    <>
-                      Continue with this resume
-                      <span className="ml-2">→</span>
-                    </>
-                  )}
-                </button>
-              )}
+          {/* Error message */}
+          {error && (
+            <div
+              role="alert"
+              className="mt-4 border px-4 py-3 text-sm leading-6"
+              style={{
+                borderColor: "#D8BDB5",
+                backgroundColor: "#FBF5F2",
+                color: "#8B4538",
+              }}
+            >
+              {error}
             </div>
           )}
-        </div>
+        </section>
 
-        <input
-          ref={inputRef}
-          type="file"
-          accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-          onChange={handleFileChange}
-          className="hidden"
-        />
-
-        {/* Error */}
-        {error && (
-          <div className="mt-4 border border-red-200 bg-red-50 px-4 py-3 text-sm leading-6 text-red-700">
-            {error}
-          </div>
-        )}
-
-        {/* Footer */}
-        <p className="mt-6 text-center text-xs leading-5 text-[#8A8F89]">
-          Your original file won&apos;t be changed. You&apos;ll be able to edit all imported
-          information before downloading your final resume.
-        </p>
+        {/* Footer note */}
+        <footer className="mt-8 border-t pt-5" style={{ borderColor: "#EAE8E0" }}>
+          <p
+            className="mx-auto max-w-xl text-center text-xs leading-6"
+            style={{ color: "#777970" }}
+          >
+            Your original file won&apos;t be changed. Imported information can be reviewed and
+            edited before you download your finished resume.
+          </p>
+        </footer>
       </div>
-    </div>
+    </main>
   );
 }

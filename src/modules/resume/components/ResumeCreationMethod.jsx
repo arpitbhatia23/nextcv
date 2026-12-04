@@ -5,7 +5,9 @@ import { ArrowRight, FileText, Upload } from "lucide-react";
 import { useState } from "react";
 import useResumeStore from "@/store/useResumeStore";
 import dynamic from "next/dynamic";
+
 const ImportResume = dynamic(() => import("./ImportResume"));
+
 export default function ResumeStartPage() {
   const router = useRouter();
   const [showImport, setShowImport] = useState(false);
@@ -13,21 +15,24 @@ export default function ResumeStartPage() {
   const createResume = useResumeStore(state => state.createResume);
 
   const handleCreate = () => {
-    const store = useResumeStore.getState();
+    createResume("Untitled Resume", {
+      currentStep: "template-selection",
+    });
 
-    createResume("Untitled Resume", { currentStep: "template-selection" });
     router.push("/dashboard/builder/template-selection");
   };
 
   if (showImport) {
     return (
-      <div className="min-h-screen bg-[#F8F7F3]">
+      <main className="min-h-screen" style={{ backgroundColor: "#FFFEF9" }}>
         <ImportResume
           onBack={() => setShowImport(false)}
           onImportComplete={resume => {
             if (resume?.data) {
               const title = resume.data?.name ? `${resume.data.name}'s Resume` : "Imported Resume";
+
               const store = useResumeStore.getState();
+
               if (typeof store.createResume === "function") {
                 store.createResume(title, {
                   formData: resume.data,
@@ -37,104 +42,176 @@ export default function ResumeStartPage() {
                 store.updateForm(resume.data);
               }
             }
+
             router.push("/dashboard/builder/review");
           }}
         />
-      </div>
+      </main>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#F8F7F3] text-[#17201C]">
-      <div className="mx-auto flex min-h-screen max-w-5xl flex-col justify-start px-6 py-6">
-        {/* Header */}
-        <header className="mx-auto w-full max-w-xl text-center">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#344B38]">
-            Resume Builder
+    <main
+      className="nextcv-sans min-h-screen"
+      style={{
+        backgroundColor: "#FFFEF9",
+        color: "#24231F",
+      }}
+    >
+      <div className="mx-auto flex min-h-screen max-w-6xl flex-col px-5 py-8 sm:px-8 sm:py-12">
+        {/* Editorial header */}
+        <header
+          className="mx-auto w-full max-w-2xl border-b pb-8 text-center"
+          style={{ borderColor: "#DCD9D0" }}
+        >
+          <p
+            className="mb-4 text-[10px] font-medium uppercase tracking-[0.18em]"
+            style={{ color: "#777970" }}
+          >
+            Resume builder / Getting started
           </p>
 
-          <h1 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">
-            How would you like to start?
+          <h1
+            className="font-serif text-4xl font-normal tracking-[-0.035em] sm:text-5xl"
+            style={{ color: "#24231F" }}
+          >
+            How would you like
+            <br className="hidden sm:block" /> to begin?
           </h1>
 
-          <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-[#5B625C]">
-            Create a new resume from scratch or bring your existing resume to NextCV.
+          <p
+            className="mx-auto mt-5 max-w-lg text-sm leading-7 sm:text-[15px]"
+            style={{ color: "#62645D" }}
+          >
+            Start with a blank page or bring your existing resume. Either way, you can review and
+            refine every detail.
           </p>
         </header>
 
-        {/* Options Grid */}
-        <section className="mx-auto mt-10 grid w-full max-w-3xl gap-4 sm:grid-cols-2">
+        {/* Start options */}
+        <section className="mx-auto mt-10 grid w-full max-w-4xl grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
           {/* Create from scratch */}
           <button
             type="button"
             onClick={handleCreate}
-            className="group flex flex-col border border-[#E3E3DD] bg-white p-7 text-left transition duration-200 hover:border-[#344B38]"
+            className="group flex flex-col border-t pt-6 text-left transition-colors duration-200 hover:border-[#24231F]"
+            style={{ borderColor: "#DCD9D0" }}
           >
-            {/* Icon + Badge row */}
             <div className="flex items-start justify-between">
-              <div className="flex h-10 w-10 items-center justify-center border border-[#E3E3DD] bg-[#F8F7F3]">
-                <FileText size={19} strokeWidth={1.7} className="text-[#344B38]" />
+              <div
+                className="flex h-11 w-11 items-center justify-center"
+                style={{
+                  backgroundColor: "#F5F3EC",
+                  color: "#24231F",
+                }}
+              >
+                <FileText size={20} strokeWidth={1.4} />
               </div>
-              <span className="text-xs font-medium text-[#8A8F89]">New</span>
+
+              <span
+                className="text-[10px] uppercase tracking-[0.14em]"
+                style={{ color: "#777970" }}
+              >
+                Option 01
+              </span>
             </div>
 
-            {/* Title + Desc */}
             <div className="mt-7">
-              <h2 className="text-base font-semibold tracking-tight">Create from scratch</h2>
-              <p className="mt-2 text-sm leading-6 text-[#646A64]">
-                Start blank and build each section step by step in the NextCV builder.
+              <h2
+                className="font-serif text-2xl font-normal tracking-[-0.02em] sm:text-3xl"
+                style={{ color: "#24231F" }}
+              >
+                Start fresh
+              </h2>
+
+              <p className="mt-3 max-w-sm text-sm leading-7" style={{ color: "#62645D" }}>
+                Build your resume from the beginning. Add your experience, education, skills, and
+                projects one section at a time.
               </p>
             </div>
 
-            {/* CTA */}
-            <div className="mt-8 flex items-center text-sm font-semibold text-[#344B38]">
-              Start building
+            <div
+              className="mt-8 flex items-center gap-2 border-t pt-4 text-sm font-medium"
+              style={{
+                borderColor: "#EAE8E0",
+                color: "#24231F",
+              }}
+            >
+              Create a new resume
               <ArrowRight
-                size={15}
-                className="ml-1.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                size={16}
+                strokeWidth={1.5}
+                className="transition-transform duration-200 group-hover:translate-x-1"
               />
             </div>
           </button>
 
-          {/* Import existing */}
+          {/* Import existing resume */}
           <button
             type="button"
             onClick={() => setShowImport(true)}
-            className="group flex flex-col border border-[#344B38] bg-white p-7 text-left transition duration-200 hover:bg-[#F5F6FB]"
+            className="group flex flex-col border-t pt-6 text-left transition-colors duration-200 hover:border-[#24231F]"
+            style={{ borderColor: "#DCD9D0" }}
           >
-            {/* Icon + Badge row */}
             <div className="flex items-start justify-between">
-              <div className="flex h-10 w-10 items-center justify-center bg-[#344B38]">
-                <Upload size={19} strokeWidth={1.7} className="text-white" />
+              <div
+                className="flex h-11 w-11 items-center justify-center"
+                style={{
+                  backgroundColor: "#F5F3EC",
+                  color: "#24231F",
+                }}
+              >
+                <Upload size={20} strokeWidth={1.4} />
               </div>
-              <span className="text-xs font-semibold text-[#344B38]">Recommended</span>
+
+              <span
+                className="text-[10px] uppercase tracking-[0.14em]"
+                style={{ color: "#777970" }}
+              >
+                Option 02
+              </span>
             </div>
 
-            {/* Title + Desc */}
             <div className="mt-7">
-              <h2 className="text-base font-semibold tracking-tight">Import existing resume</h2>
-              <p className="mt-2 text-sm leading-6 text-[#646A64]">
-                Upload your resume and NextCV will automatically fill your information into the
-                builder.
+              <h2
+                className="font-serif text-2xl font-normal tracking-[-0.02em] sm:text-3xl"
+                style={{ color: "#24231F" }}
+              >
+                Bring your resume
+              </h2>
+
+              <p className="mt-3 max-w-sm text-sm leading-7" style={{ color: "#62645D" }}>
+                Upload your existing resume and let NextCV transfer your information into the
+                builder for you to review and edit.
               </p>
             </div>
 
-            {/* CTA */}
-            <div className="mt-8 flex items-center text-sm font-semibold text-[#344B38]">
-              Import resume
+            <div
+              className="mt-8 flex items-center gap-2 border-t pt-4 text-sm font-medium"
+              style={{
+                borderColor: "#EAE8E0",
+                color: "#24231F",
+              }}
+            >
+              Import an existing resume
               <ArrowRight
-                size={15}
-                className="ml-1.5 transition-transform duration-200 group-hover:translate-x-0.5"
+                size={16}
+                strokeWidth={1.5}
+                className="transition-transform duration-200 group-hover:translate-x-1"
               />
             </div>
           </button>
         </section>
 
         {/* Footer note */}
-        <p className="mx-auto mt-8 max-w-md text-center text-xs leading-5 text-[#8A8F89]">
-          Already have a resume? Import it to save time — you can review and edit every section
-          before finishing.
-        </p>
+        <footer className="mx-auto mt-auto w-full max-w-2xl pt-12">
+          <div className="border-t pt-5 text-center" style={{ borderColor: "#EAE8E0" }}>
+            <p className="text-xs leading-6" style={{ color: "#777970" }}>
+              Already have a resume? Import it to save time. You can review and edit every section
+              before completing your document.
+            </p>
+          </div>
+        </footer>
       </div>
     </main>
   );

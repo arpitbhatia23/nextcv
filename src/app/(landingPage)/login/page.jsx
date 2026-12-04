@@ -41,10 +41,10 @@ export default function LoginPage() {
     return (
       <div
         data-login-shell
-        className="mt-16 flex min-h-[calc(100svh-4rem)] items-center justify-center bg-[#F8F7F3]"
+        className="mt-16 flex min-h-[calc(100svh-4rem)] items-center justify-center bg-[#FFFEF9]"
       >
         <div
-          className="h-8 w-8 animate-spin rounded-full border-2 border-[#DDE2D9] border-t-[#344B38]"
+          className="h-8 w-8 animate-spin rounded-full border-2 border-[#EAE8E0] border-t-[#24231F]"
           role="status"
           aria-label="Loading account"
         />
@@ -55,19 +55,28 @@ export default function LoginPage() {
   return (
     <div
       data-login-shell
-      className="mt-16 flex min-h-[calc(100svh-4rem)] flex-col bg-[#F8F7F3] text-[#1C261E]"
+      className="mt-16 flex min-h-[calc(100svh-4rem)] flex-col bg-[#FFFEF9] text-[#24231F]"
     >
       <div className="grid flex-1 lg:grid-cols-[0.92fr_1.08fr]">
-        <section className="relative hidden min-h-0 overflow-hidden bg-[#243427] px-10 py-9 text-white lg:flex lg:flex-col lg:justify-between xl:px-16 xl:py-11">
-          <div className="absolute inset-0 bg-[linear-gradient(145deg,transparent_0%,transparent_55%,#8EA38D_55.2%,transparent_55.5%),linear-gradient(35deg,transparent_0%,transparent_75%,#8EA38D_75.2%,transparent_75.5%)] opacity-15" />
-          <div className="absolute -bottom-44 -left-28 h-120 w-120 rounded-full border border-[#A9BCA5]/20" />
-          <div className="absolute -bottom-28 -left-8 h-88 w-88 rounded-full border border-[#A9BCA5]/15" />
-          <div className="absolute right-0 top-0 h-56 w-56 bg-[#456B4A]/20 blur-3xl" />
+        {/* Editorial introduction */}
+        <section className="relative hidden min-h-0 overflow-hidden bg-[#F5F3EC] px-10 py-9 text-[#24231F] lg:flex lg:flex-col lg:justify-between xl:px-16 xl:py-11">
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-36 -left-24 h-96 w-96 rounded-full border border-[#DCD9D0]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -bottom-24 -left-8 h-64 w-64 rounded-full border border-[#E3E0D7]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute right-0 top-0 h-64 w-64 bg-[radial-gradient(circle,#EAE8E0_0%,transparent_70%)]"
+          />
 
           <div className="relative z-10 flex items-center justify-between gap-5">
             <Link href="/" aria-label="NextCV home" className="inline-flex shrink-0 items-center">
               <Image
-                src="/logos/nextcvlogolight.png"
+                src="/logos/nextcvlogo.png"
                 alt="NextCV"
                 width={360}
                 height={130}
@@ -76,7 +85,8 @@ export default function LoginPage() {
                 className="h-16 w-52 object-contain object-left xl:h-18 xl:w-60"
               />
             </Link>
-            <span className="hidden border-l border-[#71866F] pl-4 font-mono text-[9px] uppercase leading-5 tracking-[0.16em] text-[#B8C9B4] xl:block">
+
+            <span className="hidden border-l border-[#DCD9D0] pl-4 font-mono text-[9px] uppercase leading-5 tracking-[0.16em] text-[#777970] xl:block">
               Career tools
               <br />
               for your next move
@@ -84,79 +94,90 @@ export default function LoginPage() {
           </div>
 
           <div className="relative z-10 -mt-12 max-w-xl xl:-mt-20">
-            <p className="mb-5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#B8C9B4]">
-              <span className="h-px w-8 bg-[#8EA38D]" />
+            <p className="mb-5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#777970]">
+              <span className="h-px w-8 bg-[#A7A69D]" />
               Your next chapter starts here
             </p>
-            <h1 className="font-display text-5xl font-medium leading-[1.06] xl:text-6xl">
+
+            <h1 className="font-display text-5xl font-medium leading-[1.06] tracking-[-0.03em] xl:text-6xl">
               Make your
               <br />
               experience count.
             </h1>
-            <p className="mt-6 max-w-md text-sm leading-7 text-[#D5DDD3] xl:text-base">
+
+            <p className="mt-6 max-w-md text-sm leading-7 text-[#62645D] xl:text-base">
               Turn the work you’ve done into a clear, confident story for what comes next.
             </p>
-            <div className="mt-8 flex items-center gap-3 text-xs text-[#D5DDD3]">
-              <span className="flex h-7 w-7 items-center justify-center border border-[#71866F] text-[#B8C9B4]">
+
+            <div className="mt-8 flex items-center gap-3 text-xs text-[#62645D]">
+              <span className="flex h-7 w-7 items-center justify-center border border-[#DCD9D0] font-mono text-[10px] text-[#24231F]">
                 01
               </span>
               <span>Shape your story. Make your next move.</span>
             </div>
           </div>
 
+          {/* Resume preview */}
           <div
             aria-hidden="true"
-            className="absolute bottom-12 right-8 z-10 hidden w-[34%] max-w-64 rotate-[4deg] border border-[#DDE2D9]/70 bg-[#F8F7F3] p-4 text-[#243427] shadow-[0_24px_70px_rgba(0,0,0,0.28)] xl:block"
+            className="absolute bottom-12 right-8 z-10 hidden w-[34%] max-w-64 rotate-[4deg] border border-[#DCD9D0] bg-[#FFFEF9] p-4 text-[#24231F] xl:block"
           >
-            <div className="border-b border-[#DDE2D9] pb-3">
-              <div className="h-2 w-24 bg-[#344B38]" />
-              <div className="mt-2 h-1 w-32 bg-[#C9D2C7]" />
+            <div className="border-b border-[#EAE8E0] pb-3">
+              <div className="h-2 w-24 bg-[#24231F]" />
+              <div className="mt-2 h-1 w-32 bg-[#DCD9D0]" />
             </div>
+
             <div className="space-y-3 py-4">
               <div>
-                <div className="mb-2 h-1 w-12 bg-[#456B4A]" />
+                <div className="mb-2 h-1 w-12 bg-[#777970]" />
                 <div className="space-y-1.5">
-                  <div className="h-1 w-full bg-[#DDE2D9]" />
-                  <div className="h-1 w-5/6 bg-[#DDE2D9]" />
+                  <div className="h-1 w-full bg-[#EAE8E0]" />
+                  <div className="h-1 w-5/6 bg-[#EAE8E0]" />
                 </div>
               </div>
+
               <div>
-                <div className="mb-2 h-1 w-16 bg-[#456B4A]" />
+                <div className="mb-2 h-1 w-16 bg-[#777970]" />
                 <div className="space-y-1.5">
-                  <div className="h-1 w-full bg-[#DDE2D9]" />
-                  <div className="h-1 w-4/5 bg-[#DDE2D9]" />
-                  <div className="h-1 w-11/12 bg-[#DDE2D9]" />
+                  <div className="h-1 w-full bg-[#EAE8E0]" />
+                  <div className="h-1 w-4/5 bg-[#EAE8E0]" />
+                  <div className="h-1 w-11/12 bg-[#EAE8E0]" />
                 </div>
               </div>
+
               <div>
-                <div className="mb-2 h-1 w-10 bg-[#456B4A]" />
+                <div className="mb-2 h-1 w-10 bg-[#777970]" />
                 <div className="flex gap-1.5">
-                  <span className="h-4 w-12 bg-[#E8EFE5]" />
-                  <span className="h-4 w-10 bg-[#E8EFE5]" />
-                  <span className="h-4 w-14 bg-[#E8EFE5]" />
+                  <span className="h-4 w-12 bg-[#F5F3EC]" />
+                  <span className="h-4 w-10 bg-[#F5F3EC]" />
+                  <span className="h-4 w-14 bg-[#F5F3EC]" />
                 </div>
               </div>
             </div>
-            <span className="absolute -left-5 bottom-8 border border-[#71866F] bg-[#344B38] px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-wider text-white">
+
+            <span className="absolute -left-5 bottom-8 border border-[#DCD9D0] bg-[#24231F] px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-wider text-[#FFFEF9]">
               Ready for what’s next
             </span>
           </div>
 
-          <p className="relative z-10 font-mono text-[9px] uppercase tracking-wider text-[#AEBBAA]">
+          <p className="relative z-10 font-mono text-[9px] uppercase tracking-wider text-[#777970]">
             © {new Date().getFullYear()} NextCV
           </p>
         </section>
 
+        {/* Sign-in */}
         <section className="flex min-w-0 flex-col justify-center px-6 py-10 sm:px-12 lg:px-16 xl:px-24">
           <div className="mx-auto w-full max-w-105">
             <div className="mb-9">
-              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#456B4A]">
+              <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#777970]">
                 Welcome to NextCV
               </p>
-              <h2 className="font-display text-4xl font-medium leading-tight text-[#1C261E]">
+
+              <h2 className="font-display text-4xl font-medium leading-tight tracking-[-0.03em] text-[#24231F]">
                 Welcome back
               </h2>
-              <p className="mt-3 text-[15px] leading-7 text-[#5A665B]">
+
+              <p className="mt-3 text-[15px] leading-7 text-[#62645D]">
                 Sign in to access your account and continue building your professional resume.
               </p>
             </div>
@@ -165,11 +186,11 @@ export default function LoginPage() {
               type="button"
               onClick={handleGoogleLogin}
               disabled={loading}
-              className="flex min-h-14 w-full items-center justify-center gap-3 border border-[#DDE2D9] bg-white px-5 py-4 text-sm font-semibold text-[#263427] transition-colors hover:border-[#BFCDBB] hover:bg-[#F1F5EF] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex min-h-14 w-full items-center justify-center gap-3 border border-[#DCD9D0] bg-[#FFFEF9] px-5 py-4 text-sm font-semibold text-[#24231F] transition-colors hover:border-[#A7A69D] hover:bg-[#F5F3EC] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? (
                 <>
-                  <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#DDE2D9] border-t-[#344B38]" />
+                  <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#EAE8E0] border-t-[#24231F]" />
                   Signing you in...
                 </>
               ) : (
@@ -204,35 +225,35 @@ export default function LoginPage() {
             )}
 
             <div className="my-8 flex items-center gap-4">
-              <div className="h-px flex-1 bg-[#DDE2D9]" />
-              <span className="font-mono text-[10px] uppercase tracking-wider text-[#7A857A]">
+              <div className="h-px flex-1 bg-[#EAE8E0]" />
+              <span className="font-mono text-[10px] uppercase tracking-wider text-[#777970]">
                 Secure authentication
               </span>
-              <div className="h-px flex-1 bg-[#DDE2D9]" />
+              <div className="h-px flex-1 bg-[#EAE8E0]" />
             </div>
 
-            <p className="text-center text-sm leading-6 text-[#5A665B]">
+            <p className="text-center text-sm leading-6 text-[#62645D]">
               By continuing, you agree to our{" "}
               <Link
                 href="/terms"
-                className="font-semibold text-[#344B38] underline-offset-4 hover:underline"
+                className="font-semibold text-[#24231F] underline underline-offset-4 decoration-[#DCD9D0] transition-colors hover:decoration-[#24231F]"
               >
                 Terms of Service
               </Link>{" "}
               and{" "}
               <Link
                 href="/privacy-policy"
-                className="font-semibold text-[#344B38] underline-offset-4 hover:underline"
+                className="font-semibold text-[#24231F] underline underline-offset-4 decoration-[#DCD9D0] transition-colors hover:decoration-[#24231F]"
               >
                 Privacy Policy
               </Link>
               .
             </p>
 
-            <div className="mt-10 border-t border-[#DDE2D9] pt-6 text-center">
+            <div className="mt-10 border-t border-[#EAE8E0] pt-6 text-center">
               <Link
                 href="/"
-                className="text-sm text-[#5A665B] transition-colors hover:text-[#344B38]"
+                className="text-sm text-[#62645D] transition-colors hover:text-[#24231F]"
               >
                 Back to homepage
               </Link>
@@ -240,15 +261,17 @@ export default function LoginPage() {
           </div>
         </section>
       </div>
-      <footer className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-[#DDE2D9] px-5 py-3 text-[11px] text-[#5A665B] sm:justify-between sm:px-8 lg:px-12">
-        <a href="mailto:help@nextcv.in" className="transition-colors hover:text-[#344B38]">
+
+      <footer className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-[#EAE8E0] px-5 py-3 text-[11px] text-[#777970] sm:justify-between sm:px-8 lg:px-12">
+        <a href="mailto:help@nextcv.in" className="transition-colors hover:text-[#24231F]">
           Need help? Contact support
         </a>
+
         <div className="flex items-center gap-4">
-          <Link href="/privacy-policy" className="transition-colors hover:text-[#344B38]">
+          <Link href="/privacy-policy" className="transition-colors hover:text-[#24231F]">
             Privacy
           </Link>
-          <Link href="/terms" className="transition-colors hover:text-[#344B38]">
+          <Link href="/terms" className="transition-colors hover:text-[#24231F]">
             Terms
           </Link>
         </div>

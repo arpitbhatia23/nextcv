@@ -23,7 +23,6 @@ export const useDraft = ({
       if (res.data.success) {
         toast.success("Draft saved successfully");
         setDraftId(res.data.data);
-        clearDraft();
 
         setIsFeedbackOpen(true);
       } else {

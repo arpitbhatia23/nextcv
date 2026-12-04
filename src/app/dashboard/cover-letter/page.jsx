@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
@@ -24,7 +25,9 @@ import { useCoupon } from "@/modules/payment/hooks/useCoupon";
 import { useDraft } from "@/modules/cover-letter/Hook/useDraft";
 import { usePayment } from "@/modules/cover-letter/Hook/usePayment";
 import RedirectToPayment from "@/modules/payment/components/redirectToPayment";
+
 const ORIGINAL_AMOUNT = 79;
+
 const FontImports = () => (
   <style>{`
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap');
@@ -32,6 +35,32 @@ const FontImports = () => (
     .nextcv-sans { font-family: 'Inter', system-ui, sans-serif; }
   `}</style>
 );
+
+const SectionLabel = ({ children }) => (
+  <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#8A877D]">{children}</p>
+);
+
+const FieldLabel = ({ children, aside }) => (
+  <div className="mb-2 flex items-center justify-between gap-3">
+    <span className="text-xs font-medium text-[#3B3A34]">{children}</span>
+    {aside && <span className="text-[10px] text-[#969389]">{aside}</span>}
+  </div>
+);
+
+const EditorialButton = ({ active, children, ...props }) => (
+  <button
+    type="button"
+    {...props}
+    className={`border px-3 py-2 text-xs transition-colors ${
+      active
+        ? "border-[#24231F] bg-[#24231F] text-[#FFFEF9]"
+        : "border-[#E3E0D8] bg-transparent text-[#62645D] hover:border-[#BEBBB1] hover:text-[#24231F]"
+    } ${props.className || ""}`}
+  >
+    {children}
+  </button>
+);
+
 export default function CoverLetterBuilderPage() {
   const [selectedResume, setSelectedResume] = useState(null);
   const [resumeSource, setResumeSource] = useState("saved");
@@ -53,14 +82,18 @@ export default function CoverLetterBuilderPage() {
   const [discount, setDiscount] = useState(null);
   const [isSubmit, setIsSubmit] = useState(false);
   const [draftId, setDraftId] = useState(null);
+
   const resume = useMemo(
     () => resumes.find(item => item?.resumedata?._id === selectedResume),
     [resumes, selectedResume]
   );
+
   const activeResume = resumeSource === "saved" ? resume?.resumedata : uploadedResume;
+
   const isCompanyMissing = !company.trim();
   const isResumeMissing = !activeResume;
   const canGenerate = !isResumeMissing && !isCompanyMissing && !isGenerating;
+
   const { handleCoupon, removeCoupon } = useCoupon({
     setIsSubmit,
     originalAmount: ORIGINAL_AMOUNT,
@@ -69,17 +102,21 @@ export default function CoverLetterBuilderPage() {
     setApplied,
     setDiscount,
   });
+
   useEffect(() => {
     let cancelled = false;
+
     const fetchResumes = async () => {
       setResumesLoading(true);
+
       try {
         const response = await axios.get("/api/resume/getAllResume");
         const paidResumes = response?.data?.data?.paid;
+
         if (!cancelled) {
           const list = Array.isArray(paidResumes) ? paidResumes : [];
+
           setResumes(list);
-          // Prefer a resume already saved in NextCV; no upload is required by default.
           setSelectedResume(
             current => current || list.find(item => item?.resumedata?._id)?.resumedata?._id || null
           );
@@ -87,6 +124,7 @@ export default function CoverLetterBuilderPage() {
         }
       } catch (error) {
         console.error("Failed to load resumes:", error);
+
         if (!cancelled) {
           setResumes([]);
           toast.error("Unable to load your resumes. Please try again.");
@@ -95,11 +133,14 @@ export default function CoverLetterBuilderPage() {
         if (!cancelled) setResumesLoading(false);
       }
     };
+
     void fetchResumes();
+
     return () => {
       cancelled = true;
     };
   }, []);
+
   const coverletterData = useMemo(
     () => ({
       jobRole: activeResume?.jobRole,
@@ -114,34 +155,49 @@ export default function CoverLetterBuilderPage() {
     }),
     [activeResume, company, jobDescription, length, tone]
   );
+
   const Generate_coverLetter = async () => {
     if (isGenerating) return;
+
     if (isResumeMissing) {
       toast.error("Select a resume before generating your cover letter.");
       return;
     }
+
     if (isCompanyMissing) {
       toast.error("Company name is required.");
       return;
     }
+
     setIsGenerating(true);
+
     try {
       const response = await axios.post("/api/cover-letter/gen", {
         data: coverletterData,
       });
+
       const responseData = response?.data?.data;
-      if (!responseData) throw new Error("The API returned no cover-letter data.");
+
+      if (!responseData) {
+        throw new Error("The API returned no cover-letter data.");
+      }
+
       const generatedData =
         typeof responseData === "string" ? JSON.parse(responseData) : responseData;
+
       const letterData = {
         ...generatedData,
         productType: "cover-letter",
       };
+
       setCoverLetter(letterData);
+
       const { pdfGenerator } = await import("@/shared/lib/pdfGenerator");
+
       const generator = new pdfGenerator(generatedData, "classic", {
         type: "cover-letter",
       });
+
       const generatedPdfUrl = await generator.createPdf();
       setPdfurl(generatedPdfUrl);
     } catch (error) {
@@ -151,37 +207,47 @@ export default function CoverLetterBuilderPage() {
       setIsGenerating(false);
     }
   };
+
   const { handelPayment, isPaymentSubmit, isRedirecting } = usePayment({
     couponCode,
     coverLetter,
     draftId,
   });
+
   const { handleSaveDraft, isdraftSubmit } = useDraft({
     data: coverLetter,
     setDraftId,
   });
+
   const uploadResume = async () => {
     if (!uploadedFile) return;
+
     if (uploadedFile.size > 5 * 1024 * 1024) {
       toast.error("File size exceeds the 5 MB limit.");
       setUploadedFile(null);
       return;
     }
+
     setUploading(true);
+
     try {
       const formData = new FormData();
       formData.append("file", uploadedFile);
+
       const response = await axios.post("/api/resume/import", formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
-      console.log(response?.data);
+
       const parsedResume = response?.data?.resume?.data ?? response?.data?.resume.data;
+
       if (!parsedResume) {
         throw new Error("The import API did not return a parsed resume.");
       }
+
       setUploadedResume(parsedResume);
       setResumeSource("uploaded");
       setSelectedResume(null);
+
       toast.success("Resume uploaded and parsed.");
     } catch (error) {
       console.error("Failed to upload resume:", error);
@@ -191,124 +257,169 @@ export default function CoverLetterBuilderPage() {
       setUploadedFile(null);
     }
   };
+
   const toneOptions = ["Professional", "Confident", "Friendly"];
   const lengthOptions = ["Short", "Medium", "Detailed"];
+
   return (
     <>
-      <div className="nextcv-sans min-h-screen bg-[#F8F7F3] text-[#17201C]">
+      <div className="nextcv-sans min-h-screen bg-[#FFFEF9] text-[#24231F]">
         <FontImports />
+
         <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
+          {/* Page heading */}
           <header className="mb-8">
-            <div className="flex flex-col gap-5 border-b border-[#E3E2DC] pb-7 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-5 border-b border-[#EAE8E0] pb-7 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#465B9E]">
-                  <span className="h-1.5 w-1.5 bg-[#465B9E]" /> NextCV AI Tools
-                </div>
-                <h1 className="nextcv-serif text-4xl font-medium tracking-[-0.025em] sm:text-5xl">
-                  Write a cover letter<span className="text-[#465B9E]">.</span>
+                <SectionLabel>NextCV / Career tools</SectionLabel>
+
+                <h1 className="nextcv-serif mt-3 text-4xl font-medium tracking-[-0.035em] sm:text-5xl">
+                  Write a cover letter
+                  <span className="text-[#A5A196]">.</span>
                 </h1>
-                <p className="mt-3 max-w-2xl text-sm leading-6 text-[#66706B] sm:text-[15px]">
-                  Create a tailored cover letter from your resume and the job you are applying for.
+
+                <p className="mt-3 max-w-2xl text-sm leading-6 text-[#777970] sm:text-[15px]">
+                  Create a thoughtful, tailored letter using your resume and the role you are
+                  applying for.
                 </p>
               </div>
+
               <Link
                 href="my-cover-letter"
-                className="inline-flex h-11 items-center gap-2  border border-[#E3E2DC] bg-white px-4 text-sm font-medium transition hover:bg-[#FBFAF7]"
+                className="inline-flex h-10 items-center gap-2 border-b border-[#C9C6BC] text-sm text-[#62645D] transition hover:border-[#24231F] hover:text-[#24231F]"
               >
-                My letters <ArrowRight size={15} />
+                My letters <ArrowRight size={14} />
               </Link>
             </div>
           </header>
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
-            <section className="overflow-hidden  border border-[#E3E2DC] bg-white shadow-[0_8px_30px_rgba(23,32,28,0.035)] lg:col-span-3">
-              <div className="border-b border-[#E7E5DF] px-5 py-4">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5B625C]">
-                  Step 01
+          {/* Three-column editorial workflow */}
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-7">
+            {/* Step 01: Resume */}
+            <section className="lg:col-span-3">
+              <div className="mb-4 border-b border-[#EAE8E0] pb-3">
+                <SectionLabel>01 / Your background</SectionLabel>
+                <h2 className="nextcv-serif mt-2 text-2xl font-medium tracking-tight">
+                  Choose a resume
+                </h2>
+                <p className="mt-2 text-xs leading-5 text-[#777970]">
+                  Start with the experience you want to highlight.
                 </p>
-                <h2 className="mt-1 text-sm font-semibold">Choose your resume</h2>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <Button
-                    variant="outline"
-                    onClick={() => setResumeSource("saved")}
-                    className={`h-10 flex-1  ${resumeSource === "saved" ? "border-[#465B9E] bg-[#F1F3F9] text-[#344B93]" : "border-[#E3E2DC] bg-white"}`}
-                  >
-                    My Resumes
-                  </Button>
-                  <Button
-                    variant="outline"
-                    onClick={() => setResumeSource("uploaded")}
-                    className={`h-10 flex-1  ${resumeSource === "uploaded" ? "border-[#465B9E] bg-[#F1F3F9] text-[#344B93]" : "border-[#E3E2DC] bg-white"}`}
-                  >
-                    Upload Resume
-                  </Button>
-                </div>
-                {isResumeMissing && !resumesLoading && (
-                  <p className="mt-3 text-[10px] font-semibold uppercase tracking-wider text-[#9B4D46]">
-                    Resume required
-                  </p>
-                )}
               </div>
 
+              <div className="mb-4 flex border-b border-[#EAE8E0]">
+                <button
+                  type="button"
+                  onClick={() => setResumeSource("saved")}
+                  className={`flex-1 border-b-2 py-3 text-xs transition ${
+                    resumeSource === "saved"
+                      ? "border-[#24231F] font-medium text-[#24231F]"
+                      : "border-transparent text-[#8A877D] hover:text-[#24231F]"
+                  }`}
+                >
+                  My resumes
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setResumeSource("uploaded")}
+                  className={`flex-1 border-b-2 py-3 text-xs transition ${
+                    resumeSource === "uploaded"
+                      ? "border-[#24231F] font-medium text-[#24231F]"
+                      : "border-transparent text-[#8A877D] hover:text-[#24231F]"
+                  }`}
+                >
+                  Upload resume
+                </button>
+              </div>
+
+              {isResumeMissing && !resumesLoading && (
+                <p className="mb-3 text-[10px] uppercase tracking-wider text-[#9B625A]">
+                  Resume required
+                </p>
+              )}
+
               {resumeSource === "saved" ? (
-                <div className="max-h-128 space-y-2 overflow-auto p-3">
+                <div className="max-h-128 overflow-auto">
                   {resumesLoading ? (
-                    Array.from({ length: 3 }).map((_, index) => (
-                      <div
-                        key={index}
-                        className="h-20 animate-pulse  border border-[#E7E5DF] bg-[#FBFAF7]"
-                      />
-                    ))
+                    <div className="divide-y divide-[#EAE8E0]">
+                      {Array.from({ length: 3 }).map((_, index) => (
+                        <div key={index} className="animate-pulse py-5">
+                          <div className="h-3 w-2/3 bg-[#EAE8E0]" />
+                          <div className="mt-3 h-2 w-1/2 bg-[#F1F0EB]" />
+                        </div>
+                      ))}
+                    </div>
                   ) : resumes.length ? (
-                    resumes.map(item => {
-                      const id = item?.resumedata?._id;
-                      const active = Boolean(id && id === selectedResume);
-                      return (
-                        <button
-                          key={id ?? item?.resumedata?.name}
-                          type="button"
-                          onClick={() => id && setSelectedResume(id)}
-                          className={`group w-full  border p-3.5 text-left transition ${active ? "border-[#465B9E] bg-[#F1F3F9]" : "border-[#E7E5DF] hover:border-[#CFCFC8] hover:bg-[#FBFAF7]"}`}
-                        >
-                          <div className="flex items-start gap-3">
-                            <div
-                              className={`flex h-10 w-10 shrink-0 items-center justify-center  ${active ? "bg-[#465B9E] text-white" : "bg-[#F1F0EB] text-[#5B625C]"}`}
-                            >
-                              {active ? <Check size={16} /> : <FileText size={17} />}
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center justify-between gap-2">
-                                <h3 className="truncate text-sm font-semibold">
-                                  {item?.resumedata?.name || "Untitled resume"}
-                                </h3>
-                                <ChevronRight size={14} className="shrink-0 text-[#A0A49F]" />
+                    <div className="divide-y divide-[#EAE8E0]">
+                      {resumes.map(item => {
+                        const id = item?.resumedata?._id;
+                        const active = Boolean(id && id === selectedResume);
+
+                        return (
+                          <button
+                            key={id ?? item?.resumedata?.name}
+                            type="button"
+                            onClick={() => id && setSelectedResume(id)}
+                            className={`group w-full py-4 text-left transition ${
+                              active ? "text-[#24231F]" : "text-[#62645D] hover:text-[#24231F]"
+                            }`}
+                          >
+                            <div className="flex items-start gap-3">
+                              <FileText
+                                size={17}
+                                strokeWidth={1.5}
+                                className={`mt-0.5 shrink-0 ${
+                                  active ? "text-[#24231F]" : "text-[#A5A196]"
+                                }`}
+                              />
+
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center justify-between gap-2">
+                                  <h3 className="truncate text-sm font-medium">
+                                    {item?.resumedata?.name || "Untitled resume"}
+                                  </h3>
+
+                                  {active ? (
+                                    <Check size={14} className="shrink-0 text-[#62645D]" />
+                                  ) : (
+                                    <ChevronRight
+                                      size={14}
+                                      className="shrink-0 text-[#B8B4AA] opacity-0 transition group-hover:opacity-100"
+                                    />
+                                  )}
+                                </div>
+
+                                <p className="mt-1 truncate text-xs text-[#777970]">
+                                  {item?.resumedata?.jobRole || "Professional resume"}
+                                </p>
+
+                                <div className="mt-2 flex items-center gap-1.5 text-[10px] text-[#969389]">
+                                  <Clock3 size={11} />
+                                  {item?.resumedata?.updatedAt
+                                    ? formatDate(item.resumedata.updatedAt)
+                                    : "Saved resume"}
+                                </div>
                               </div>
-                              <p className="mt-1 truncate text-xs text-[#66706B]">
-                                {item?.resumedata?.jobRole || "Professional resume"}
-                              </p>
-                              <div className="mt-2 flex items-center gap-1.5 text-[10px] text-[#8A908B]">
-                                <Clock3 size={11} />
-                                {item?.resumedata?.updatedAt
-                                  ? formatDate(item.resumedata.updatedAt)
-                                  : "Saved resume"}
-                              </div>
                             </div>
-                          </div>
-                        </button>
-                      );
-                    })
+                          </button>
+                        );
+                      })}
+                    </div>
                   ) : (
-                    <div className="border border-dashed border-[#D9D8D1] px-5 py-10 text-center">
-                      <FileText size={24} className="mx-auto mb-3 text-[#A4A8A3]" />
-                      <p className="text-sm font-medium">No paid resumes found</p>
-                      <p className="mt-1 text-xs leading-5 text-[#66706B]">
+                    <div className="py-8">
+                      <FileText size={22} strokeWidth={1.4} className="mb-4 text-[#A5A196]" />
+
+                      <h3 className="nextcv-serif text-xl font-medium">No paid resumes yet</h3>
+
+                      <p className="mt-2 text-xs leading-5 text-[#777970]">
                         Create and unlock a resume first to use it here.
                       </p>
                     </div>
                   )}
                 </div>
               ) : (
-                <div className="space-y-4 p-4">
+                <div className="space-y-4">
                   <input
                     id="cover-letter-resume-upload"
                     type="file"
@@ -317,74 +428,86 @@ export default function CoverLetterBuilderPage() {
                     onChange={event => setUploadedFile(event.target.files?.[0] ?? null)}
                     className="sr-only"
                   />
+
                   <label
                     htmlFor="cover-letter-resume-upload"
-                    className={`group flex cursor-pointer flex-col items-center  border-2 border-dashed px-5 py-8 text-center transition ${uploading ? "cursor-not-allowed border-[#E3E2DC] bg-[#FBFAF7] opacity-70" : "border-[#C9CEE0] bg-[#F8F9FC] hover:border-[#465B9E] hover:bg-[#F1F3F9]"}`}
+                    className={`flex cursor-pointer flex-col items-start border border-dashed px-4 py-6 text-left transition ${
+                      uploading
+                        ? "cursor-not-allowed border-[#EAE8E0] opacity-60"
+                        : "border-[#D1CEC4] hover:border-[#8F8B80] hover:bg-[#F5F3EC]/50"
+                    }`}
                   >
-                    <span className="mb-3 flex h-12 w-12 items-center justify-center  bg-white text-[#465B9E] shadow-sm ring-1 ring-[#E3E2DC]">
-                      <UploadCloud size={23} />
+                    <UploadCloud size={21} strokeWidth={1.5} className="mb-4 text-[#777970]" />
+
+                    <span className="text-sm font-medium">
+                      {uploadedFile ? "Choose another file" : "Select a resume file"}
                     </span>
-                    <span className="text-sm font-semibold text-[#17201C]">
-                      {uploadedFile ? "Choose a different file" : "Upload your resume"}
+
+                    <span className="mt-2 text-xs leading-5 text-[#777970]">
+                      Click to browse your device
                     </span>
-                    <span className="mt-1.5 text-xs leading-5 text-[#66706B]">
-                      Drag-and-drop is not required — click to browse your device
-                    </span>
-                    <span className="mt-3  bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#5B625C] ring-1 ring-[#E3E2DC]">
+
+                    <span className="mt-4 border border-[#EAE8E0] px-2.5 py-1 text-[10px] uppercase tracking-wider text-[#777970]">
                       PDF or DOCX · Up to 5 MB
                     </span>
                   </label>
+
                   {uploadedFile && (
-                    <div className="flex items-center gap-3  border border-[#E3E2DC] bg-white p-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center  bg-[#EEF0F7] text-[#465B9E]">
-                        <FileUp size={18} />
-                      </span>
+                    <div className="flex items-center gap-3 border-b border-[#EAE8E0] py-3">
+                      <FileUp size={17} className="shrink-0 text-[#777970]" />
+
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold">{uploadedFile.name}</p>
-                        <p className="mt-0.5 text-xs text-[#8A908B]">
+                        <p className="truncate text-xs font-medium">{uploadedFile.name}</p>
+                        <p className="mt-1 text-[10px] text-[#969389]">
                           {(uploadedFile.size / 1024 / 1024).toFixed(2)} MB · Ready to import
                         </p>
                       </div>
+
                       <button
                         type="button"
                         aria-label="Remove selected file"
                         disabled={uploading}
                         onClick={() => setUploadedFile(null)}
-                        className=" p-2 text-[#66706B] transition hover:bg-[#F1F0EB] hover:text-[#17201C]"
+                        className="p-1 text-[#8A877D] transition hover:text-[#24231F]"
                       >
-                        <X size={16} />
+                        <X size={15} />
                       </button>
                     </div>
                   )}
+
                   {uploadedFile && (
                     <Button
                       disabled={uploading}
                       onClick={uploadResume}
-                      className="h-11 w-full  bg-[#465B9E] text-white hover:bg-[#344B93]"
+                      className="h-10 w-full rounded-none bg-[#24231F] text-xs font-medium text-[#FFFEF9] hover:bg-[#3A3933]"
                     >
                       {uploading ? (
                         <>
-                          <Loader2 size={16} className="mr-2 animate-spin" /> Importing resume…
+                          <Loader2 size={14} className="mr-2 animate-spin" />
+                          Importing resume…
                         </>
                       ) : (
                         <>
-                          <FileUp size={16} className="mr-2" /> Upload and use this resume
+                          <FileUp size={14} className="mr-2" />
+                          Upload and use resume
                         </>
                       )}
                     </Button>
                   )}
+
                   {uploadedResume && (
-                    <div className=" border border-[#DCE8DC] bg-[#F5F9F4] p-4">
+                    <div className="border-t border-[#EAE8E0] py-4">
                       <div className="flex items-start gap-3">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center  bg-white text-[#42634A]">
-                          <Check size={17} />
-                        </span>
+                        <Check size={16} className="mt-0.5 shrink-0 text-[#62645D]" />
+
                         <div className="min-w-0">
-                          <p className="text-sm font-semibold">Imported resume ready</p>
-                          <p className="mt-1 truncate text-sm text-[#66706B]">
+                          <p className="text-xs font-medium">Imported resume ready</p>
+
+                          <p className="mt-1 truncate text-xs text-[#777970]">
                             {uploadedResume?.name || "Unnamed resume"}
                           </p>
-                          <p className="text-xs text-[#66706B]">
+
+                          <p className="mt-1 text-xs leading-5 text-[#777970]">
                             {uploadedResume?.jobRole ||
                               "Review the extracted details before generating."}
                           </p>
@@ -392,107 +515,121 @@ export default function CoverLetterBuilderPage() {
                       </div>
                     </div>
                   )}
-                  <p className="text-xs leading-5 text-[#8A908B]">
-                    Your uploaded file is parsed to extract resume details. Verify the imported
-                    information before creating your cover letter.
+
+                  <p className="text-xs leading-5 text-[#777970]">
+                    Your file is parsed to extract resume details. Verify the imported information
+                    before creating your letter.
                   </p>
+
                   <button
                     type="button"
                     onClick={() => setResumeSource("saved")}
-                    className="w-full  border border-[#E3E2DC] px-3 py-2.5 text-xs font-semibold text-[#465B9E] transition hover:bg-[#FBFAF7]"
+                    className="border-b border-[#D1CEC4] pb-1 text-xs text-[#62645D] transition hover:border-[#24231F] hover:text-[#24231F]"
                   >
-                    ← Use a resume already in NextCV
+                    ← Use a saved NextCV resume
                   </button>
                 </div>
               )}
             </section>
 
-            <section className=" border border-[#E3E2DC] bg-white p-5 shadow-[0_8px_30px_rgba(23,32,28,0.035)] sm:p-6 lg:col-span-4">
-              <div className="mb-6 flex items-start justify-between gap-4">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5B625C]">
-                    Step 02
-                  </p>
-                  <h2 className="mt-1 text-sm font-semibold">Add job details</h2>
-                </div>
-                <div className="flex h-9 w-9 items-center justify-center  bg-[#EEF0F7] text-[#465B9E]">
-                  <BriefcaseBusiness size={17} />
-                </div>
+            {/* Step 02: Job details */}
+            <section className="lg:col-span-4">
+              <div className="mb-4 border-b border-[#EAE8E0] pb-3">
+                <SectionLabel>02 / The opportunity</SectionLabel>
+
+                <h2 className="nextcv-serif mt-2 text-2xl font-medium tracking-tight">
+                  Add job details
+                </h2>
+
+                <p className="mt-2 text-xs leading-5 text-[#777970]">
+                  Give the letter a clear destination and purpose.
+                </p>
               </div>
+
               <div className="space-y-5">
                 <label className="block">
-                  <span className="mb-2 block text-xs font-semibold">Company name</span>
+                  <FieldLabel>Company name</FieldLabel>
+
                   <input
                     value={company}
                     onChange={event => setCompany(event.target.value)}
                     placeholder="e.g. Google, TCS, Deloitte"
                     disabled={isGenerating}
-                    className={`h-12 w-full  border bg-white px-3.5 text-sm outline-none focus:border-[#465B9E] focus:ring-2 focus:ring-[#465B9E]/10 ${isCompanyMissing ? "border-[#D8C5C2]" : "border-[#E3E2DC]"}`}
+                    className={`h-11 w-full border-b bg-transparent px-0 text-sm outline-none transition placeholder:text-[#B0ADA3] focus:border-[#24231F] ${
+                      isCompanyMissing ? "border-[#D8C5C2]" : "border-[#DCD9D0]"
+                    }`}
                   />
                 </label>
+
                 <label className="block">
-                  <div className="mb-2 flex items-center justify-between">
-                    <span className="text-xs font-semibold">Job description</span>
-                    <span className="text-[10px] text-[#8A908B]">Recommended</span>
-                  </div>
+                  <FieldLabel aside="Recommended">Job description</FieldLabel>
+
                   <textarea
                     value={jobDescription}
                     onChange={event => setJobDescription(event.target.value)}
                     rows={7}
                     placeholder="Paste the job description here. NextCV will tailor your letter around the role…"
                     disabled={isGenerating}
-                    className="w-full resize-y  border border-[#E3E2DC] bg-white px-3.5 py-3 text-sm leading-6 outline-none focus:border-[#465B9E] focus:ring-2 focus:ring-[#465B9E]/10"
+                    className="w-full resize-y border border-[#EAE8E0] bg-transparent px-3 py-3 text-sm leading-6 outline-none transition placeholder:text-[#B0ADA3] focus:border-[#B8B4AA]"
                   />
                 </label>
               </div>
-              <div className="mt-6 space-y-5 border-t border-[#E7E5DF] pt-5">
+
+              <div className="mt-6 space-y-5 border-t border-[#EAE8E0] pt-5">
                 <div>
-                  <h3 className="mb-2.5 text-xs font-semibold">Tone</h3>
+                  <FieldLabel>Tone</FieldLabel>
+
                   <div className="flex flex-wrap gap-2">
                     {toneOptions.map(item => (
-                      <button
-                        type="button"
+                      <EditorialButton
                         key={item}
+                        active={tone === item}
                         onClick={() => setTone(item)}
                         disabled={isGenerating}
-                        className={` border px-3 py-2 text-xs font-medium ${tone === item ? "border-[#465B9E] bg-[#465B9E] text-white" : "border-[#E3E2DC] bg-white text-[#5B625C] hover:border-[#CFCFC8]"}`}
                       >
                         {item}
-                      </button>
+                      </EditorialButton>
                     ))}
                   </div>
                 </div>
+
                 <div>
-                  <h3 className="mb-2.5 text-xs font-semibold">Length</h3>
+                  <FieldLabel>Length</FieldLabel>
+
                   <div className="flex flex-wrap gap-2">
                     {lengthOptions.map(item => (
-                      <button
-                        type="button"
+                      <EditorialButton
                         key={item}
+                        active={length === item}
                         onClick={() => setLength(item)}
                         disabled={isGenerating}
-                        className={` border px-3 py-2 text-xs font-medium ${length === item ? "border-[#465B9E] bg-[#465B9E] text-white" : "border-[#E3E2DC] bg-white text-[#5B625C] hover:border-[#CFCFC8]"}`}
                       >
                         {item}
-                      </button>
+                      </EditorialButton>
                     ))}
                   </div>
                 </div>
               </div>
-              <div className="mt-6  border border-[#E7E5DF] bg-[#FBFAF7] p-3.5">
+
+              <div className="mt-6 border-t border-[#EAE8E0] pt-4">
                 <div className="flex items-start gap-3">
-                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center  bg-[#EEF0F7] text-[#465B9E]">
-                    <WandSparkles size={15} />
-                  </div>
+                  <WandSparkles
+                    size={16}
+                    strokeWidth={1.5}
+                    className="mt-0.5 shrink-0 text-[#777970]"
+                  />
+
                   <div>
-                    <p className="text-xs font-semibold">AI tailoring</p>
-                    <p className="mt-1 text-[11px] leading-5 text-[#66706B]">
-                      Your selected resume, company, tone, length and job description help
-                      personalize the letter.
+                    <p className="text-xs font-medium">AI tailoring</p>
+
+                    <p className="mt-1 text-xs leading-5 text-[#777970]">
+                      Your resume, company, tone, length and job description help shape a more
+                      relevant application letter.
                     </p>
                   </div>
                 </div>
               </div>
+
               <Button
                 onClick={Generate_coverLetter}
                 disabled={!canGenerate}
@@ -503,22 +640,23 @@ export default function CoverLetterBuilderPage() {
                       ? "Enter a company name first"
                       : undefined
                 }
-                className="mt-5 h-12 w-full  bg-[#465B9E] text-sm font-semibold text-white hover:bg-[#344B93] disabled:bg-[#D9DCE7]"
+                className="mt-6 h-11 w-full rounded-none bg-[#24231F] text-sm font-medium text-[#FFFEF9] hover:bg-[#3A3933] disabled:bg-[#D9D6CD]"
               >
                 {isGenerating ? (
                   <>
-                    <Loader2 size={17} className="mr-2 animate-spin" />
+                    <Loader2 size={15} className="mr-2 animate-spin" />
                     Generating…
                   </>
                 ) : (
                   <>
-                    <Sparkles size={17} className="mr-2" />
+                    <Sparkles size={15} className="mr-2" />
                     Generate cover letter
                   </>
                 )}
               </Button>
+
               {(isResumeMissing || isCompanyMissing) && (
-                <p className="mt-2.5 text-center text-[10px] font-medium uppercase tracking-wider text-[#9B4D46]">
+                <p className="mt-3 text-center text-[10px] uppercase tracking-wider text-[#9B625A]">
                   {isResumeMissing && isCompanyMissing
                     ? "Select a resume and enter a company"
                     : isResumeMissing
@@ -528,101 +666,116 @@ export default function CoverLetterBuilderPage() {
               )}
             </section>
 
+            {/* Step 03: Preview and payment */}
             <section className="lg:col-span-5">
-              <div className="mb-3 flex items-center justify-between px-1">
-                <div>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5B625C]">
-                    Step 03
-                  </p>
-                  <h2 className="mt-1 text-sm font-semibold">Preview & finish</h2>
+              <div className="mb-4 border-b border-[#EAE8E0] pb-3">
+                <SectionLabel>03 / The finished letter</SectionLabel>
+
+                <div className="mt-2 flex items-center justify-between gap-3">
+                  <h2 className="nextcv-serif text-2xl font-medium tracking-tight">
+                    Preview & finish
+                  </h2>
+
+                  {pdfurl && (
+                    <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-[#62645D]">
+                      <Check size={12} />
+                      Ready
+                    </span>
+                  )}
                 </div>
-                {pdfurl && (
-                  <span className="inline-flex items-center gap-1.5  bg-[#EAF1E9] px-2.5 py-1 text-[10px] font-semibold text-[#42634A]">
-                    <Check size={11} />
-                    Ready
-                  </span>
-                )}
               </div>
+
               {isGenerating ? (
-                <div className="flex min-h-152 flex-col items-center justify-center  border border-[#E3E2DC] bg-white p-8 text-center">
-                  <div className="relative mb-5 flex h-14 w-14 items-center justify-center  bg-[#EEF0F7] text-[#465B9E]">
-                    <span className="absolute inset-0 animate-ping bg-[#465B9E]/10" />
-                    <Sparkles size={22} className="relative animate-pulse" />
-                  </div>
+                <div className="flex min-h-152 flex-col items-center justify-center border border-[#EAE8E0] bg-[#F5F3EC] px-8 py-12 text-center">
+                  <Loader2
+                    size={22}
+                    strokeWidth={1.4}
+                    className="mb-5 animate-spin text-[#777970]"
+                  />
+
                   <h3 className="nextcv-serif text-2xl font-medium">Crafting your letter</h3>
-                  <p className="mt-2 max-w-xs text-sm leading-6 text-[#66706B]">
+
+                  <p className="mt-2 max-w-xs text-sm leading-6 text-[#777970]">
                     NextCV is tailoring your application to the role. This usually takes a few
                     seconds.
                   </p>
-                  <div className="mt-6 h-1.5 w-40 overflow-hidden bg-[#E7E5DF]">
-                    <div className="h-full w-1/2 animate-pulse bg-[#465B9E]" />
+
+                  <div className="mt-6 h-px w-36 overflow-hidden bg-[#DCD9D0]">
+                    <div className="h-full w-1/2 animate-pulse bg-[#777970]" />
                   </div>
                 </div>
               ) : pdfurl ? (
-                <div className=" border border-[#E3E2DC] bg-white p-3 shadow-[0_8px_30px_rgba(23,32,28,0.035)] sm:p-4">
+                <div className="border border-[#EAE8E0] bg-[#F5F3EC] p-2 sm:p-3">
                   <PDFPreview variant="cover-letter" pdfUrl={pdfurl} />
-                  <div className="mt-4 space-y-3">
+
+                  <div className="mt-4 space-y-3 bg-[#FFFEF9] p-3 sm:p-4">
                     {!applied ? (
                       <div className="flex gap-2">
                         <input
                           value={couponCode}
                           onChange={event => setCouponCode(event.target.value.toUpperCase())}
                           placeholder="Coupon code"
-                          className="h-11 min-w-0 flex-1  border border-[#E3E2DC] px-3.5 text-sm uppercase outline-none focus:border-[#465B9E]"
+                          className="h-10 min-w-0 flex-1 border-b border-[#DCD9D0] bg-transparent px-2 text-sm uppercase outline-none transition placeholder:text-[#B0ADA3] focus:border-[#24231F]"
                         />
+
                         <Button
                           disabled={!couponCode.trim() || isSubmit}
                           onClick={() => handleCoupon(couponCode)}
-                          className="h-11  bg-[#17201C] px-4 text-xs font-semibold text-white"
+                          className="h-10 rounded-none bg-[#24231F] px-4 text-xs font-medium text-[#FFFEF9] hover:bg-[#3A3933]"
                         >
                           {isSubmit ? "Applying…" : "Apply"}
                         </Button>
                       </div>
                     ) : (
-                      <div className="flex items-center justify-between  border border-[#DCE8DC] bg-[#F1F7F1] px-3.5 py-3 text-xs">
-                        <span className="flex items-center gap-2 font-semibold text-[#42634A]">
+                      <div className="flex items-center justify-between border-b border-[#EAE8E0] py-3 text-xs">
+                        <span className="flex items-center gap-2 text-[#62645D]">
                           <Check size={14} />
-                          Coupon applied{discount != null ? ` · ${discount}% off` : ""}
+                          Coupon applied
+                          {discount != null ? ` · ${discount}% off` : ""}
                         </span>
+
                         <button
                           type="button"
-                          className="font-semibold text-[#7D514C] hover:underline"
+                          className="text-[#777970] underline underline-offset-4 transition hover:text-[#24231F]"
                           onClick={removeCoupon}
                         >
                           Remove
                         </button>
                       </div>
                     )}
-                    <div className="grid grid-cols-2 gap-2.5">
+
+                    <div className="grid grid-cols-2 gap-3">
                       <Button
                         variant="outline"
                         onClick={handleSaveDraft}
                         disabled={isdraftSubmit}
-                        className="h-11  border-[#D9D8D1] bg-white text-sm font-semibold"
+                        className="h-10 rounded-none border-[#D1CEC4] bg-transparent text-xs font-medium text-[#24231F] hover:bg-[#F5F3EC]"
                       >
                         {isdraftSubmit ? "Saving…" : "Save draft"}
                       </Button>
+
                       <Button
                         onClick={handelPayment}
                         disabled={isPaymentSubmit || isRedirecting}
-                        className="h-11  bg-[#465B9E] text-sm font-semibold text-white hover:bg-[#344B93]"
+                        className="h-10 rounded-none bg-[#24231F] text-xs font-medium text-[#FFFEF9] hover:bg-[#3A3933]"
                       >
                         {isPaymentSubmit ? "Processing…" : `Pay ₹${amount}`}
                       </Button>
                     </div>
-                    <p className="text-center text-[10px] leading-4 text-[#8A908B]">
+
+                    <p className="text-center text-[10px] text-[#969389]">
                       One-time payment · No subscription
                     </p>
                   </div>
                 </div>
               ) : (
-                <div className="flex min-h-152 items-center justify-center  border border-dashed border-[#D6D5CE] bg-white px-8 text-center">
+                <div className="flex min-h-152 items-center justify-center border border-dashed border-[#DCD9D0] bg-[#F5F3EC] px-8 text-center">
                   <div className="max-w-sm">
-                    <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center  bg-[#F1F0EB] text-[#66706B]">
-                      <FileText size={24} strokeWidth={1.6} />
-                    </div>
+                    <FileText size={26} strokeWidth={1.3} className="mx-auto mb-5 text-[#A5A196]" />
+
                     <h3 className="nextcv-serif text-2xl font-medium">Your preview starts here</h3>
-                    <p className="mt-2 text-sm leading-6 text-[#66706B]">
+
+                    <p className="mt-3 text-sm leading-6 text-[#777970]">
                       Choose a resume, add the company and generate your cover letter to see the
                       finished document here.
                     </p>
@@ -632,12 +785,13 @@ export default function CoverLetterBuilderPage() {
             </section>
           </div>
 
-          <div className="mt-7 flex flex-col gap-2 border-t border-[#E3E2DC] pt-5 text-[11px] text-[#8A908B] sm:flex-row sm:items-center sm:justify-between">
+          <footer className="mt-8 flex flex-col gap-2 border-t border-[#EAE8E0] pt-5 text-[10px] text-[#969389] sm:flex-row sm:items-center sm:justify-between">
             <p>NextCV · AI-powered career tools for job seekers.</p>
             <p>Build once. Apply with confidence.</p>
-          </div>
+          </footer>
         </main>
       </div>
+
       {isRedirecting && <RedirectToPayment />}
     </>
   );

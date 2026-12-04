@@ -1,4 +1,5 @@
 "use client";
+
 import { Separator } from "@/shared/components/ui/separator";
 import { SidebarTrigger } from "@/shared/components/ui/sidebar";
 import { LogOut } from "lucide-react";
@@ -6,29 +7,31 @@ import { signOut, useSession } from "next-auth/react";
 
 export function SiteHeader() {
   const { status } = useSession();
+
   return (
-    <header className="flex h-(--header-height) shrink-0 items-center gap-2 p-4 bg-[#F1F5EF]/95 backdrop-blur-sm border-b border-[#DDE2D9] transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">
+    <header className="flex h-(--header-height) shrink-0 items-center gap-2 border-b border-[#EAE8E0] bg-[#FFFEF9] transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-(--header-height)">
       <div className="flex w-full items-center gap-1 px-4 lg:gap-2 lg:px-6">
-        <SidebarTrigger className="-ml-1 text-[#344B38]" />
+        <SidebarTrigger className="-ml-1 text-[#62645D] hover:bg-[#F5F3EC] hover:text-[#24231F]" />
+
         <Separator
           orientation="vertical"
-          className="mx-2 data-[orientation=vertical]:h-4 bg-[#DDE2D9]"
+          className="mx-2 data-[orientation=vertical]:h-4 bg-[#DCD9D0]"
         />
 
         <div className="flex-1">
-          <span className="text-sm font-medium text-[#344B38]">Dashboard</span>
+          <span className="font-serif text-base text-[#24231F]">Dashboard</span>
         </div>
 
         <button
           className={
-            status == "authenticated"
-              ? "ml-auto flex items-center gap-1.5 rounded-lg border border-[#DDE2D9] bg-white hover:bg-[#E8EFE5] text-[#344B38] hover:text-[#203023] px-3 py-1.5 text-xs font-medium transition-all duration-200 cursor-pointer"
+            status === "authenticated"
+              ? "ml-auto inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium text-[#62645D] transition-colors hover:bg-[#F5F3EC] hover:text-[#24231F] cursor-pointer"
               : "hidden"
           }
-          onClick={signOut}
+          onClick={() => signOut()}
         >
           <span className="font-sans">Log out</span>
-          <LogOut size={16} strokeWidth={1.75} className="text-[#456B4A]" />
+          <LogOut size={15} strokeWidth={1.6} className="text-[#777970]" />
         </button>
       </div>
     </header>

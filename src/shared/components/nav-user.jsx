@@ -24,7 +24,9 @@ export function NavUser({ user }) {
               size="lg"
               tooltip={user?.name || "Guest user"}
               className="
-                h-12 w-full min-w-0 justify-start gap-3 px-2
+                h-12 w-full min-w-0 justify-start gap-3 rounded-md px-2
+                text-[#24231F] transition-colors
+                hover:bg-[#F5F3EC]
                 group-data-[collapsible=icon]:size-10!
                 group-data-[collapsible=icon]:min-w-10!
                 group-data-[collapsible=icon]:p-1!
@@ -33,32 +35,39 @@ export function NavUser({ user }) {
             >
               <Avatar
                 className="
-                size-8 shrink-0 overflow-hidden rounded-full
-                [&>img]:size-full [&>img]:object-cover
-                group-data-[collapsible=icon]:size-8!
-              "
+                  size-8 shrink-0 overflow-hidden rounded-full
+                  [&>img]:size-full [&>img]:object-cover
+                  group-data-[collapsible=icon]:size-8!
+                "
               >
                 <AvatarImage src={user?.image || ""} alt={user?.name || "User"} />
 
-                <AvatarFallback className="bg-[#344B38] text-white text-xs">
+                <AvatarFallback className="bg-[#EAE8E0] text-[#62645D] text-xs font-medium">
                   {initials}
                 </AvatarFallback>
               </Avatar>
 
               <div className="grid min-w-0 flex-1 text-left text-sm group-data-[collapsible=icon]:hidden">
-                <span className="truncate font-medium">{user?.name || "Guest user"}</span>
+                <span className="truncate font-medium text-[#24231F]">
+                  {user?.name || "Guest user"}
+                </span>
 
-                <span className="truncate text-xs text-[#5A665B]">{user?.email || ""}</span>
+                <span className="truncate text-xs text-[#777970]">{user?.email || ""}</span>
               </div>
 
-              <ChevronsUpDown className="ml-auto size-4 shrink-0 group-data-[collapsible=icon]:hidden" />
+              <ChevronsUpDown className="ml-auto size-4 shrink-0 text-[#85867F] group-data-[collapsible=icon]:hidden" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
 
-          <DropdownMenuContent side="right" align="end" className="w-56">
-            <div className="px-2 py-2">
-              <p className="text-sm font-medium">{user?.name || "Guest user"}</p>
-              <p className="text-xs text-muted-foreground truncate">{user?.email || ""}</p>
+          <DropdownMenuContent
+            side="right"
+            align="end"
+            className="w-56 rounded-md border-[#EAE8E0] bg-[#FFFEF9] p-1 text-[#24231F]"
+          >
+            <div className="px-3 py-2">
+              <p className="truncate text-sm font-medium">{user?.name || "Guest user"}</p>
+
+              <p className="truncate text-xs text-[#777970]">{user?.email || ""}</p>
             </div>
           </DropdownMenuContent>
         </DropdownMenu>

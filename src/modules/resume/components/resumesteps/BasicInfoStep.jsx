@@ -11,8 +11,7 @@ import {
 } from "@/shared/components/ui/form";
 import { Input } from "@/shared/components/ui/input";
 import { Textarea } from "@/shared/components/ui/textarea";
-import { Card, CardContent } from "@/shared/components/ui/card";
-import { Linkedin, Github, Globe, ArrowRight, ChevronDown, Plus } from "lucide-react";
+import { Linkedin, Github, Globe, ArrowRight, Plus } from "lucide-react";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@/shared/components/ui/button";
@@ -33,7 +32,6 @@ const schema = z.object({
   email: z.string().email({ message: "Invalid email address" }),
   address: z.string().min(3, { message: "Address is required" }),
   jobRole: z.string().optional(),
-
   linkedin: z.string().optional(),
   github: z.string().optional(),
   portfolio: z.string().optional(),
@@ -41,17 +39,26 @@ const schema = z.object({
 });
 
 const inputClass =
-  " border transition-all h-10 md:h-11 text-xs md:text-sm placeholder:text-xs focus-visible:ring-1 rounded-none! focus-visible:ring-[#465B9E]";
-const inputStyle = { backgroundColor: "#F8F7F3", borderColor: "#E3E2DC", color: "#17201C" };
+  "h-11 rounded-none border-0 border-b transition-colors text-sm placeholder:text-sm placeholder:text-[#AAA79E] focus-visible:ring-0 focus-visible:border-[#24231F]";
+
+const inputStyle = {
+  backgroundColor: "transparent",
+  borderColor: "#DCD9D0",
+  color: "#24231F",
+};
+
+const labelClass = "font-mono text-[10px] tracking-[0.14em] text-[#777970]";
 
 const BasicInfoStep = () => {
   const formData = useResumeStore(s => s.formData);
   const updateForm = useResumeStore(s => s.updateForm);
   const hasHydrated = useResumeStore(s => s._hasHydrated);
   const activeResumeId = useResumeStore(s => s.activeResumeId);
+
   const [openJd, setOpenJd] = useState(false);
-  const [openSocial, setOpenSocail] = useState(false);
+  const [openSocial, setOpenSocial] = useState(false);
   const [isloading, setIsLoading] = useState(false);
+
   const router = useRouter();
 
   useEffect(() => {
@@ -59,6 +66,7 @@ const BasicInfoStep = () => {
       step: "basic_info",
       step_number: 2,
     });
+
     router.prefetch("/dashboard/builder/education");
   }, [router]);
 
@@ -79,7 +87,9 @@ const BasicInfoStep = () => {
 
   useEffect(() => {
     if (!hasHydrated) return;
+
     const current = useResumeStore.getState().formData;
+
     form.reset({
       name: current?.name ?? "",
       phone_no: current?.phone_no ?? "",
@@ -93,166 +103,159 @@ const BasicInfoStep = () => {
     });
   }, [hasHydrated, activeResumeId, form]);
 
-  // Auto-save Basic Info changes to local draft store as user types
+  // Auto-save form changes to the local draft store.
   useEffect(() => {
     if (!hasHydrated) return;
+
     let timer;
+
     const subscription = form.watch(values => {
       clearTimeout(timer);
+
       timer = setTimeout(() => {
         updateForm(values);
       }, 300);
     });
+
     return () => {
       clearTimeout(timer);
       subscription.unsubscribe();
     };
   }, [hasHydrated, form, updateForm]);
 
-  const handlesave = values => {
+  const handleSave = values => {
     setIsLoading(true);
 
     updateForm(values);
+
     posthog.capture("builder_step_complete", {
       step: "basic_info",
       step_number: 2,
     });
+
     router.push("/dashboard/builder/education");
   };
 
   return (
-    <div className="py-4 md:py-8 bg-[#F8F7F3]">
+    <div className="bg-[#FFFEF9] py-6 md:py-12">
       <FontImports />
-      <div className="grid gap-2 md:gap-8 items-start">
-        <div className="space-y-4 md:space-y-6" id="tour-resume-form">
-          <div className="mb-2 pb-4 border-b border-[#E3E2DC]">
-            <div className="font-mono text-[10px] tracking-widest mb-1 text-[#465B9E]">
-              STEP 02 — BASIC DETAILS
-            </div>
-            <h2 className="font-display text-xl md:text-2xl font-medium text-[#17201C]">
-              Basic Details
-            </h2>
-            <p className="text-xs md:text-sm mt-1 text-[#5B625C]">
-              Start with your contact information and target role
-            </p>
+
+      <div className="mx-auto w-full max-w-5xl px-5 sm:px-8 lg:px-12" id="tour-resume-form">
+        {/* Editorial heading */}
+        <div className="mb-8 border-b border-[#EAE8E0] pb-6 md:mb-10 md:pb-8">
+          <div className="mb-3 flex items-center gap-3">
+            <span className="font-mono text-[10px] tracking-[0.16em] text-[#777970]">02</span>
+            <span className="h-px w-8 bg-[#DCD9D0]" />
+            <span className="font-mono text-[10px] tracking-[0.14em] text-[#777970]">
+              YOUR PROFILE
+            </span>
           </div>
 
-          <Card className=" border border-[#E3E2DC] rounded-none shadow-[0_4px_20px_rgba(23,32,28,0.04)] bg-white overflow-hidden">
-            <CardContent className="p-4 md:p-6">
-              <Form {...form}>
-                <form className="space-y-4 md:space-y-5" onSubmit={form.handleSubmit(handlesave)}>
-                  <div className="grid md:grid-cols-2 gap-4 md:gap-5">
-                    <FormField
-                      name="name"
-                      control={form.control}
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel
-                            className="font-mono text-[10px] md:text-xs tracking-widest "
-                            style={{ color: "#6B7280" }}
-                          >
-                            FULL NAME
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="e.g. John Doe"
-                              {...field}
-                              className={inputClass}
-                              style={inputStyle}
-                            />
-                          </FormControl>
-                          <FormMessage className="text-[10px]" style={{ color: "#B3382C" }} />
-                        </FormItem>
-                      )}
-                    />
+          <h2 className="font-display text-3xl font-medium tracking-tight text-[#24231F] md:text-4xl">
+            Basic details
+          </h2>
 
-                    <FormField
-                      name="jobRole"
-                      control={form.control}
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel
-                            className="font-mono text-[10px] md:text-xs tracking-widest"
-                            style={{ color: "#6B7280" }}
-                          >
-                            JOB TITLE
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="e.g. Frontend Developer"
-                              {...field}
-                              className={inputClass}
-                              style={inputStyle}
-                            />
-                          </FormControl>
-                          <FormMessage className="text-[10px]" style={{ color: "#B3382C" }} />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-[#777970] md:text-base">
+            Introduce yourself clearly. These details help employers identify and contact you.
+          </p>
+        </div>
 
-                  <div className="grid md:grid-cols-2 gap-4 md:gap-5">
-                    <FormField
-                      name="email"
-                      control={form.control}
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel
-                            className="font-mono text-[10px] md:text-xs tracking-widest"
-                            style={{ color: "#6B7280" }}
-                          >
-                            EMAIL
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="john@example.com"
-                              type="email"
-                              {...field}
-                              className={inputClass}
-                              style={inputStyle}
-                            />
-                          </FormControl>
-                          <FormMessage className="text-[10px]" style={{ color: "#B3382C" }} />
-                        </FormItem>
-                      )}
-                    />
+        <Form {...form}>
+          <form className="space-y-9 md:space-y-12" onSubmit={form.handleSubmit(handleSave)}>
+            {/* Personal information */}
+            <section>
+              <div className="mb-6 flex items-baseline justify-between border-b border-[#EAE8E0] pb-3">
+                <h3 className="font-display text-lg text-[#24231F]">Personal information</h3>
+                <span className="font-mono text-[9px] tracking-widest text-[#AAA79E]">
+                  REQUIRED
+                </span>
+              </div>
 
-                    <FormField
-                      name="phone_no"
-                      control={form.control}
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel
-                            className="font-mono text-[10px] md:text-xs tracking-widest"
-                            style={{ color: "#6B7280" }}
-                          >
-                            PHONE
-                          </FormLabel>
-                          <FormControl>
-                            <Input
-                              placeholder="+91 98765 43210"
-                              {...field}
-                              className={inputClass}
-                              style={inputStyle}
-                            />
-                          </FormControl>
-                          <FormMessage className="text-[10px]" style={{ color: "#B3382C" }} />
-                        </FormItem>
-                      )}
-                    />
-                  </div>
+              <div className="grid gap-x-12 gap-y-7 md:grid-cols-2 md:gap-y-9">
+                <FormField
+                  name="name"
+                  control={form.control}
+                  render={({ field }) => (
+                    <FormItem className="space-y-2">
+                      <FormLabel className={labelClass}>FULL NAME</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="e.g. John Doe"
+                          {...field}
+                          className={inputClass}
+                          style={inputStyle}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-xs text-[#B3382C]" />
+                    </FormItem>
+                  )}
+                />
 
+                <FormField
+                  name="jobRole"
+                  control={form.control}
+                  render={({ field }) => (
+                    <FormItem className="space-y-2">
+                      <FormLabel className={labelClass}>TARGET JOB TITLE</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="e.g. Frontend Developer"
+                          {...field}
+                          className={inputClass}
+                          style={inputStyle}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-xs text-[#B3382C]" />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  name="email"
+                  control={form.control}
+                  render={({ field }) => (
+                    <FormItem className="space-y-2">
+                      <FormLabel className={labelClass}>EMAIL ADDRESS</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="email"
+                          placeholder="john@example.com"
+                          {...field}
+                          className={inputClass}
+                          style={inputStyle}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-xs text-[#B3382C]" />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  name="phone_no"
+                  control={form.control}
+                  render={({ field }) => (
+                    <FormItem className="space-y-2">
+                      <FormLabel className={labelClass}>PHONE NUMBER</FormLabel>
+                      <FormControl>
+                        <Input
+                          placeholder="+91 98765 43210"
+                          {...field}
+                          className={inputClass}
+                          style={inputStyle}
+                        />
+                      </FormControl>
+                      <FormMessage className="text-xs text-[#B3382C]" />
+                    </FormItem>
+                  )}
+                />
+
+                <div className="md:col-span-2">
                   <FormField
                     name="address"
                     control={form.control}
                     render={({ field }) => (
-                      <FormItem>
-                        <FormLabel
-                          className="font-mono text-[10px] md:text-xs tracking-widest"
-                          style={{ color: "#6B7280" }}
-                        >
-                          ADDRESS
-                        </FormLabel>
+                      <FormItem className="space-y-2">
+                        <FormLabel className={labelClass}>LOCATION</FormLabel>
                         <FormControl>
                           <Input
                             placeholder="City, Country"
@@ -261,178 +264,184 @@ const BasicInfoStep = () => {
                             style={inputStyle}
                           />
                         </FormControl>
-                        <FormMessage className="text-[10px]" style={{ color: "#B3382C" }} />
+                        <FormMessage className="text-xs text-[#B3382C]" />
                       </FormItem>
                     )}
                   />
+                </div>
+              </div>
+            </section>
 
-                  <Collapsible open={openJd} onOpenChange={setOpenJd}>
-                    <CollapsibleTrigger asChild>
-                      <Button
-                        variant="ghost"
-                        className="w-full justify-between px-0 p-4 rounded-none! hover:bg-transparent"
-                        style={{ color: "#1C2333" }}
-                      >
-                        <span className="font-mono text-xs tracking-widest">
-                          OPTIMIZE RESUME FOR A JOB (OPTIONAL)
-                        </span>
-                        <Plus
-                          className="h-5 w-5 transition-transform"
-                          style={{ transform: openJd ? "rotate(45deg)" : "none" }}
-                        />
-                      </Button>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      <FormField
-                        name="jobDescription"
-                        control={form.control}
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormControl>
-                              <Textarea
-                                rows={5}
-                                placeholder="Paste only Requirements and Responsibilities.
-                              Example:
-                              • React.js, TypeScript, Redux
-                              • Build responsive UI components
-                              • Integrate REST APIs
-                              • Collaborate with backend developers
+            {/* Optional job description */}
+            <section className="border-y border-[#EAE8E0]">
+              <Collapsible open={openJd} onOpenChange={setOpenJd}>
+                <CollapsibleTrigger asChild>
+                  <button
+                    type="button"
+                    className="group flex w-full items-center justify-between py-5 text-left"
+                  >
+                    <div>
+                      <p className="font-display text-lg text-[#24231F]">
+                        Tailor your resume to a job
+                      </p>
+                      <p className="mt-1 text-xs leading-5 text-[#777970]">
+                        Add a job description for more relevant suggestions
+                      </p>
+                    </div>
 
-                              Avoid company overview, perks, salary, and benefits."
+                    <Plus
+                      className={`h-5 w-5 shrink-0 text-[#777970] transition-transform ${
+                        openJd ? "rotate-45" : ""
+                      }`}
+                    />
+                  </button>
+                </CollapsibleTrigger>
+
+                <CollapsibleContent>
+                  <div className="pb-6">
+                    <FormField
+                      name="jobDescription"
+                      control={form.control}
+                      render={({ field }) => (
+                        <FormItem className="space-y-3">
+                          <FormControl>
+                            <Textarea
+                              rows={6}
+                              placeholder={`Paste the requirements and responsibilities from the job description.
+
+For example:
+• React.js, TypeScript, Redux
+• Build responsive UI components
+• Integrate REST APIs
+• Collaborate with backend developers
+
+Avoid company overview, perks, salary, and benefits.`}
+                              {...field}
+                              className="resize-y rounded-none border-0 border-b text-sm leading-6 placeholder:text-xs placeholder:text-[#AAA79E] focus-visible:ring-0 focus-visible:border-[#24231F]"
+                              style={inputStyle}
+                            />
+                          </FormControl>
+
+                          <p className="max-w-2xl text-xs leading-5 text-[#777970]">
+                            The AI can use this to align your summary, skills, and resume bullets
+                            with the role you are applying for.
+                          </p>
+
+                          <FormMessage className="text-xs text-[#B3382C]" />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                </CollapsibleContent>
+              </Collapsible>
+            </section>
+
+            {/* Optional social links */}
+            <section className="border-b border-[#EAE8E0]">
+              <Collapsible open={openSocial} onOpenChange={setOpenSocial}>
+                <CollapsibleTrigger asChild>
+                  <button
+                    type="button"
+                    className="group flex w-full items-center justify-between py-5 text-left"
+                  >
+                    <div>
+                      <p className="font-display text-lg text-[#24231F]">Your work on the web</p>
+                      <p className="mt-1 text-xs leading-5 text-[#777970]">
+                        Add LinkedIn, GitHub, or a personal portfolio
+                      </p>
+                    </div>
+
+                    <Plus
+                      className={`h-5 w-5 shrink-0 text-[#777970] transition-transform ${
+                        openSocial ? "rotate-45" : ""
+                      }`}
+                    />
+                  </button>
+                </CollapsibleTrigger>
+
+                <CollapsibleContent>
+                  <div className="space-y-5 pb-7 pt-2" id="tour-social-links">
+                    <FormField
+                      name="linkedin"
+                      control={form.control}
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <div className="relative">
+                              <Linkedin className="absolute left-0 top-3 h-4 w-4 text-[#AAA79E]" />
+                              <Input
+                                placeholder="LinkedIn profile URL"
                                 {...field}
-                                className="rounded-none! border resize-none text-xs md:text-sm placeholder:text-[10px] md:placeholder:text-sm"
+                                className={`${inputClass} pl-7`}
                                 style={inputStyle}
                               />
-                            </FormControl>
+                            </div>
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
 
-                            <p className="text-[10px] md:text-xs" style={{ color: "#B7B5AC" }}>
-                              AI can use this to align your summary, skills, and resume bullets with
-                              the target job.
-                            </p>
+                    <FormField
+                      name="github"
+                      control={form.control}
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <div className="relative">
+                              <Github className="absolute left-0 top-3 h-4 w-4 text-[#AAA79E]" />
+                              <Input
+                                placeholder="GitHub profile URL"
+                                {...field}
+                                className={`${inputClass} pl-7`}
+                                style={inputStyle}
+                              />
+                            </div>
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
 
-                            <FormMessage className="text-[10px]" style={{ color: "#B3382C" }} />
-                          </FormItem>
-                        )}
-                      />
-                    </CollapsibleContent>
-                  </Collapsible>
-
-                  <Collapsible open={openSocial} onOpenChange={setOpenSocail}>
-                    <CollapsibleTrigger asChild>
-                      <Button
-                        variant="ghost"
-                        className="w-full justify-between px-0 p-4 rounded-none! hover:bg-transparent"
-                        style={{ color: "#1C2333" }}
-                      >
-                        <span className="font-mono text-xs tracking-widest">
-                          SOCIAL LINKS (OPTIONAL)
-                        </span>
-                        <Plus
-                          className="h-5 w-5 transition-transform"
-                          style={{ transform: openJd ? "rotate(45deg)" : "none" }}
-                        />
-                      </Button>
-                    </CollapsibleTrigger>
-                    <CollapsibleContent>
-                      {" "}
-                      <div className="pt-4 border-t" style={{ borderColor: "#E4E2DC" }}>
-                        <h3
-                          className="font-mono text-[10px] md:text-sm mb-4 flex items-center gap-2 uppercase tracking-widest"
-                          style={{ color: "#1C2333" }}
-                        >
-                          <Globe className="w-3 md:w-4 h-3 md:h-4" style={{ color: "#B3382C" }} />
-                          Social Links (Optional)
-                        </h3>
-
-                        <div className="space-y-3 md:space-y-4" id="tour-social-links">
-                          <FormField
-                            name="linkedin"
-                            control={form.control}
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormControl>
-                                  <div className="relative">
-                                    <Linkedin
-                                      className="absolute left-3 top-2.5 md:top-3 w-4 md:w-5 h-4 md:h-5"
-                                      style={{ color: "#B7B5AC" }}
-                                    />
-                                    <Input
-                                      placeholder="LinkedIn URL"
-                                      {...field}
-                                      className="pl-9 md:pl-10 rounded-none! border transition-all h-8 md:h-11 text-[10px] md:text-sm"
-                                      style={inputStyle}
-                                    />
-                                  </div>
-                                </FormControl>
-                              </FormItem>
-                            )}
-                          />
-
-                          <FormField
-                            name="github"
-                            control={form.control}
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormControl>
-                                  <div className="relative">
-                                    <Github
-                                      className="absolute left-3 top-2.5 md:top-3 w-4 md:w-5 h-4 md:h-5"
-                                      style={{ color: "#B7B5AC" }}
-                                    />
-                                    <Input
-                                      placeholder="GitHub URL"
-                                      {...field}
-                                      className="pl-9 md:pl-10 rounded-none! border transition-all h-8 md:h-11 text-[10px] md:text-sm"
-                                      style={inputStyle}
-                                    />
-                                  </div>
-                                </FormControl>
-                              </FormItem>
-                            )}
-                          />
-
-                          <FormField
-                            name="portfolio"
-                            control={form.control}
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormControl>
-                                  <div className="relative">
-                                    <Globe
-                                      className="absolute left-3 top-2.5 md:top-3 w-4 md:w-5 h-4 md:h-5"
-                                      style={{ color: "#B7B5AC" }}
-                                    />
-                                    <Input
-                                      placeholder="Portfolio URL"
-                                      {...field}
-                                      className="pl-9 md:pl-10 rounded-none! border transition-all h-8 md:h-11 text-[10px] md:text-sm"
-                                      style={inputStyle}
-                                    />
-                                  </div>
-                                </FormControl>
-                              </FormItem>
-                            )}
-                          />
-                        </div>
-                      </div>
-                    </CollapsibleContent>
-                  </Collapsible>
-
-                  <div className="pt-4 flex justify-end">
-                    <Button
-                      type="submit"
-                      disabled={isloading}
-                      className=" text-white shadow-xs h-10 md:h-11 px-5 md:px-7 font-sans text-xs md:text-sm font-medium tracking-wide bg-[#456B4A] hover:bg-[#456B4A] transition-colors"
-                    >
-                      {isloading ? "Saving..." : "Next Step"}
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
+                    <FormField
+                      name="portfolio"
+                      control={form.control}
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <div className="relative">
+                              <Globe className="absolute left-0 top-3 h-4 w-4 text-[#AAA79E]" />
+                              <Input
+                                placeholder="Portfolio website URL"
+                                {...field}
+                                className={`${inputClass} pl-7`}
+                                style={inputStyle}
+                              />
+                            </div>
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
                   </div>
-                </form>
-              </Form>
-            </CardContent>
-          </Card>
-        </div>
+                </CollapsibleContent>
+              </Collapsible>
+            </section>
+
+            {/* Continue */}
+            <div className="flex flex-col-reverse gap-4 border-t border-[#EAE8E0] pt-6 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs leading-5 text-[#777970]">
+                Your information is saved as you type.
+              </p>
+
+              <Button
+                type="submit"
+                disabled={isloading}
+                className="h-12 rounded-none bg-[#24231F] px-7 text-sm font-medium tracking-wide text-[#FFFEF9] shadow-none transition-colors hover:bg-[#3A3933]"
+              >
+                {isloading ? "Saving..." : "Continue to education"}
+                <ArrowRight className="ml-3 h-4 w-4" />
+              </Button>
+            </div>
+          </form>
+        </Form>
       </div>
     </div>
   );
