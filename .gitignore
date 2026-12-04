@@ -17,7 +17,7 @@
 # next.js
 /.next/
 /out/
-
+/scripts
 # production
 /build
 
@@ -53,3 +53,6 @@ node_modules/
 # Sentry Config File
 .env.sentry-build-plugin
 .env.local
+
+seo-content-audit.md
+career-pages-audit.md

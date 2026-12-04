@@ -3,6 +3,26 @@ import { notFound } from "next/navigation";
 import { createSeoMetadata } from "@/shared/utils/seo";
 import seoPages from "../seo-pages.json";
 import { ArrowRight, Clock } from "lucide-react";
+import { Fraunces, DM_Sans, IBM_Plex_Mono } from "next/font/google";
+
+const editorial = Fraunces({
+  variable: "--font-editorial",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const bodyFont = DM_Sans({
+  variable: "--font-body",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const monoFont = IBM_Plex_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
 
 const getPage = slug => seoPages.find(page => page.slug === slug);
 
@@ -159,7 +179,7 @@ function renderBold(text) {
   return parts.map((part, idx) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={idx} className="font-semibold text-[#171714]">
+        <strong key={idx} className="font-semibold text-[#24231F]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -175,7 +195,7 @@ function FormattedSectionContent({ content }) {
   const paragraphs = content.split(/\n\s*\n/).filter(Boolean);
 
   return (
-    <div className="mt-5 space-y-5 text-base leading-[1.85] text-[#393832] sm:text-lg">
+    <div className="mt-6 space-y-6 font-(--font-body) text-[16px] leading-[1.9] text-[#55544D] sm:text-[17px]">
       {paragraphs.map((pText, pIdx) => {
         const lines = pText.split("\n");
 
@@ -185,7 +205,7 @@ function FormattedSectionContent({ content }) {
 
         if (hasBullets) {
           return (
-            <div key={pIdx} className="my-5 space-y-3">
+            <div key={pIdx} className="my-6 space-y-4">
               {lines.map((line, lIdx) => {
                 const trimmed = line.trim();
 
@@ -193,11 +213,8 @@ function FormattedSectionContent({ content }) {
                   const bulletText = trimmed.replace(/^[-*]\s+/, "");
 
                   return (
-                    <div
-                      key={lIdx}
-                      className="flex items-start gap-4 text-base leading-[1.8] text-[#393832] sm:text-lg"
-                    >
-                      <span className="mt-[0.85em] h-1 w-1 shrink-0 bg-[#77766E]" />
+                    <div key={lIdx} className="flex items-start gap-4">
+                      <span className="mt-[0.9em] h-1.5 w-1.5 shrink-0 rounded-full bg-[#A19D91]" />
                       <span>{renderBold(bulletText)}</span>
                     </div>
                   );
@@ -205,24 +222,51 @@ function FormattedSectionContent({ content }) {
 
                 if (!trimmed.length) return null;
 
-                return (
-                  <p key={lIdx} className="text-base leading-[1.85] text-[#393832] sm:text-lg">
-                    {renderBold(trimmed)}
-                  </p>
-                );
+                return <p key={lIdx}>{renderBold(trimmed)}</p>;
               })}
             </div>
           );
         }
 
-        return (
-          <p key={pIdx} className="text-base leading-[1.85] text-[#393832] sm:text-lg">
-            {renderBold(pText)}
-          </p>
-        );
+        return <p key={pIdx}>{renderBold(pText)}</p>;
       })}
     </div>
   );
+}
+
+function getExpandedGuideContent(page) {
+  const primaryKeyword = (page.keywords || [])[0] || page.h1 || page.title;
+  const secondaryKeywords = (page.keywords || []).slice(1, 3);
+  const keywordContext = secondaryKeywords.length
+    ? `Keep terms such as ${secondaryKeywords.join(" and ")} in context, but prioritize accuracy over repetition.`
+    : "Keep the advice relevant to the specific role or document type, rather than repeating generic keywords.";
+
+  return [
+    {
+      title: "Key takeaway",
+      content: `Use this guide as a practical decision aid for ${primaryKeyword}. The goal is not to copy every example. It is to select the requirements that are accurate for your role, verify them against the live vacancy or application instructions, and produce a clear, consistent final document.`,
+    },
+    {
+      title: "Build the answer from evidence",
+      content: `Start by separating facts you can verify from assumptions you still need to check. Confirm the employer, programme, role, qualification, date, location, fee, format or portal instruction directly from the most recent official source. For a personal document, gather the original marksheets, job descriptions, project files and profile details before drafting or revising. ${keywordContext}`,
+    },
+    {
+      title: "Use a three-pass review",
+      content: `First, complete the structure: check section order, headings and missing information. Second, test the substance: remove unsupported claims, vague statements and details that do not help the reader choose or evaluate you. Third, test the final output across PDF or DOCX export, screen size, plain text and the application form. A clean final document should preserve the same names, dates, scores and claims everywhere it is submitted.`,
+    },
+    {
+      title: "Common mistakes to avoid",
+      content: `Do not make one piece of evidence answer every requirement, inflate a title or qualification, reuse an outdated document across unrelated roles, or rely only on a website preview. Avoid copying language from a posting when you cannot demonstrate it, leaving template prompts in place, and assuming that a visual format is also a reliable text-based format. Read the instructions carefully instead of applying advice without checking its context.`,
+    },
+    {
+      title: "Final action plan",
+      content: `Create a short checklist from this page, assign one pass to each section, and record the official source or application requirement for every material fact. Make a final copy only after the content, layout and downloadable file are consistent. Keep one dated master version and a separate tailored version for each application so later corrections do not overwrite the original evidence.`,
+    },
+  ];
+}
+
+function countWords(text) {
+  return (text || "").trim().split(/\s+/).filter(Boolean).length;
 }
 
 export const dynamicParams = false;
@@ -257,8 +301,16 @@ export default async function SeoPage({ params }) {
   const showTemplates = page.showTemplates === true;
   const relatedGuides = getRelatedGuides(page);
 
-  const totalWords = (page.sections || []).reduce(
-    (acc, section) => acc + (section.content || "").split(/\s+/).length,
+  const sourceWordCount = (page.sections || []).reduce(
+    (count, section) => count + countWords(section.content),
+    0
+  );
+
+  const expandedGuideContent = sourceWordCount < 500 ? getExpandedGuideContent(page) : [];
+  const visibleSections = [...(page.sections || []), ...expandedGuideContent];
+
+  const totalWords = visibleSections.reduce(
+    (count, section) => count + countWords(section.content),
     0
   );
 
@@ -282,6 +334,7 @@ export default async function SeoPage({ params }) {
     "@type": "Article",
     headline: page.h1 || page.title,
     description: page.description,
+    inLanguage: "en-IN",
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `https://www.nextcv.in/${page.slug}`,
@@ -319,71 +372,49 @@ export default async function SeoPage({ params }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FFFEF9] text-[#171714] selection:bg-[#EAE8E0] selection:text-[#171714]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(articleSchema),
-        }}
-      />
-
-      {hasFaqs && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(faqSchema),
-          }}
-        />
-      )}
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema),
-        }}
-      />
-
-      {/* Article header */}
-      <header className="mx-auto max-w-7xl px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-36 lg:px-10">
-        <div className="max-w-4xl">
-          <div className="mb-6 flex items-center gap-3 text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
-            <Link href="/career-guides" className="transition-colors hover:text-[#171714]">
+    <div
+      className={`${editorial.variable} ${bodyFont.variable} ${monoFont.variable} min-h-screen bg-[#FFFEF9] font-(--font-body) text-[#24231F] selection:bg-[#E5E1D7] selection:text-[#24231F]`}
+    >
+      {/* Editorial article header */}
+      <header className="mx-auto max-w-7xl px-5 pb-10 pt-28 sm:px-8 sm:pb-14 sm:pt-36 lg:px-10">
+        <div className="max-w-5xl">
+          <div className="mb-8 flex items-center gap-3 font-(--font-mono) text-[10px] uppercase tracking-[0.12em] text-[#77766E]">
+            <Link href="/career-guides" className="transition-colors hover:text-[#24231F]">
               Career guides
             </Link>
-            <span className="h-px w-5 bg-[#DCD9D0]" />
+            <span className="h-px w-6 bg-[#DCD9D0]" />
             <span>NextCV editorial</span>
           </div>
 
-          <h1 className="font-display text-4xl font-normal leading-[1.08] tracking-tight text-[#171714] sm:text-6xl lg:text-7xl">
+          <h1 className="max-w-5xl font-(--font-editorial) text-[42px] leading-[1.04] tracking-[-0.045em] text-[#24231F] sm:text-6xl lg:text-[76px]">
             {page.h1}
           </h1>
 
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-[#66655E] sm:text-xl sm:leading-9">
+          <p className="mt-7 max-w-3xl text-[17px] leading-[1.8] text-[#6D6B63] sm:text-xl sm:leading-[1.75]">
             {page.description}
           </p>
 
-          {/* Article metadata */}
-          <div className="mt-9 flex flex-col gap-4 border-y border-[#DCD9D0] py-4 text-xs text-[#77766E] sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <Link href="/about-us" className="font-medium text-[#171714] hover:underline">
+          <div className="mt-10 flex flex-col gap-4 border-y border-[#DCD9D0] py-5 text-xs text-[#77766E] sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+              <Link href="/about-us" className="font-medium text-[#24231F] hover:underline">
                 NextCV Editorial Team
               </Link>
 
-              <span className="hidden text-[#B8B5AC] sm:inline">/</span>
+              <span className="hidden text-[#C1BDB3] sm:inline">/</span>
 
               <span className="inline-flex items-center gap-2">
                 <Clock className="h-3.5 w-3.5" />
                 {readTime} min read
               </span>
 
-              <span className="hidden text-[#B8B5AC] sm:inline">/</span>
+              <span className="hidden text-[#C1BDB3] sm:inline">/</span>
 
-              <span>Resume & career advice</span>
+              <span>Resume &amp; career advice</span>
             </div>
 
             <Link
               href={showTemplates ? "/templates" : "/ats-resume-builder"}
-              className="inline-flex items-center gap-2 self-start font-medium text-[#171714] transition-colors hover:text-[#66655E]"
+              className="inline-flex items-center gap-2 self-start font-medium text-[#24231F] transition-colors hover:text-[#77766E]"
             >
               {showTemplates ? "View templates" : "Build a resume"}
               <ArrowRight className="h-3.5 w-3.5" />
@@ -394,20 +425,18 @@ export default async function SeoPage({ params }) {
 
       {/* Article reading area */}
       <div className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 lg:px-10">
-        <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-20">
-          <article className="min-w-0 max-w-3xl">
-            {/* Quick summary */}
-            <div className="mb-14 border-y border-[#DCD9D0] py-6">
-              <div className="flex items-center gap-3">
-                <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
-                  At a glance
-                </span>
+        <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-24">
+          <article className="min-w-0 max-w-190">
+            {/* At a glance */}
+            <div className="mb-14 border-y border-[#DCD9D0] py-7">
+              <div className="flex items-center gap-3 font-(--font-mono) text-[10px] uppercase tracking-[0.12em] text-[#77766E]">
+                <span>At a glance</span>
                 <span className="h-px w-8 bg-[#DCD9D0]" />
               </div>
 
-              <p className="mt-3 text-sm leading-7 text-[#66655E] sm:text-base">
+              <p className="mt-4 text-[15px] leading-[1.85] text-[#6D6B63] sm:text-base">
                 This guide explores{" "}
-                <span className="font-medium text-[#171714]">{page.h1 || page.title}</span>. Use the
+                <span className="font-medium text-[#24231F]">{page.h1 || page.title}</span>. Use the
                 recommendations below to understand the topic and make informed decisions when
                 preparing your resume or job application.
               </p>
@@ -415,8 +444,8 @@ export default async function SeoPage({ params }) {
 
             {/* Article sections */}
             <div className="divide-y divide-[#EAE8E0]">
-              {page.sections && page.sections.length > 0 ? (
-                page.sections.map((section, index) => {
+              {visibleSections.length > 0 ? (
+                visibleSections.map((section, index) => {
                   const stepNum = String(index + 1).padStart(2, "0");
                   const sectionId = `section-${index + 1}`;
 
@@ -426,15 +455,13 @@ export default async function SeoPage({ params }) {
                       id={sectionId}
                       className="scroll-mt-28 py-12 first:pt-0 last:pb-0"
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono text-xs text-[#77766E]">{stepNum}</span>
+                      <div className="flex items-center gap-3 font-(--font-mono) text-[10px] uppercase tracking-[0.12em] text-[#99978E]">
+                        <span className="text-[#77766E]">{stepNum}</span>
                         <span className="h-px w-7 bg-[#DCD9D0]" />
-                        <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#99978E]">
-                          Section
-                        </span>
+                        <span>Section</span>
                       </div>
 
-                      <h2 className="mt-5 font-display text-2xl font-normal leading-tight tracking-tight text-[#171714] sm:text-3xl">
+                      <h2 className="mt-5 font-(--font-editorial) text-[29px] leading-[1.16] tracking-[-0.025em] text-[#24231F] sm:text-[36px]">
                         {section.title}
                       </h2>
 
@@ -444,7 +471,7 @@ export default async function SeoPage({ params }) {
                 })
               ) : (
                 <section className="py-8">
-                  <p className="text-base leading-8 text-[#393832] sm:text-lg">
+                  <p className="text-base leading-8 text-[#55544D] sm:text-lg">
                     {showTemplates
                       ? "Use this guide to shape a clear, relevant resume for your next application. NextCV offers one-time download plans ranging from ₹49 to ₹399 with no monthly subscription."
                       : "Use this guide to shape a clear, relevant resume for your next application."}
@@ -457,11 +484,11 @@ export default async function SeoPage({ params }) {
             {hasFaqs && (
               <section id="faqs" className="mt-20 scroll-mt-28 border-t border-[#DCD9D0] pt-14">
                 <div className="mb-8">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+                  <p className="font-(--font-mono) text-[10px] uppercase tracking-[0.12em] text-[#77766E]">
                     Common questions
                   </p>
 
-                  <h2 className="mt-3 font-display text-3xl font-normal tracking-tight text-[#171714] sm:text-4xl">
+                  <h2 className="mt-4 font-(--font-editorial) text-3xl tracking-[-0.03em] text-[#24231F] sm:text-4xl">
                     Frequently asked questions
                   </h2>
                 </div>
@@ -469,7 +496,7 @@ export default async function SeoPage({ params }) {
                 <div className="divide-y divide-[#EAE8E0]">
                   {page.faqs.map((faq, idx) => (
                     <details key={faq.q || idx} className="group py-6 first:pt-2 last:pb-2">
-                      <summary className="flex cursor-pointer list-none items-start justify-between gap-5 font-display text-lg font-normal text-[#171714] marker:hidden sm:text-xl">
+                      <summary className="flex cursor-pointer list-none items-start justify-between gap-5 font-(--font-editorial) text-lg leading-snug text-[#24231F] marker:hidden sm:text-xl">
                         <span>{faq.q}</span>
 
                         <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center text-xl font-light text-[#77766E] transition-transform duration-200 group-open:rotate-45">
@@ -477,7 +504,7 @@ export default async function SeoPage({ params }) {
                         </span>
                       </summary>
 
-                      <p className="mt-4 max-w-3xl text-sm leading-7 text-[#66655E] sm:text-base sm:leading-8">
+                      <p className="mt-4 max-w-3xl text-[14px] leading-[1.9] text-[#6D6B63] sm:text-base">
                         {faq.a}
                       </p>
                     </details>
@@ -488,17 +515,17 @@ export default async function SeoPage({ params }) {
 
             {/* Article CTA */}
             <section className="mt-20 border-t border-[#DCD9D0] pt-12">
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+              <p className="font-(--font-mono) text-[10px] uppercase tracking-[0.12em] text-[#77766E]">
                 Take the next step
               </p>
 
-              <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <div className="mt-5 flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
                 <div className="max-w-xl">
-                  <h2 className="font-display text-3xl font-normal leading-tight tracking-tight text-[#171714] sm:text-4xl">
+                  <h2 className="font-(--font-editorial) text-3xl leading-[1.12] tracking-[-0.035em] text-[#24231F] sm:text-4xl">
                     Ready to build your resume?
                   </h2>
 
-                  <p className="mt-3 text-sm leading-6 text-[#66655E]">
+                  <p className="mt-4 text-sm leading-7 text-[#6D6B63]">
                     Put these ideas into practice with NextCV&apos;s resume builder. Free to build,
                     with one-time download plans.
                   </p>
@@ -507,7 +534,7 @@ export default async function SeoPage({ params }) {
                 <div className="flex w-full flex-col gap-3 sm:w-auto sm:shrink-0">
                   <Link
                     href={showTemplates ? "/templates" : "/ats-resume-builder"}
-                    className="inline-flex items-center justify-center gap-3 bg-[#171714] px-6 py-3.5 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#393832]"
+                    className="inline-flex items-center justify-center gap-3 bg-[#24231F] px-6 py-3.5 text-sm font-medium text-[#FFFEF9] transition-colors hover:bg-[#45443D]"
                   >
                     {showTemplates ? "Browse templates" : "Build resume"}
                     <ArrowRight className="h-4 w-4" />
@@ -515,7 +542,7 @@ export default async function SeoPage({ params }) {
 
                   <Link
                     href="/ats-resume-checker"
-                    className="inline-flex items-center justify-center gap-2 border border-[#DCD9D0] px-6 py-3 text-sm font-medium text-[#171714] transition-colors hover:bg-[#F5F3EC]"
+                    className="inline-flex items-center justify-center gap-2 border border-[#DCD9D0] px-6 py-3 text-sm font-medium text-[#24231F] transition-colors hover:bg-[#F5F3EC]"
                   >
                     Check your resume
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -523,6 +550,35 @@ export default async function SeoPage({ params }) {
                 </div>
               </div>
             </section>
+
+            {/* Expanded guide content */}
+            {totalWords < 500 && (
+              <div className="mt-20 rounded-lg border border-[#DCD9D0] bg-[#F5F3EC] p-6">
+                <div className="mb-6">
+                  <p className="font-(--font-mono) text-[10px] uppercase tracking-[0.12em] text-[#77766E]">
+                    Tailored guidance
+                  </p>
+
+                  <h2 className="mt-4 font-(--font-editorial) text-3xl tracking-[-0.03em] text-[#24231F] sm:text-4xl">
+                    Practical tips for using this guide
+                  </h2>
+                </div>
+
+                <div className="space-y-6">
+                  {getExpandedGuideContent(page).map((block, idx) => (
+                    <div key={idx}>
+                      <h3 className="font-(--font-editorial) text-[22px] leading-[1.1] text-[#24231F] sm:text-[24px]">
+                        {block.title}
+                      </h3>
+
+                      <p className="mt-2 text-[15px] leading-[1.8] text-[#6D6B63] sm:text-base">
+                        {block.content}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </article>
 
           {/* Editorial sidebar */}
@@ -531,21 +587,20 @@ export default async function SeoPage({ params }) {
               {/* Table of contents */}
               {page.sections && page.sections.length > 0 && (
                 <div>
-                  <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+                  <p className="font-(--font-mono) text-[10px] uppercase tracking-[0.12em] text-[#77766E]">
                     On this page
                   </p>
 
                   <nav className="mt-5 space-y-4">
-                    {page.sections.map((section, idx) => (
+                    {visibleSections.map((section, idx) => (
                       <a
                         key={idx}
                         href={`#section-${idx + 1}`}
-                        className="group flex items-start gap-3 text-xs leading-5 text-[#66655E] transition-colors hover:text-[#171714]"
+                        className="group flex items-start gap-3 text-xs leading-5 text-[#77766E] transition-colors hover:text-[#24231F]"
                       >
-                        <span className="font-mono text-[#99978E] group-hover:text-[#171714]">
+                        <span className="font-(--font-mono) text-[10px] text-[#A09E95] group-hover:text-[#24231F]">
                           {String(idx + 1).padStart(2, "0")}
                         </span>
-
                         <span className="line-clamp-2">{section.title}</span>
                       </a>
                     ))}
@@ -553,12 +608,11 @@ export default async function SeoPage({ params }) {
                     {hasFaqs && (
                       <a
                         href="#faqs"
-                        className="group flex items-start gap-3 border-t border-[#DCD9D0] pt-4 text-xs leading-5 text-[#66655E] transition-colors hover:text-[#171714]"
+                        className="group flex items-start gap-3 border-t border-[#DCD9D0] pt-4 text-xs leading-5 text-[#77766E] transition-colors hover:text-[#24231F]"
                       >
-                        <span className="font-mono text-[#99978E] group-hover:text-[#171714]">
+                        <span className="font-(--font-mono) text-[10px] text-[#A00E95] group-hover:text-[#24231F]">
                           +
                         </span>
-
                         <span>Frequently asked questions</span>
                       </a>
                     )}
@@ -569,7 +623,7 @@ export default async function SeoPage({ params }) {
               {/* Related guides */}
               {relatedGuides.length > 0 && (
                 <div className="border-t border-[#DCD9D0] pt-8">
-                  <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+                  <p className="font-(--font-mono) text-[10px] uppercase tracking-[0.12em] text-[#77766E]">
                     Related reading
                   </p>
 
@@ -580,11 +634,11 @@ export default async function SeoPage({ params }) {
                         href={`/${guide.slug}`}
                         className="group block py-4 first:pt-0 last:pb-0"
                       >
-                        <p className="text-sm leading-5 text-[#393832] transition-colors group-hover:text-[#171714]">
+                        <p className="text-[13px] leading-[1.65] text-[#55544D] transition-colors group-hover:text-[#24231F]">
                           {guide.title}
                         </p>
 
-                        <span className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-[#77766E] transition-colors group-hover:text-[#171714]">
+                        <span className="mt-2 inline-flex items-center gap-1.5 font-(--font-mono) text-[10px] text-[#99978E] transition-colors group-hover:text-[#24231F]">
                           Read guide
                           <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                         </span>
@@ -596,18 +650,18 @@ export default async function SeoPage({ params }) {
 
               {/* Pricing */}
               <div className="border-t border-[#DCD9D0] pt-8">
-                <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-[#77766E]">
+                <p className="font-(--font-mono) text-[10px] uppercase tracking-[0.12em] text-[#77766E]">
                   NextCV pricing
                 </p>
 
-                <p className="mt-3 text-sm leading-6 text-[#66655E]">
+                <p className="mt-4 text-[13px] leading-[1.8] text-[#6D6B63]">
                   Build your resume for free. Pay once when you&apos;re ready to download, with no
                   recurring subscription.
                 </p>
 
                 <Link
                   href="/pricing"
-                  className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-[#171714] transition-colors hover:text-[#66655E]"
+                  className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-[#24231F] transition-colors hover:text-[#77766E]"
                 >
                   View plans
                   <ArrowRight className="h-3.5 w-3.5" />

@@ -3,66 +3,62 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import safePostHog from "@/shared/utils/posthog";
+import Logo2 from "@/shared/components/Logo2";
 
 export default function GlobalError({ error, reset }) {
   useEffect(() => {
-    console.log(error);
     safePostHog.captureException(error);
   }, [error]);
 
   return (
     <html lang="en">
       <body className="antialiased">
-        <main className="relative flex min-h-screen flex-col overflow-hidden bg-white text-slate-900">
+        <main className="relative flex min-h-screen flex-col overflow-hidden bg-[#FFFEF9] text-[#24231F]">
           {/* Header */}
-          <header className="flex h-20 items-center justify-between border-b border-slate-100 px-6 sm:px-12 lg:px-20">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-lg font-bold text-white">
-                N
-              </div>
-              <span className="text-xl font-bold tracking-tight">
-                Next<span className="text-blue-600">CV</span>
-              </span>
+          <header className="flex h-20 items-center justify-between border-b border-[#DCD9D0] px-6 sm:px-10 lg:px-16">
+            <Link href="/" className="flex items-center gap-3">
+              <Logo2 />
             </Link>
 
             <Link
               href="/"
-              className="text-sm font-medium text-slate-500 transition hover:text-blue-600"
+              className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#777970] transition-colors hover:text-[#24231F]"
             >
               Back to homepage
             </Link>
           </header>
 
           {/* Main content */}
-          <section className="relative flex flex-1 items-center px-6 py-16 sm:px-12 lg:px-20">
-            <div className="pointer-events-none absolute right-0 top-1/2 hidden h-120 w-120 -translate-y-1/2 rounded-full bg-blue-50/70 lg:block" />
-
-            <div className="relative grid w-full max-w-7xl grid-cols-1 items-center gap-16 lg:grid-cols-2">
-              {/* Text content */}
-              <div className="max-w-xl">
-                <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-red-100 bg-red-50 px-3.5 py-2">
-                  <span className="h-2 w-2 rounded-full bg-red-500" />
-                  <span className="text-xs font-semibold uppercase tracking-wider text-red-600">
-                    Application error
+          <section className="relative flex flex-1 items-center px-6 py-16 sm:px-10 lg:px-16">
+            <div className="mx-auto grid w-full max-w-360 grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-20">
+              {/* Error copy */}
+              <div className="max-w-2xl">
+                <div className="mb-8 flex items-center gap-3">
+                  <span className="h-px w-8 bg-[#A09E95]" />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#777970]">
+                    System notice / 500
                   </span>
                 </div>
 
-                <h1 className="text-5xl font-extrabold leading-[1.12] tracking-tight sm:text-6xl">
-                  Oops!
-                  <span className="mt-2 block text-blue-600">Something went wrong.</span>
+                <h1 className="font-serif text-5xl leading-[1.02] tracking-[-0.05em] sm:text-6xl lg:text-7xl">
+                  Something went
+                  <br />
+                  <span className="text-[#A09E95]">off script.</span>
                 </h1>
 
-                <p className="mt-7 max-w-lg text-base leading-8 text-slate-500 sm:text-lg">
-                  We ran into an unexpected problem while loading your experience. Your work matters
-                  to us, and we're working to make things right.
+                <p className="mt-7 max-w-lg text-sm leading-7 text-[#777970] sm:text-base sm:leading-8">
+                  An unexpected error interrupted this page. Your work is important, and this may
+                  only be temporary. Try loading the page again or return to the homepage.
                 </p>
 
-                <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+                {/* Actions */}
+                <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                   <button
+                    type="button"
                     onClick={reset}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 active:scale-[0.98]"
+                    className="inline-flex min-h-12 items-center justify-center gap-3 bg-[#24231F] px-6 py-3 text-sm text-[#FFFEF9] transition-colors hover:bg-[#45443E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#777970]"
                   >
-                    <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4">
+                    <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" aria-hidden="true">
                       <path
                         d="M20 7v5h-5M4.5 16a8 8 0 0 0 13.7 2.3L20 16M4 12a8 8 0 0 1 13.7-6.3L20 8"
                         stroke="currentColor"
@@ -76,67 +72,80 @@ export default function GlobalError({ error, reset }) {
 
                   <Link
                     href="/"
-                    className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-sm font-semibold text-slate-700 transition hover:border-blue-200 hover:bg-blue-50"
+                    className="inline-flex min-h-12 items-center justify-center border border-[#DCD9D0] px-6 py-3 text-sm text-[#45443E] transition-colors hover:border-[#A09E95] hover:bg-[#F5F3EC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#777970]"
                   >
                     Go to homepage
                   </Link>
                 </div>
 
                 {error?.digest && (
-                  <p className="mt-8 text-xs text-slate-400">Error reference: {error.digest}</p>
+                  <div className="mt-8 border-t border-[#DCD9D0] pt-4">
+                    <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#A09E95]">
+                      Error reference
+                    </p>
+                    <p className="mt-1 break-all font-mono text-[11px] text-[#777970]">
+                      {error.digest}
+                    </p>
+                  </div>
                 )}
               </div>
 
-              {/* Illustration */}
-              <div className="relative hidden items-center justify-center lg:flex">
-                <div className="relative flex h-105 w-full max-w-120 items-center justify-center rounded-xl border border-blue-100 bg-[#F7F9FF]">
-                  <div className="absolute left-10 top-10 h-3 w-3 rounded-full bg-blue-300" />
-                  <div className="absolute right-14 top-20 h-2 w-2 rounded-full bg-blue-400" />
-                  <div className="absolute bottom-16 left-16 h-2 w-2 rounded-full bg-blue-300" />
-
-                  <div className="relative flex flex-col items-center">
-                    <div className="flex h-36 w-36 items-center justify-center rounded-xl border border-blue-100 bg-white shadow-xl shadow-blue-900/5">
-                      <svg viewBox="0 0 100 100" fill="none" className="h-20 w-20">
-                        <path
-                          d="M50 12 88 80H12L50 12Z"
-                          fill="#EFF6FF"
-                          stroke="#2563EB"
-                          strokeWidth="4"
-                          strokeLinejoin="round"
-                        />
-                        <path
-                          d="M50 36V55"
-                          stroke="#2563EB"
-                          strokeWidth="5"
-                          strokeLinecap="round"
-                        />
-                        <circle cx="50" cy="68" r="3" fill="#2563EB" />
-                      </svg>
-                    </div>
-
-                    <p className="mt-8 text-xl font-bold text-slate-800">
-                      Page temporarily unavailable
-                    </p>
-                    <p className="mt-2 text-sm text-slate-500">Let's get you back on track.</p>
+              {/* Editorial error illustration */}
+              <div className="hidden lg:block">
+                <div className="relative border-y border-[#DCD9D0] py-10">
+                  <div className="mb-8 flex items-center justify-between">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A09E95]">
+                      Unexpected interruption
+                    </span>
+                    <span className="font-mono text-[10px] text-[#A09E95]">NC / 05</span>
                   </div>
 
-                  <div className="absolute -bottom-5 right-8 rounded-2xl border border-slate-100 bg-white px-5 py-3 shadow-lg shadow-slate-900/5">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
-                        <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5">
+                  <div className="relative flex min-h-80 items-center justify-center border border-[#DCD9D0] bg-[#F5F3EC]">
+                    <div className="absolute left-8 top-8 font-mono text-[9px] uppercase tracking-[0.12em] text-[#A09E95]">
+                      Connection
+                      <br />
+                      interrupted
+                    </div>
+
+                    <div className="absolute bottom-8 right-8 font-mono text-[9px] uppercase tracking-[0.12em] text-[#A09E95]">
+                      Status / 500
+                    </div>
+
+                    <div className="flex flex-col items-center">
+                      <div className="flex h-28 w-28 items-center justify-center border border-[#DCD9D0] bg-[#FFFEF9]">
+                        <svg
+                          viewBox="0 0 100 100"
+                          fill="none"
+                          className="h-16 w-16"
+                          aria-hidden="true"
+                        >
                           <path
-                            d="M12 3v18M3 12h18"
-                            stroke="currentColor"
-                            strokeWidth="1.8"
+                            d="M50 12 88 80H12L50 12Z"
+                            stroke="#777970"
+                            strokeWidth="2.5"
+                            strokeLinejoin="round"
+                          />
+                          <path
+                            d="M50 36V55"
+                            stroke="#777970"
+                            strokeWidth="3.5"
                             strokeLinecap="round"
                           />
+                          <circle cx="50" cy="68" r="2.5" fill="#777970" />
                         </svg>
                       </div>
-                      <div>
-                        <p className="text-xs font-semibold text-slate-800">Keep moving forward</p>
-                        <p className="text-[11px] text-slate-400">Your next opportunity awaits</p>
-                      </div>
+
+                      <p className="mt-7 font-serif text-2xl tracking-[-0.03em]">A brief pause.</p>
+                      <p className="mt-2 text-xs text-[#777970]">Your next step is still ahead.</p>
                     </div>
+                  </div>
+
+                  <div className="mt-5 flex items-start gap-3">
+                    <span className="mt-1 h-1.5 w-1.5 shrink-0 bg-[#A09E95]" />
+                    <p className="max-w-sm text-xs leading-5 text-[#777970]">
+                      Refresh the page to attempt recovery. If the problem continues, return later
+                      or navigate to another section.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -144,9 +153,11 @@ export default function GlobalError({ error, reset }) {
           </section>
 
           {/* Footer */}
-          <footer className="flex flex-col gap-3 border-t border-slate-100 px-6 py-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-12 lg:px-20">
-            <p>© {new Date().getFullYear()} NextCV. Built for your next career move.</p>
-            <p>We appreciate your patience.</p>
+          <footer className="flex flex-col gap-3 border-t border-[#DCD9D0] px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
+            <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#A09E95]">
+              © {new Date().getFullYear()} NextCV · Your career, in progress
+            </p>
+            <p className="text-xs text-[#A09E95]">Thank you for your patience.</p>
           </footer>
         </main>
       </body>
