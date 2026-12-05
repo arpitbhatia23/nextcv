@@ -1,24 +1,21 @@
 import { Suspense } from "react";
-import { getServerSession } from "next-auth";
 import { notFound, redirect } from "next/navigation";
-import { authOptions } from "@/modules/auth";
 import DownloadPageContent from "@/modules/resume/components/DownloadResume";
 import Resume from "@/modules/resume/models/resume.model";
-import { dbConnect } from "@/shared";
+import { dbConnect, requiredAuth } from "@/shared";
 import CoverLetter from "@/modules/cover-letter/model/cover-letter.model";
+import { User } from "@/modules/auth";
 export default async function Page({ searchParams }) {
-  const session = await getServerSession(authOptions);
-
+  const session = await requiredAuth();
   if (!session) {
     redirect("/");
   }
-
+  const userId = session.user?.id;
   const { resumeId, coverLetterId } = await searchParams;
   console.log(resumeId, coverLetterId);
-  if (!resumeId && !coverLetterId) {
+  if (!(resumeId || coverLetterId)) {
     notFound();
   }
-
   await dbConnect();
 
   const isAdmin = session.user.role === "admin";
@@ -29,11 +26,14 @@ export default async function Page({ searchParams }) {
     if (!resume) {
       notFound();
     }
-
     const isPaid =
       resume.isPaid === true || resume.status === "paid" || resume.paymentStatus === "paid";
+    const user = await User.findOne({
+      _id: userId,
+      resume: resumeId,
+    });
 
-    if (!isAdmin && !isPaid) {
+    if (!isAdmin && !(isPaid || user)) {
       notFound();
     }
 
@@ -54,8 +54,8 @@ export default async function Page({ searchParams }) {
     coverLetter.isPaid === true ||
     coverLetter.status === "paid" ||
     coverLetter.paymentStatus === "paid";
-
-  if (!isAdmin && !isPaid) {
+  const isOwner = userId === coverLetter.userId.toString();
+  if (!isAdmin && !(isOwner && isPaid)) {
     notFound();
   }
 
