@@ -38,8 +38,66 @@ export async function generateMetadata({ params }) {
 
 function getCategory(title) {
   if (title.includes("Interview")) return "Interview Prep";
-  if (title.includes("Resume")) return "Resume Guide";
+  if (title.includes("Resume") || title.includes("Cover Letter") || title.includes("ATS"))
+    return "Resume Guide";
   return "Career Guide";
+}
+
+function getThinContentExpansion(career) {
+  const sectionText = (career.sections || []).map(section => section.content || "").join(" ");
+  const renderedWordCount = sectionText.trim().split(/\s+/).filter(Boolean).length;
+
+  if (renderedWordCount >= 900) return [];
+
+  const slug = career.slug || "";
+
+  if (slug.includes("interview-process") || slug.includes("interview-round-guide")) {
+    return [
+      {
+        id: "practical-preparation-framework",
+        heading: "Practical Preparation Framework",
+        content: `Build preparation around evidence from the actual vacancy rather than a universal script. Review the role's responsibilities, seniority, tools and work constraints, then prepare a short explanation for each one. Use concrete examples that show what you personally did, why you chose an approach, what changed and what you learned.\n\n### Structure Your Practice\n\n- Create six to eight role-specific scenarios instead of memorizing answers.\n- Prepare one 60-second introduction, two examples of success, two examples of failure or conflict, and one question for the interviewer.\n- Practice the first and final three minutes of every answer aloud. That forces you to state context, evidence and takeaway clearly.\n- For a technical or work-sample round, explain assumptions before solving. State constraints, compare options and identify what you would validate next.\n- For a behavioral round, describe your own contribution. Avoid presenting team activity as personal achievement.\n- Ask for feedback after mock interviews and track the same weakness across sessions.\n\n### Verify the Real Process\n\nEmployer processes vary by role and location. Confirm the platform, format, number of interviews, time limit and whether an exercise is paid or unpaid directly with the recruiter. Do not describe an example process as a company-wide rule unless the employer publishes that information. Keep a written checklist of what was confirmed and be ready to adapt your preparation at short notice.`,
+      },
+      {
+        id: "answer-quality-check",
+        heading: "Answer Quality Check",
+        content: `A useful answer has enough context for the interviewer to understand the situation, but it remains focused on decisions and outcomes. Before your interview, write each example as a problem statement, an action you owned, evidence of progress and a final lesson.\n\n### Before You Finish Practising\n\n- Can the interviewer identify your exact role in a team effort?\n- Did you explain constraints that mattered?\n- Did you show judgment, not only the final result?\n- Did you name a trade-off or uncertainty honestly?\n- Can you answer two follow-up questions about the method?\n- If there was a metric, can you explain how it was measured?\n- Does the example match the level and responsibilities in the vacancy?\n\nKeep one-page notes during practice, but do not read long scripts in the interview. Record a timed mock response and remove repeated phrases, unsupported claims and background details that do not help the interviewer evaluate you. After feedback, revise the example rather than creating an entirely new story for every question.`,
+      },
+    ];
+  }
+
+  if (
+    slug.includes("resume") ||
+    slug.includes("cover-letter") ||
+    slug.includes("ats-friendly") ||
+    slug.includes("fresher-entry") ||
+    slug.includes("resume-format") ||
+    slug.includes("common-resume-mistakes") ||
+    slug.includes("resume-action-verbs") ||
+    slug.includes("career-change") ||
+    slug.includes("experienced-professional")
+  ) {
+    return [
+      {
+        id: "apply-this-guide-with-evidence",
+        heading: "Apply This Guide With Evidence",
+        content: `Treat every resume decision as an evidence decision. Start with the target vacancy, identify the responsibilities and outcomes that appear repeatedly, and place the strongest matching proof near the top. Keep a separate master resume containing complete work history, projects and accurate dates. Tailor a copy for each role instead of adding an oversized skills list to every application.\n\n### A Better Review Sequence\n\n- Read the job description and mark only the requirements you can substantiate.\n- For each priority requirement, write a project or work example that shows context, your contribution and the result.\n- Replace vague task lists with concise action bullets. Include scope, method or result where it is accurate; omit a number if you cannot verify it.\n- Check that job titles, employers, dates, locations and links match supporting records.\n- Use a plain-text export to inspect the document's reading order, then open the visual PDF and verify that headings, bullets and page breaks remain clear.\n- Ask a recruiter or hiring manager in the same field to review one page. Judge feedback against your target role rather than redesigning for every opinion.\n\n### Final Quality Check\n\nA strong document should be easy to skim and easy to verify. Each major claim should be explainable in an interview. If a statement cannot be supported by real work, training or a project, revise it rather than making the wording more impressive. Keep formatting consistent, follow the employer's requested file type and save every submitted version so you can answer follow-up questions accurately.`,
+      },
+      {
+        id: "worked-evidence-example",
+        heading: "Worked Evidence Example",
+        content: `A useful application entry answers three questions: what changed, what you did and how the reviewer can verify it. Keep the wording proportional to your real contribution.\n\n### Example Review\n\nWeak: “Helped improve reporting and worked with stakeholders.”\n\nStronger: “Built a weekly reporting template for two regional teams, reduced preparation time and prepared a clear handoff that managers could reuse.” This becomes credible only if the task, method and claimed outcome are real and explainable.\n\nWhen describing a project, include the problem, inputs, tools, constraints, decisions and outcome. If no accurate number is available, state a verifiable scope: the number of records handled, users served, stakeholders involved, process frequency or project duration.\n\nBefore submission, review every bullet and ask: Did I perform this task, could I demonstrate it, and does it match the vacancy? Remove claims that create more interview risk than value. Keep the final document consistent with your LinkedIn, portfolio and application answers; inconsistency is harder to correct than a short resume.`,
+      },
+    ];
+  }
+
+  return [
+    {
+      id: "practical-next-steps",
+      heading: "Practical Next Steps",
+      content: `Turn this career guide into a short, evidence-based plan. Begin by comparing at least ten current vacancies for the target role. Separate must-have responsibilities from preferred requirements, then assess which skills you already demonstrate and which need a new project or supervised work experience.\n\n### Build a Credible 30-Day Plan\n\n- **Week 1:** collect vacancy examples and record repeated tools, outcomes and eligibility requirements.\n- **Week 2:** complete one small project that matches a real responsibility. Document the problem, your approach, constraints and result.\n- **Week 3:** rewrite the resume and portfolio around evidence rather than task lists. Make your individual contribution clear.\n- **Week 4:** run two role-specific mock interviews, ask for structured feedback and revise weak answers.\n\n### Evaluate Opportunities Carefully\n\nCompare the complete role, not only the title or advertised salary. Confirm location, work arrangement, schedule, probation, reporting line, required credentials and variable compensation. Qualifications and hiring stages vary by employer, seniority and jurisdiction. For regulated work, verify requirements with the relevant employer or professional body.\n\nKeep a simple application log containing the vacancy, date, evidence used, interview feedback and next action. This makes progress measurable and prevents repeated applications with the same weak examples.`,
+    },
+  ];
 }
 
 /* -------------------------------------------------------------------------- */
@@ -55,8 +113,15 @@ export default async function CareerPage({ params }) {
     notFound();
   }
 
-  const sections = career.sections || [];
-  const wordCount = (career.content || "").split(/\s+/).length;
+  const sections = getThinContentExpansion(career).length
+    ? [...(career.sections || []), ...getThinContentExpansion(career)]
+    : career.sections || [];
+  const wordCount = sections
+    .map(section => section.content || "")
+    .join(" ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
   const readTime = Math.max(1, Math.round(wordCount / 200));
 
   // Extract FAQs for Schema if available
