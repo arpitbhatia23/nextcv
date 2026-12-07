@@ -125,7 +125,7 @@ const UserDashboard = () => {
                   </div>
                 </div>
 
-                <div className="relative mx-auto w-full max-w-37.5 md:max-w-none">
+                {/* <div className="relative mx-auto w-full max-w-37.5 md:max-w-none">
                   <Image
                     src="/premium_resume_mockup.png"
                     alt="Resume template preview"
@@ -134,7 +134,7 @@ const UserDashboard = () => {
                     priority
                     className="h-auto w-full object-contain"
                   />
-                </div>
+                </div> */}
               </div>
             </section>
 
