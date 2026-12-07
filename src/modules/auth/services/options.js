@@ -86,6 +86,7 @@ const authOptions = {
           email: user.email,
           role: "user",
           provider: account.provider,
+          image: user.image,
           lastActive: now,
           lastLogin: now,
         });

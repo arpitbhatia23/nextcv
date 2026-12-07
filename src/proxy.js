@@ -18,9 +18,6 @@ export async function proxy(req) {
     return NextResponse.next();
   }
 
-  if (pathname.startsWith("/login")) {
-  }
-
   if (pathname === "/login") {
     const token = await getToken({ req });
 
@@ -33,10 +30,16 @@ export async function proxy(req) {
       return NextResponse.redirect(new URL(safeCallback, req.url));
     }
   }
+  if (pathname === "/") {
+    const token = await getToken({ req });
+    if (token) {
+      return NextResponse.redirect(new URL("/dashboard", req.url));
+    }
+  }
 
   return NextResponse.next();
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/login"],
+  matcher: ["/", "/dashboard/:path*", "/login"],
 };
