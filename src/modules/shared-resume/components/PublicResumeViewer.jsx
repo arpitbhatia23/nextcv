@@ -18,7 +18,6 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 
-// Configure PDF.js worker
 pdfjs.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
 
 export default function PublicResumeViewer({ resume }) {
@@ -33,25 +32,17 @@ export default function PublicResumeViewer({ resume }) {
   const pdfGenRef = useRef(null);
   const viewerContainerRef = useRef(null);
 
-  /*
-   * =====================================================
-   * RESPONSIVE PDF WIDTH
-   * =====================================================
-   */
-
   useEffect(() => {
     const updateWidth = () => {
       if (!viewerContainerRef.current) return;
 
       const available = viewerContainerRef.current.clientWidth - 48;
-
       const optimal = Math.min(Math.max(available, 280), 820);
 
       setContainerWidth(optimal);
     };
 
     updateWidth();
-
     window.addEventListener("resize", updateWidth);
 
     return () => {
@@ -59,18 +50,14 @@ export default function PublicResumeViewer({ resume }) {
     };
   }, []);
 
-  /*
-   * =====================================================
-   * GENERATE PDF
-   * =====================================================
-   */
-
   useEffect(() => {
     let isMounted = true;
 
     const generate = async () => {
       try {
         setLoading(true);
+        setPdfUrl("");
+        setNumPages(null);
 
         const { pdfGenerator } = await import("@/shared/lib/pdfGenerator");
 
@@ -98,20 +85,15 @@ export default function PublicResumeViewer({ resume }) {
 
     if (resume) {
       generate();
+    } else {
+      setLoading(false);
     }
 
     return () => {
       isMounted = false;
-
       pdfGenRef.current?.cleanUp?.();
     };
   }, [resume]);
-
-  /*
-   * =====================================================
-   * COPY PUBLIC LINK
-   * =====================================================
-   */
 
   const handleCopyLink = async () => {
     try {
@@ -124,7 +106,6 @@ export default function PublicResumeViewer({ resume }) {
       }
 
       setCopied(true);
-
       toast.success("Resume link copied to clipboard");
 
       setTimeout(() => {
@@ -135,20 +116,11 @@ export default function PublicResumeViewer({ resume }) {
     }
   };
 
-  /*
-   * =====================================================
-   * DOWNLOAD
-   * =====================================================
-   */
-
   const handleDownload = async () => {
-    if (!pdfGenRef.current || downloading) {
-      return;
-    }
+    if (!pdfGenRef.current || downloading) return;
 
     try {
       setDownloading(true);
-
       toast.info("Preparing PDF download...");
 
       await pdfGenRef.current.downloadPdf();
@@ -156,18 +128,11 @@ export default function PublicResumeViewer({ resume }) {
       toast.success("Download started");
     } catch (err) {
       console.error(err);
-
       toast.error("Failed to download PDF");
     } finally {
       setDownloading(false);
     }
   };
-
-  /*
-   * =====================================================
-   * PRINT
-   * =====================================================
-   */
 
   const handlePrint = () => {
     if (!pdfUrl) return;
@@ -179,12 +144,6 @@ export default function PublicResumeViewer({ resume }) {
       printWindow.print();
     }
   };
-
-  /*
-   * =====================================================
-   * ZOOM
-   * =====================================================
-   */
 
   const zoomIn = () => {
     setScale(s => Math.min(Number((s + 0.15).toFixed(2)), 1.6));
@@ -200,45 +159,41 @@ export default function PublicResumeViewer({ resume }) {
 
   const pageWidth = Math.round(containerWidth * scale);
 
-  /*
-   * =====================================================
-   * RENDER
-   * =====================================================
-   */
+  const buttonBase =
+    "inline-flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B806B]/40 disabled:pointer-events-none disabled:opacity-35";
+
+  const iconButton = `${buttonBase} h-9 w-9 border border-[#DEDAD0] bg-[#FFFEF9] text-[#6E695F] hover:bg-[#F5F3EC] hover:text-[#24231F]`;
 
   return (
-    <div className="landing-theme flex min-h-screen flex-col bg-[#F8F7F3] font-sans text-[#17201C] selection:bg-[#465B9E]/15 selection:text-[#17201C]">
-      {/* =================================================
-          TOP NAVIGATION
-      ================================================= */}
+    <div className="landing-theme flex min-h-screen flex-col bg-[#FFFEF9] font-sans text-[#24231F] selection:bg-[#DCD5C8] selection:text-[#24231F]">
+      {/* Header */}
 
-      <header className="sticky top-0 z-50 border-b border-[#E3E2DC]/90 bg-[#F8F7F3]/92 backdrop-blur-xl">
-        <div className="mx-auto flex min-h-17 w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:gap-4 sm:px-6 lg:px-8">
-          {/* Candidate identity */}
+      <header className="sticky top-0 z-50 border-b border-[#E5E1D8] bg-[#FFFEF9]/95 backdrop-blur-md">
+        <div className="mx-auto flex min-h-17 w-full max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+          {/* Resume identity */}
 
           <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#DCE1F0] bg-[#EEF0F7] text-sm font-semibold text-[#465B9E]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#DCD5C8] bg-[#F5F3EC] font-serif text-base text-[#6E6250]">
               {resume?.name ? resume.name.charAt(0).toUpperCase() : "R"}
             </div>
 
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="truncate text-sm font-semibold tracking-tight text-[#17201C] sm:text-base">
+                <h1 className="truncate text-sm font-medium tracking-tight text-[#24231F] sm:text-base">
                   {resume?.name || "Professional"}
                 </h1>
 
                 {numPages && (
-                  <span className="hidden shrink-0 rounded-full border border-[#E3E2DC] bg-white px-2 py-0.5 text-[10px] font-medium text-[#66706B] sm:inline-flex">
+                  <span className="hidden shrink-0 border border-[#E5E1D8] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#827B70] sm:inline-flex">
                     {numPages} {numPages === 1 ? "page" : "pages"}
                   </span>
                 )}
               </div>
 
-              <p className="flex min-w-0 items-center gap-1.5 truncate text-xs text-[#66706B]">
+              <p className="flex min-w-0 items-center gap-1.5 truncate text-xs text-[#827B70]">
                 {resume?.jobRole ? (
                   <>
-                    <Briefcase className="h-3 w-3 shrink-0 text-[#465B9E]" aria-hidden="true" />
-
+                    <Briefcase className="h-3 w-3 shrink-0" aria-hidden="true" />
                     <span className="truncate">{resume.jobRole}</span>
                   </>
                 ) : (
@@ -250,17 +205,17 @@ export default function PublicResumeViewer({ resume }) {
 
           {/* Toolbar */}
 
-          <div className="flex shrink-0 items-center gap-2">
-            {/* Zoom */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            {/* Zoom controls */}
 
-            <div className="flex items-center rounded-xl border border-[#E3E2DC] bg-white p-1 text-[#66706B] shadow-[0_4px_18px_rgba(23,32,28,0.04)]">
+            <div className="flex items-center border border-[#DEDAD0] bg-[#FFFEF9]">
               <button
                 type="button"
                 onClick={zoomOut}
                 disabled={scale <= 0.65}
                 title="Zoom out"
                 aria-label="Zoom out"
-                className="rounded-lg p-1.5 transition-colors hover:bg-[#F1F0EB] hover:text-[#17201C] disabled:pointer-events-none disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#465B9E]/30"
+                className={`${buttonBase} h-8 w-8 text-[#827B70] hover:bg-[#F5F3EC] hover:text-[#24231F]`}
               >
                 <ZoomOut className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -270,7 +225,7 @@ export default function PublicResumeViewer({ resume }) {
                 onClick={resetZoom}
                 title="Reset zoom"
                 aria-label="Reset zoom"
-                className="min-w-12 px-2 text-xs font-medium tabular-nums text-[#5B625C] transition-colors hover:text-[#465B9E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#465B9E]/30"
+                className="min-w-12 px-1.5 font-mono text-[10px] tabular-nums text-[#6E695F] hover:text-[#24231F]"
               >
                 {Math.round(scale * 100)}%
               </button>
@@ -281,7 +236,7 @@ export default function PublicResumeViewer({ resume }) {
                 disabled={scale >= 1.6}
                 title="Zoom in"
                 aria-label="Zoom in"
-                className="rounded-lg p-1.5 transition-colors hover:bg-[#F1F0EB] hover:text-[#17201C] disabled:pointer-events-none disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#465B9E]/30"
+                className={`${buttonBase} h-8 w-8 text-[#827B70] hover:bg-[#F5F3EC] hover:text-[#24231F]`}
               >
                 <ZoomIn className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -295,7 +250,7 @@ export default function PublicResumeViewer({ resume }) {
               disabled={!pdfUrl}
               title="Print resume"
               aria-label="Print resume"
-              className="hidden h-9 w-9 items-center justify-center rounded-xl border border-[#E3E2DC] bg-white text-[#66706B] transition-all hover:border-[#C8CDD9] hover:bg-[#FAFAF8] hover:text-[#17201C] disabled:pointer-events-none disabled:opacity-40 sm:inline-flex focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#465B9E]/30"
+              className={`${iconButton} hidden sm:inline-flex`}
             >
               <Printer className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -307,18 +262,16 @@ export default function PublicResumeViewer({ resume }) {
               onClick={handleCopyLink}
               aria-label={copied ? "Resume link copied" : "Share resume"}
               aria-pressed={copied}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl border border-[#E3E2DC] bg-white px-3 text-xs font-semibold text-[#17201C] transition-all hover:border-[#C8CDD9] hover:bg-[#FAFAF8] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#465B9E]/30 sm:text-sm"
+              className={`${buttonBase} h-9 gap-1.5 border border-[#DEDAD0] bg-[#FFFEF9] px-3 text-xs font-medium text-[#4D4941] hover:bg-[#F5F3EC]`}
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-[#465B9E]" aria-hidden="true" />
-
+                  <Check className="h-3.5 w-3.5 text-[#6E6250]" aria-hidden="true" />
                   <span className="hidden sm:inline">Copied</span>
                 </>
               ) : (
                 <>
-                  <Share2 className="h-3.5 w-3.5 text-[#66706B]" aria-hidden="true" />
-
+                  <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">Share</span>
                 </>
               )}
@@ -331,7 +284,7 @@ export default function PublicResumeViewer({ resume }) {
               onClick={handleDownload}
               disabled={!pdfUrl || downloading}
               aria-busy={downloading}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-[#465B9E] px-3.5 text-xs font-semibold text-white shadow-[0_6px_20px_rgba(70,91,158,0.18)] transition-all hover:bg-[#344B93] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#465B9E]/40 focus-visible:ring-offset-2 sm:text-sm"
+              className={`${buttonBase} h-9 gap-1.5 bg-[#24231F] px-3.5 text-xs font-medium text-[#FFFEF9] hover:bg-[#3A3832] sm:px-4`}
             >
               <Download
                 className={`h-3.5 w-3.5 ${downloading ? "animate-bounce" : ""}`}
@@ -339,7 +292,7 @@ export default function PublicResumeViewer({ resume }) {
               />
 
               <span className="hidden sm:inline">
-                {downloading ? "Downloading..." : "Download Resume"}
+                {downloading ? "Downloading..." : "Download"}
               </span>
 
               <span className="sm:hidden">{downloading ? "..." : "PDF"}</span>
@@ -348,45 +301,44 @@ export default function PublicResumeViewer({ resume }) {
         </div>
       </header>
 
-      {/* =================================================
-          PDF VIEWER
-      ================================================= */}
+      {/* PDF viewer */}
 
       <main
         ref={viewerContainerRef}
-        className="relative flex flex-1 flex-col items-center overflow-x-auto px-3 py-8 sm:px-6 sm:py-12"
+        className="relative flex flex-1 flex-col items-center overflow-x-auto bg-[#F5F3EC] px-3 py-8 sm:px-6 sm:py-12"
       >
-        {/* Very subtle editorial background */}
+        {/* Editorial viewer label */}
 
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.45] bg-[radial-gradient(circle_at_50%_0%,rgba(70,91,158,0.07),transparent_38%)]"
-          aria-hidden="true"
-        />
+        <div className="relative z-10 mb-6 flex w-full max-w-205 items-center justify-between gap-4">
+          <span className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#8A8377]">
+            Resume preview
+          </span>
+
+          <span className="font-mono text-[9px] tabular-nums text-[#8A8377]">
+            {Math.round(scale * 100)}% zoom
+          </span>
+        </div>
 
         {loading ? (
-          /* =============================================
-             LOADING STATE
-          ============================================== */
+          /* Loading state */
 
           <div className="relative my-auto flex flex-col items-center gap-5 py-24 text-center">
-            <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl border border-[#DCE1F0] bg-white shadow-[0_10px_35px_rgba(23,32,28,0.07)]">
-              <div className="absolute inset-2 rounded-xl border-2 border-[#465B9E]/15" />
-
-              <div className="h-6 w-6 animate-spin rounded-full border-[2.5px] border-[#465B9E] border-t-transparent" />
+            <div className="flex h-12  w-12 items-center justify-center border border-[#DEDAD0] bg-[#FFFEF9]">
+              <div className="h-6 w-6  rounded-full animate-spin border-2 border-[#8B806B] border-t-transparent" />
             </div>
 
-            <div className="space-y-1.5">
-              <h2 className="font-serif text-xl font-medium text-[#17201C]">
+            <div className="space-y-2">
+              <h2 className="font-serif text-2xl font-normal text-[#24231F]">
                 Preparing your resume
               </h2>
 
-              <p className="text-xs text-[#66706B]">Generating a high-quality preview...</p>
+              <p className="font-mono text-[10px] uppercase tracking-wider text-[#8A8377]">
+                Generating preview
+              </p>
             </div>
           </div>
         ) : pdfUrl ? (
-          /* =============================================
-             PDF
-          ============================================== */
+          /* PDF pages */
 
           <div className="relative z-10 flex flex-col items-center">
             <Document
@@ -394,31 +346,34 @@ export default function PublicResumeViewer({ resume }) {
               onLoadSuccess={({ numPages }) => setNumPages(numPages)}
               loading={
                 <div
-                  className="flex items-center justify-center rounded-xl border border-[#E3E2DC] bg-white shadow-[0_12px_40px_rgba(23,32,28,0.07)]"
+                  className="flex items-center justify-center border border-[#E5E1D8] bg-white"
                   style={{
                     width: pageWidth,
                     minHeight: Math.round(pageWidth * 1.414),
                   }}
                 >
                   <div className="flex flex-col items-center gap-3">
-                    <div className="h-7 w-7 animate-spin rounded-full border-2 border-[#465B9E] border-t-transparent" />
+                    <div className="h-7 w-7 animate-spin border-2 border-[#8B806B] border-t-transparent" />
 
-                    <p className="text-xs text-[#66706B]">Loading resume...</p>
+                    <p className="font-mono text-[10px] uppercase tracking-wider text-[#8A8377]">
+                      Loading document
+                    </p>
                   </div>
                 </div>
               }
               error={
-                <div className="max-w-md rounded-2xl border border-[#E3E2DC] bg-white p-8 text-center shadow-[0_12px_40px_rgba(23,32,28,0.06)]">
-                  <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-[#F1F0EB] text-[#465B9E]">
+                <div className="max-w-md border border-[#E5E1D8] bg-[#FFFEF9] p-8 text-center">
+                  <div className="mx-auto flex h-10 w-10 items-center justify-center border border-[#E5E1D8] bg-[#F5F3EC] text-[#6E6250]">
                     <FileCheck className="h-5 w-5" aria-hidden="true" />
                   </div>
 
-                  <h2 className="mt-4 font-serif text-xl font-medium text-[#17201C]">
+                  <h2 className="mt-4 font-serif text-2xl font-normal text-[#24231F]">
                     Preview unavailable
                   </h2>
 
-                  <p className="mt-2 text-sm leading-6 text-[#66706B]">
-                    We couldn't render this resume preview. Please refresh the page and try again.
+                  <p className="mt-2 text-sm leading-6 text-[#827B70]">
+                    We couldn&apos;t render this resume preview. Please refresh the page and try
+                    again.
                   </p>
                 </div>
               }
@@ -426,11 +381,11 @@ export default function PublicResumeViewer({ resume }) {
               {Array.from({
                 length: numPages || 1,
               }).map((_, idx) => (
-                <div key={idx} className="group relative mb-8 last:mb-0 sm:mb-10">
-                  {/* Resume paper */}
+                <div key={idx} className="relative mb-8 last:mb-0 sm:mb-10">
+                  {/* Paper */}
 
                   <div
-                    className="relative overflow-hidden rounded-[2px] bg-white shadow-[0_18px_55px_-16px_rgba(23,32,28,0.24),0_0_0_1px_rgba(23,32,28,0.09)] transition-shadow duration-300 group-hover:shadow-[0_22px_65px_-16px_rgba(23,32,28,0.28),0_0_0_1px_rgba(23,32,28,0.11)]"
+                    className="relative overflow-hidden border border-[#E5E1D8] bg-white"
                     style={{
                       width: pageWidth,
                     }}
@@ -444,11 +399,11 @@ export default function PublicResumeViewer({ resume }) {
                     />
                   </div>
 
-                  {/* Page indicator */}
+                  {/* Page number */}
 
                   {numPages && numPages > 1 && (
-                    <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#E3E2DC] bg-white px-3 py-1 text-[10px] font-medium tabular-nums text-[#66706B] shadow-[0_4px_15px_rgba(23,32,28,0.08)]">
-                      Page {idx + 1} of {numPages}
+                    <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap border border-[#DEDAD0] bg-[#FFFEF9] px-3 py-1 font-mono text-[9px] uppercase tracking-wider text-[#827B70]">
+                      Page {idx + 1} / {numPages}
                     </div>
                   )}
                 </div>
@@ -456,29 +411,25 @@ export default function PublicResumeViewer({ resume }) {
             </Document>
           </div>
         ) : (
-          /* =============================================
-             EMPTY STATE
-          ============================================== */
+          /* Empty state */
 
           <div className="relative my-auto py-24 text-center">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-[#E3E2DC] bg-white text-[#465B9E]">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center border border-[#E5E1D8] bg-[#FFFEF9] text-[#6E6250]">
               <FileCheck className="h-5 w-5" aria-hidden="true" />
             </div>
 
-            <h2 className="mt-5 font-serif text-xl font-medium text-[#17201C]">
+            <h2 className="mt-5 font-serif text-2xl font-normal text-[#24231F]">
               Resume preview unavailable
             </h2>
 
-            <p className="mt-2 text-sm text-[#66706B]">Please refresh the page and try again.</p>
+            <p className="mt-2 text-sm text-[#827B70]">Please refresh the page and try again.</p>
           </div>
         )}
       </main>
 
-      {/* =================================================
-          FLOATING NEXTCV CTA
-      ================================================= */}
+      {/* NextCV footer */}
 
-      <footer className="mt-auto border-t border-[#E3E2DC] bg-white/80 px-4 py-5 sm:px-6">
+      <footer className="mt-auto border-t border-[#E5E1D8] bg-[#FFFEF9] px-4 py-5 sm:px-6">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
           {/* Brand */}
 
@@ -486,24 +437,24 @@ export default function PublicResumeViewer({ resume }) {
             href="/ai-resume-builder"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-w-0 items-center gap-3 pl-1 group"
+            className="group flex min-w-0 items-center gap-3"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E3E2DC] bg-[#F8F7F3] p-1.5 transition-colors group-hover:border-[#C8CDD9]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center border border-[#E5E1D8] bg-[#F5F3EC] p-1.5">
               <Image
                 src="/logos/nextcvlogo.png"
                 alt="NextCV"
                 width={22}
                 height={22}
-                className="object-contain opacity-70"
+                className="object-contain opacity-75"
               />
             </div>
 
             <div className="hidden min-w-0 sm:block">
-              <span className="block text-sm font-semibold tracking-tight text-[#17201C] transition-colors group-hover:text-[#465B9E]">
+              <span className="block text-sm font-medium tracking-tight text-[#24231F] group-hover:text-[#6E6250]">
                 NextCV
               </span>
 
-              <span className="block truncate text-[11px] text-[#8A908B]">
+              <span className="block truncate font-mono text-[9px] uppercase tracking-wider text-[#8A8377]">
                 Build and refine your resume
               </span>
             </div>
@@ -512,7 +463,7 @@ export default function PublicResumeViewer({ resume }) {
           {/* CTA */}
 
           <div className="flex shrink-0 items-center gap-3">
-            <span className="hidden text-xs text-[#66706B] lg:inline">
+            <span className="hidden text-xs text-[#827B70] lg:inline">
               Create your own professional resume
             </span>
 
@@ -520,9 +471,9 @@ export default function PublicResumeViewer({ resume }) {
               href="/ai-resume-builder"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-[#17201C] px-3.5 text-xs font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-[#2B3530] active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#465B9E]/40 focus-visible:ring-offset-2 sm:px-4 sm:text-sm"
+              className="inline-flex h-9 items-center justify-center gap-1.5 bg-[#24231F] px-3.5 text-xs font-medium text-[#FFFEF9] transition-colors hover:bg-[#3A3832] sm:px-4 sm:text-sm"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#AAB5D9]" aria-hidden="true" />
+              <Sparkles className="h-3.5 w-3.5 text-[#DCD5C8]" aria-hidden="true" />
 
               <span className="hidden xs:inline">Build Your Resume</span>
 

@@ -30,7 +30,6 @@ export default function ShareResumeModal({ isOpen, onClose, resume }) {
   const [error, setError] = useState("");
   const [confirmDelete, setConfirmDelete] = useState(false);
 
-  // Fetch existing share link when modal opens. Reset state when closed or resume changes.
   useEffect(() => {
     let isMounted = true;
 
@@ -60,16 +59,15 @@ export default function ShareResumeModal({ isOpen, onClose, resume }) {
           setShareUrl(`${origin}/r/${res.data.data.slug}`);
           setIsPublic(res.data.data.isPublic !== false);
         } else {
-          // No share link exists yet
           setShareUrl("");
           setIsPublic(true);
         }
       } catch (err) {
         if (!isMounted) return;
+
         const status = axios.isAxiosError(err) ? err.response?.status : undefined;
 
         if (status === 404) {
-          // Record does not exist yet; show Generate Share Link
           setShareUrl("");
           setIsPublic(true);
         } else {
@@ -78,12 +76,11 @@ export default function ShareResumeModal({ isOpen, onClose, resume }) {
             (status === 403
               ? "You do not have permission to view this resume's sharing status."
               : "Could not load sharing status.");
+
           setError(message);
         }
       } finally {
-        if (isMounted) {
-          setInitialLoading(false);
-        }
+        if (isMounted) setInitialLoading(false);
       }
     };
 
@@ -94,7 +91,6 @@ export default function ShareResumeModal({ isOpen, onClose, resume }) {
     };
   }, [isOpen, resume?._id]);
 
-  // Generate the public link only after an explicit user action.
   const handleGenerateLink = async () => {
     if (!resume?._id || loading || actionLoading || initialLoading) return;
 
@@ -215,22 +211,32 @@ export default function ShareResumeModal({ isOpen, onClose, resume }) {
 
   const hasShareLink = Boolean(shareUrl);
 
+  const iconBox =
+    "flex items-center justify-center border border-[#E5E1D8] bg-[#F5F3EC] text-[#24231F]";
+
+  const labelStyle = "font-mono text-[10px] uppercase tracking-[0.14em] text-[#77746D]";
+
+  const primaryButton =
+    "h-11 w-full gap-2 rounded-none bg-[#24231F] text-[#FFFEF9] text-xs font-medium hover:bg-[#3A3933]";
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#1C2333]/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-      <div className="relative w-full max-w-lg bg-white rounded-none shadow-2xl overflow-hidden border border-slate-200 animate-in zoom-in-95 duration-200">
-        {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-slate-100 bg-slate-50/70">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-none bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600">
-              <Share2 className="w-4 h-4" />
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#24231F]/65 p-4 backdrop-blur-[3px] animate-in fade-in duration-200">
+      <div className="relative flex max-h-[90vh] w-full max-w-lg flex-col overflow-hidden border border-[#DCD8CE] bg-[#FFFEF9] shadow-xl animate-in zoom-in-95 duration-200">
+        {/* Editorial header */}
+        <div className="flex items-start justify-between border-b border-[#E5E1D8] px-5 py-5 sm:px-7">
+          <div className="flex items-start gap-3">
+            <div className={`${iconBox} h-9 w-9 shrink-0`}>
+              <Share2 className="h-4 w-4" />
             </div>
 
-            <div>
-              <h3 className="font-semibold text-sm sm:text-base text-slate-900 leading-tight">
-                Share Resume Publicly
+            <div className="space-y-1">
+              <p className={labelStyle}>NextCV / Resume tools</p>
+              <h3 className="font-serif text-xl leading-tight tracking-tight text-[#24231F] sm:text-2xl">
+                Share your resume
               </h3>
-              <p className="text-xs text-slate-500">
-                {resume?.name || "Professional"} • Public Web Link
+              <p className="text-xs text-[#77746D]">
+                {resume?.name || "Professional"} <span className="mx-1 text-[#B8B3A8]">/</span>
+                Public profile
               </p>
             </div>
           </div>
@@ -239,69 +245,73 @@ export default function ShareResumeModal({ isOpen, onClose, resume }) {
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-none text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="flex h-8 w-8 items-center justify-center text-[#77746D] transition-colors hover:bg-[#F5F3EC] hover:text-[#24231F]"
           >
-            <X className="w-4 h-4" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Body */}
-        <div className="p-6 space-y-5">
+        <div className="overflow-y-auto px-5 py-6 sm:px-7">
           {initialLoading ? (
-            <div className="py-8 flex flex-col items-center justify-center gap-3 text-center">
-              <Loader2 className="w-7 h-7 text-indigo-600 animate-spin" />
-              <p className="text-xs text-slate-500">Checking sharing status...</p>
+            <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
+              <Loader2 className="h-6 w-6 animate-spin text-[#77746D]" />
+              <p className="text-xs text-[#77746D]">Checking sharing status...</p>
             </div>
           ) : loading ? (
-            <div className="py-8 flex flex-col items-center justify-center gap-3 text-center">
-              <Loader2 className="w-7 h-7 text-indigo-600 animate-spin" />
-              <p className="text-xs text-slate-500">Generating secure public link...</p>
+            <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
+              <Loader2 className="h-6 w-6 animate-spin text-[#77746D]" />
+              <p className="text-xs text-[#77746D]">Generating your public link...</p>
             </div>
           ) : error && !hasShareLink ? (
-            <div className="p-4 rounded-none bg-amber-50 border border-amber-200/80 flex items-start gap-3 text-amber-900">
-              <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+            <div className="border border-[#D9C8A7] bg-[#F8F1E5] p-4 text-[#5D492B]">
+              <div className="flex items-start gap-3">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
 
-              <div className="text-xs space-y-1">
-                <p className="font-semibold text-amber-950">Sharing Unavailable</p>
-                <p className="text-amber-800 leading-relaxed">{error}</p>
-                <Button
-                  type="button"
-                  onClick={() => setError("")}
-                  variant="outline"
-                  size="sm"
-                  className="mt-2 rounded-none"
-                >
-                  Dismiss
-                </Button>
+                <div className="space-y-2">
+                  <p className="font-serif text-base">Sharing unavailable</p>
+                  <p className="text-xs leading-relaxed">{error}</p>
+
+                  <Button
+                    type="button"
+                    onClick={() => setError("")}
+                    variant="outline"
+                    size="sm"
+                    className="h-8 rounded-none border-[#CDBB9B] bg-transparent text-xs text-[#5D492B] hover:bg-[#F0E5D2]"
+                  >
+                    Dismiss
+                  </Button>
+                </div>
               </div>
             </div>
           ) : !hasShareLink ? (
-            <div className="py-5 space-y-5">
-              <div className="flex justify-center">
-                <div className="w-14 h-14 rounded-none bg-indigo-50 border border-indigo-100 flex items-center justify-center">
-                  <Link2 className="w-7 h-7 text-indigo-600" />
+            <div className="space-y-6 py-3">
+              <div className="flex items-center gap-4">
+                <div className={`${iconBox} h-14 w-14 shrink-0`}>
+                  <Link2 className="h-6 w-6" />
+                </div>
+
+                <div>
+                  <p className={labelStyle}>Your resume, online</p>
+                  <h4 className="mt-1 font-serif text-xl leading-tight text-[#24231F]">
+                    Create a public resume link
+                  </h4>
                 </div>
               </div>
 
-              <div className="text-center space-y-2">
-                <h4 className="text-base font-semibold text-slate-900">
-                  Create your public resume link
-                </h4>
+              <p className="text-sm leading-6 text-[#66635C]">
+                Let recruiters and others view your resume through a private, shareable URL—without
+                asking them to sign in.
+              </p>
 
-                <p className="text-sm text-slate-500 leading-relaxed">
-                  Generate a shareable link so recruiters and others can view your resume without
-                  signing in.
-                </p>
-              </div>
-
-              <div className="p-3.5 rounded-none bg-indigo-50/60 border border-indigo-100 text-indigo-950 space-y-1.5">
-                <div className="flex items-center gap-1.5 font-medium text-xs text-indigo-900">
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                  <span>Public Resume Profile</span>
+              <div className="border-y border-[#E5E1D8] py-4">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 text-[#77746D]" />
+                  <p className="text-xs font-medium text-[#24231F]">You remain in control</p>
                 </div>
 
-                <p className="text-[11px] text-indigo-800/80 leading-relaxed">
-                  You control sharing. You can pause public access or delete the link later.
+                <p className="mt-2 text-xs leading-5 text-[#77746D]">
+                  You can pause public access or delete the link whenever you need to.
                 </p>
               </div>
 
@@ -309,58 +319,58 @@ export default function ShareResumeModal({ isOpen, onClose, resume }) {
                 type="button"
                 onClick={handleGenerateLink}
                 disabled={!resume?._id || loading}
-                className="w-full h-10 gap-2 rounded-none bg-[#1C2333] hover:bg-slate-800 text-white text-sm"
+                className={primaryButton}
               >
-                <Share2 className="w-4 h-4" />
-                Generate Share Link
+                <Share2 className="h-4 w-4" />
+                Generate share link
               </Button>
             </div>
           ) : (
-            <div className="space-y-4">
-              {/* URL and status */}
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <label className="text-xs font-medium text-slate-700 flex items-center gap-1.5">
-                    <Globe className="w-3.5 h-3.5 text-slate-400" />
-                    <span>Public View URL</span>
+            <div className="space-y-5">
+              {/* Link and status */}
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="flex items-center gap-2 text-xs font-medium text-[#24231F]">
+                    <Globe className="h-3.5 w-3.5 text-[#77746D]" />
+                    Public view URL
                   </label>
 
                   {isPublic ? (
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                      <span className="w-1.5 h-1.5 rounded-none bg-emerald-500 animate-pulse" />
-                      Live &amp; Public
+                    <span className="inline-flex items-center gap-1.5 border border-[#B8C9B6] bg-[#EDF2EA] px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-[#405B3D]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#66845F]" />
+                      Live
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none text-[11px] font-medium bg-amber-50 text-amber-700 border border-amber-200">
-                      <Pause className="w-3 h-3 text-amber-600" />
-                      Paused (Private)
+                    <span className="inline-flex items-center gap-1.5 border border-[#D9C8A7] bg-[#F8F1E5] px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-[#765B32]">
+                      <Pause className="h-3 w-3" />
+                      Paused
                     </span>
                   )}
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-stretch gap-2">
                   <input
                     type="text"
                     readOnly
                     value={shareUrl}
                     aria-label="Public resume URL"
-                    className="min-w-0 flex-1 px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-none text-slate-700 select-all focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500"
+                    className="min-w-0 flex-1 border border-[#DCD8CE] bg-[#F5F3EC] px-3 py-2.5 font-mono text-[11px] text-[#55524B] outline-none focus:border-[#77746D] focus:ring-1 focus:ring-[#77746D]/20"
                   />
 
                   <Button
                     type="button"
                     onClick={handleManualCopy}
                     size="sm"
-                    className="shrink-0 gap-1.5 text-xs bg-[#1C2333] hover:bg-slate-800 text-white rounded-none h-9"
+                    className="h-auto min-h-10 shrink-0 gap-1.5 rounded-none bg-[#24231F] px-3 text-xs text-[#FFFEF9] hover:bg-[#3A3933]"
                   >
                     {copied ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <Check className="h-3.5 w-3.5" />
                         <span>Copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="w-3.5 h-3.5" />
+                        <Copy className="h-3.5 w-3.5" />
                         <span>Copy</span>
                       </>
                     )}
@@ -370,36 +380,36 @@ export default function ShareResumeModal({ isOpen, onClose, resume }) {
 
               {/* Paused notice */}
               {!isPublic && (
-                <div className="p-3 rounded-none bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                <div className="flex items-start gap-2 border border-[#D9C8A7] bg-[#F8F1E5] p-3 text-xs leading-5 text-[#765B32]">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>
-                    Resume sharing is currently <strong>paused</strong>. Anyone visiting this link
-                    will see a private notice until you resume.
+                    Sharing is paused. Anyone visiting this link will see a private notice until you
+                    resume sharing.
                   </span>
                 </div>
               )}
 
               {/* Sharing controls */}
-              <div className="p-3.5 rounded-none bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-y border-[#E5E1D8] py-4">
                 <Button
                   type="button"
                   onClick={handleTogglePause}
                   disabled={actionLoading}
                   variant="outline"
                   size="sm"
-                  className="text-xs h-8 gap-1.5 border-slate-300 hover:bg-white rounded-none"
+                  className="h-9 gap-2 rounded-none border-[#DCD8CE] bg-transparent px-3 text-xs text-[#24231F] hover:bg-[#F5F3EC]"
                 >
                   {actionLoading ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
                   ) : isPublic ? (
                     <>
-                      <Pause className="w-3.5 h-3.5 text-amber-600" />
-                      <span>Pause Sharing</span>
+                      <Pause className="h-3.5 w-3.5 text-[#8A6B38]" />
+                      <span>Pause sharing</span>
                     </>
                   ) : (
                     <>
-                      <Play className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Resume Sharing</span>
+                      <Play className="h-3.5 w-3.5 text-[#587451]" />
+                      <span>Resume sharing</span>
                     </>
                   )}
                 </Button>
@@ -411,23 +421,25 @@ export default function ShareResumeModal({ isOpen, onClose, resume }) {
                     disabled={actionLoading}
                     variant="ghost"
                     size="sm"
-                    className="text-xs h-8 gap-1.5 text-rose-600 hover:text-rose-700 hover:bg-rose-50 rounded-none"
+                    className="h-9 gap-1.5 rounded-none px-2 text-xs text-[#9A5148] hover:bg-[#F7ECE9] hover:text-[#813D35]"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                    <span>Delete Link</span>
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Delete link
                   </Button>
                 ) : (
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold text-rose-600">Delete?</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-[10px] uppercase tracking-wide text-[#9A5148]">
+                      Delete link?
+                    </span>
 
                     <Button
                       type="button"
                       onClick={handleDeleteSharedLink}
                       disabled={actionLoading}
                       size="sm"
-                      className="text-xs h-7 px-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-none"
+                      className="h-8 rounded-none bg-[#9A5148] px-3 text-xs text-white hover:bg-[#813D35]"
                     >
-                      {actionLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : "Confirm"}
+                      {actionLoading ? <Loader2 className="h-3 w-3 animate-spin" /> : "Confirm"}
                     </Button>
 
                     <Button
@@ -436,7 +448,7 @@ export default function ShareResumeModal({ isOpen, onClose, resume }) {
                       disabled={actionLoading}
                       variant="outline"
                       size="sm"
-                      className="text-xs h-7 px-2 text-slate-600 rounded-none"
+                      className="h-8 rounded-none border-[#DCD8CE] px-3 text-xs text-[#55524B]"
                     >
                       Cancel
                     </Button>
@@ -445,37 +457,43 @@ export default function ShareResumeModal({ isOpen, onClose, resume }) {
               </div>
 
               {/* Information */}
-              <div className="p-3.5 rounded-none bg-indigo-50/60 border border-indigo-100 text-indigo-950 space-y-1.5">
-                <div className="flex items-center gap-1.5 font-medium text-xs text-indigo-900">
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                  <span>NextCV Public Resume Profile</span>
+              <div className="space-y-2">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-3.5 w-3.5 text-[#77746D]" />
+                  <p className={labelStyle}>Public resume profile</p>
                 </div>
 
-                <p className="text-[11px] text-indigo-800/80 leading-relaxed">
+                <p className="text-xs leading-5 text-[#77746D]">
                   Anyone with this link can view your resume and download it without requiring an
                   account.
                 </p>
               </div>
 
-              {error && <p className="text-xs text-rose-600">{error}</p>}
+              {error && (
+                <p className="border-l-2 border-[#9A5148] pl-3 text-xs leading-5 text-[#9A5148]">
+                  {error}
+                </p>
+              )}
             </div>
           )}
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-3 border-t border-[#E5E1D8] bg-[#F5F3EC] px-5 py-4 sm:px-7">
           {hasShareLink && !error ? (
             <a
               href={shareUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-800 transition-colors"
+              className="inline-flex items-center gap-2 text-xs text-[#55524B] underline decoration-[#B8B3A8] underline-offset-4 transition-colors hover:text-[#24231F]"
             >
-              <span>Preview Public Page</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Preview public page</span>
+              <ExternalLink className="h-3.5 w-3.5" />
             </a>
           ) : (
-            <span className="text-[11px] text-slate-400">NextCV Resume Sharing</span>
+            <span className="font-mono text-[10px] uppercase tracking-wide text-[#99958C]">
+              NextCV / Resume sharing
+            </span>
           )}
 
           <Button
@@ -483,7 +501,7 @@ export default function ShareResumeModal({ isOpen, onClose, resume }) {
             onClick={onClose}
             variant="outline"
             size="sm"
-            className="text-xs rounded-none"
+            className="h-9 rounded-none border-[#DCD8CE] bg-transparent px-4 text-xs text-[#24231F] hover:bg-[#FFFEF9]"
           >
             Close
           </Button>
