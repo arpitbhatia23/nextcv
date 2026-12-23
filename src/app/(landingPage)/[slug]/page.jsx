@@ -379,7 +379,7 @@ export default async function SeoPage({ params }) {
       <header className="mx-auto max-w-7xl px-5 pb-10 pt-28 sm:px-8 sm:pb-14 sm:pt-36 lg:px-10">
         <div className="max-w-5xl">
           <div className="mb-8 flex items-center gap-3 font-(--font-mono) text-[10px] uppercase tracking-[0.12em] text-[#77766E]">
-            <Link href="/career-guides" className="transition-colors hover:text-[#24231F]">
+            <Link href="/career" className="transition-colors hover:text-[#24231F]">
               Career guides
             </Link>
             <span className="h-px w-6 bg-[#DCD9D0]" />
@@ -413,7 +413,7 @@ export default async function SeoPage({ params }) {
             </div>
 
             <Link
-              href={showTemplates ? "/templates" : "/ats-resume-builder"}
+              href={showTemplates ? "/templates" : "/dashboard/builder"}
               className="inline-flex items-center gap-2 self-start font-medium text-[#24231F] transition-colors hover:text-[#77766E]"
             >
               {showTemplates ? "View templates" : "Build a resume"}

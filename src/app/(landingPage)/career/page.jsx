@@ -558,7 +558,7 @@ export default async function CareerList({ searchParams }) {
 
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <Link
-                href="/ats-resume-builder"
+                href="/dashboard/builder"
                 className="inline-flex items-center justify-center gap-2 bg-black px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#24231F]"
               >
                 Build ATS Resume Free
