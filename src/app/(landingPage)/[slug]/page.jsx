@@ -26,6 +26,31 @@ const monoFont = IBM_Plex_Mono({
 
 const getPage = slug => seoPages.find(page => page.slug === slug);
 
+const ARTICLE_DATE_PATTERN =
+  /^\d{4}-\d{2}-\d{2}(?:T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2}))?$/;
+const articleDateFormatter = new Intl.DateTimeFormat("en-IN", {
+  dateStyle: "long",
+  timeZone: "UTC",
+});
+
+function getArticleDate(value) {
+  if (
+    typeof value !== "string" ||
+    !ARTICLE_DATE_PATTERN.test(value) ||
+    !Number.isFinite(Date.parse(value))
+  ) {
+    return undefined;
+  }
+
+  const day = value.slice(0, 10);
+  const calendarDate = new Date(`${day}T00:00:00Z`);
+  if (!Number.isFinite(calendarDate.getTime()) || !calendarDate.toISOString().startsWith(day)) {
+    return undefined;
+  }
+
+  return { value, day, label: articleDateFormatter.format(calendarDate) };
+}
+
 const RELATED_GUIDE_LIMIT = 5;
 
 const RELATED_GUIDE_STOP_WORDS = new Set([
@@ -315,6 +340,8 @@ export default async function SeoPage({ params }) {
   );
 
   const readTime = Math.max(3, Math.ceil(totalWords / 200));
+  const publishedDate = getArticleDate(page.publishedAt);
+  const updatedDate = getArticleDate(page.contentUpdatedAt);
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -329,26 +356,41 @@ export default async function SeoPage({ params }) {
     })),
   };
 
+  const now = new Date().toISOString();
+
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
+
     headline: page.h1 || page.title,
     description: page.description,
     inLanguage: "en-IN",
+
+    datePublished: page.publishedAt ? new Date(page.publishedAt).toISOString() : now,
+
+    dateModified: page.updatedAt
+      ? new Date(page.updatedAt).toISOString()
+      : page.publishedAt
+        ? new Date(page.publishedAt).toISOString()
+        : now,
+
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `https://www.nextcv.in/${page.slug}`,
     },
+
     author: {
       "@type": "Organization",
       name: "NextCV Editorial Team",
       url: "https://www.nextcv.in/about-us",
     },
+
     publisher: {
       "@type": "Organization",
       name: "NextCV",
       url: "https://www.nextcv.in",
     },
+
     keywords: Array.isArray(page.keywords) ? page.keywords.join(", ") : undefined,
   };
 
@@ -375,6 +417,25 @@ export default async function SeoPage({ params }) {
     <div
       className={`${editorial.variable} ${bodyFont.variable} ${monoFont.variable} min-h-screen bg-[#FFFEF9] font-(--font-body) text-[#24231F] selection:bg-[#E5E1D7] selection:text-[#24231F]`}
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+
       {/* Editorial article header */}
       <header className="mx-auto max-w-7xl px-5 pb-10 pt-28 sm:px-8 sm:pb-14 sm:pt-36 lg:px-10">
         <div className="max-w-5xl">
@@ -399,6 +460,28 @@ export default async function SeoPage({ params }) {
               <Link href="/about-us" className="font-medium text-[#24231F] hover:underline">
                 NextCV Editorial Team
               </Link>
+
+              {publishedDate && (
+                <>
+                  <span aria-hidden="true" className="hidden text-[#C1BDB3] sm:inline">
+                    /
+                  </span>
+                  <span>
+                    Published <time dateTime={publishedDate.value}>{publishedDate.label}</time>
+                  </span>
+                </>
+              )}
+
+              {updatedDate && updatedDate.day !== publishedDate?.day && (
+                <>
+                  <span aria-hidden="true" className="hidden text-[#C1BDB3] sm:inline">
+                    /
+                  </span>
+                  <span>
+                    Updated <time dateTime={updatedDate.value}>{updatedDate.label}</time>
+                  </span>
+                </>
+              )}
 
               <span className="hidden text-[#C1BDB3] sm:inline">/</span>
 
