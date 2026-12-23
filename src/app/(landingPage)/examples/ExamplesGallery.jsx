@@ -176,7 +176,7 @@ export const EXAMPLES_DATA = [
     expLevel: "Fresher / 0 Exp",
     atsScore: 93,
     templateName: "Bright Finance Template",
-    templateImg: "/minimalist.webp",
+    templateImg: "/milimalist.webp",
     summary:
       "Aspiring finance professional with knowledge of financial statements, invoice processing, Excel analysis, and core accounting functions. Motivated to support business finance operations.",
     skills: ["Finance", "Excel", "Accounts", "Invoices", "Reporting", "Cash Flow", "MS Office"],
