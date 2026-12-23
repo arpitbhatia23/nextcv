@@ -427,7 +427,7 @@ export default function ATSCheckerPage() {
               </p>
 
               <Link
-                href="/ats-resume-builder"
+                href="/dashboard/builder"
                 className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#68769D] transition hover:text-[#455781]"
               >
                 Use ATS Resume Builder
@@ -498,7 +498,7 @@ export default function ATSCheckerPage() {
                 non-standard section titles that confuse ATS bots.
               </p>
               <Link
-                href="/ats-resume-builder"
+                href="/dashboard/builder"
                 className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-[#68769D] hover:text-[#455781]"
               >
                 Rebuild with ATS template <ArrowRight className="h-3.5 w-3.5" />
@@ -614,7 +614,7 @@ export default function ATSCheckerPage() {
                 Our resume templates are engineered specifically to avoid all 5 parsing pitfalls.
               </p>
               <Link
-                href="/ats-resume-builder"
+                href="/dashboard/builder"
                 className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#68769D] hover:text-[#455781]"
               >
                 Build ATS-Friendly Resume <ArrowRight className="h-3.5 w-3.5" />
@@ -688,7 +688,7 @@ export default function ATSCheckerPage() {
             </div>
 
             <Link
-              href="/ai-cover-letter-builder"
+              href="/ai-cover-letter-generator"
               className={`${buttonClass} shrink-0 bg-black text-white hover:bg-[#24231F]`}
             >
               Generate AI Cover Letter
@@ -899,7 +899,7 @@ export default function ATSCheckerPage() {
 
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
-                href="/ats-resume-builder"
+                href="/dashboard/builder"
                 aria-label="Build ATS-friendly resume"
                 className={`${buttonClass} w-full bg-black text-white hover:bg-[#24231F] sm:w-auto`}
               >
