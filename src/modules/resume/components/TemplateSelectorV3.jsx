@@ -152,7 +152,7 @@ const TemplateSelectorV3 = ({ onSelect, next }) => {
 
       <div className="mx-auto max-w-450 space-y-10 sm:space-y-12">
         {/* Page heading */}
-        <header className="flex flex-col gap-6 border-b border-[#EAE8E0] pb-8 sm:flex-row sm:items-end sm:justify-between sm:pb-10">
+        <header className="border-b border-[#EAE8E0] pb-8 sm:pb-10">
           <div className="max-w-3xl">
             <div className="mb-5 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.17em] text-[#777970]">
               <span className="h-px w-8 bg-[#777970]" />
@@ -168,11 +168,6 @@ const TemplateSelectorV3 = ({ onSelect, next }) => {
               Choose a design that fits your career. You can add your details and make it your own
               in the next step.
             </p>
-          </div>
-
-          <div className="flex items-center gap-2 pb-1 text-xs text-[#777970]">
-            <Check className="h-3.5 w-3.5" />
-            <span>Preview before you choose</span>
           </div>
         </header>
 
@@ -193,7 +188,7 @@ const TemplateSelectorV3 = ({ onSelect, next }) => {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-x-6 sm:grid-cols-4 sm:gap-x-10 lg:max-w-5xl">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4 lg:max-w-5xl">
             {tierTabs.map(tier => {
               const active = activeTier === tier.key;
               const TierIcon = tier.icon;
@@ -204,10 +199,10 @@ const TemplateSelectorV3 = ({ onSelect, next }) => {
                   type="button"
                   onClick={() => changeTier(tier.key)}
                   aria-pressed={active}
-                  className={`group relative flex items-start gap-3 border-b-2 py-4 text-left transition-colors sm:py-5 ${
+                  className={`flex items-start gap-2 rounded-md border px-2 py-4 text-left transition-colors sm:gap-3 sm:px-3 sm:py-5 ${
                     active
-                      ? "border-[#24231F] text-[#24231F]"
-                      : "border-transparent text-[#777970] hover:text-[#24231F]"
+                      ? "border-[#24231F] bg-[#F5F3EC] text-[#24231F]"
+                      : "border-[#EAE8E0] text-[#777970] hover:border-[#929087] hover:text-[#24231F]"
                   }`}
                 >
                   <TierIcon
@@ -251,7 +246,7 @@ const TemplateSelectorV3 = ({ onSelect, next }) => {
             </div>
 
             <div className="flex flex-wrap gap-x-6 gap-y-3 sm:max-w-md sm:justify-end sm:pt-5">
-              {currentTier.included.map(item => {
+              {[...currentTier.included, "Preview before you choose"].map(item => {
                 const isPortfolio = item.toLowerCase().includes("portfolio");
                 const isShareable = item.toLowerCase().includes("shareable");
                 const FeatureIcon = isPortfolio ? Globe : isShareable ? Link2 : Check;
@@ -319,7 +314,7 @@ const TemplateSelectorV3 = ({ onSelect, next }) => {
                 const originalPrice = templateData?.price ?? 149;
 
                 return (
-                  <article key={key} className="group min-w-0">
+                  <article key={key} className="group flex min-w-0 flex-col">
                     <button
                       type="button"
                       onClick={() => handleSelect(key)}
@@ -367,25 +362,23 @@ const TemplateSelectorV3 = ({ onSelect, next }) => {
                     </button>
 
                     <div className="pt-3">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <h3 className="truncate text-sm font-medium text-[#24231F]" title={label}>
-                            {label}
-                          </h3>
+                      <span className="block font-mono text-[9px] uppercase tracking-wider text-[#929087]">
+                        {tier}
+                      </span>
 
-                          {templateData?.tag && (
-                            <p className="mt-1 text-[10px] leading-4 text-[#777970]">
-                              {templateData.tag}
-                            </p>
-                          )}
-                        </div>
+                      <h3 className="wrap-break-word text-sm font-medium text-[#24231F]">
+                        {label}
+                      </h3>
 
-                        <span className="shrink-0 font-mono text-[9px] uppercase tracking-wider text-[#929087]">
-                          {tier}
-                        </span>
-                      </div>
+                      {templateData?.tag && (
+                        <p className="mt-1 text-[10px] leading-4 text-[#777970]">
+                          {templateData.tag}
+                        </p>
+                      )}
+                    </div>
 
-                      <div className="mt-3 flex items-baseline gap-2">
+                    <div className="mt-auto pt-3">
+                      <div className="flex items-baseline gap-2">
                         <span className="text-sm font-medium text-[#24231F]">
                           ₹{discountedPrice}
                         </span>
@@ -399,24 +392,24 @@ const TemplateSelectorV3 = ({ onSelect, next }) => {
 
                       <p className="mt-1 text-[10px] text-[#777970]">One-time payment</p>
 
-                      <button
+                      <Button
                         type="button"
                         onClick={() => handleSelect(key)}
                         disabled={isPending}
-                        className={`mt-3 flex w-full items-center justify-between border-t py-2.5 text-xs transition-colors ${
+                        className={`mt-3 h-auto min-h-9 w-full justify-between gap-2 whitespace-normal border px-2 py-2 text-left text-xs ${
                           isSelected
-                            ? "border-[#24231F] text-[#24231F]"
-                            : "border-[#EAE8E0] text-[#777970] hover:border-[#24231F] hover:text-[#24231F]"
+                            ? "border-[#24231F] bg-[#F5F3EC] text-[#24231F] hover:bg-[#F5F3EC]"
+                            : "border-[#24231F] bg-[#24231F] text-[#FFFEF9] hover:bg-[#3A3934]"
                         }`}
                       >
                         <span>{isSelected ? "Selected" : "Choose design"}</span>
 
                         {isSelected ? (
-                          <Check className="h-3.5 w-3.5" />
+                          <Check className="h-3.5 w-3.5 shrink-0" />
                         ) : (
-                          <ArrowRight className="h-3.5 w-3.5" />
+                          <ArrowRight className="h-3.5 w-3.5 shrink-0" />
                         )}
-                      </button>
+                      </Button>
                     </div>
                   </article>
                 );
