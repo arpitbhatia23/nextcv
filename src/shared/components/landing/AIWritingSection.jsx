@@ -104,7 +104,7 @@ export default function AIWritingSection() {
 
             <Link
               href="/ai-writer"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[#24231F] underline decoration-[#A5A59B] underline-offset-4 transition-colors hover:text-[#62645D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24231F]"
+              className="mt-8 inline-flex min-h-11 items-center gap-2 bg-black px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#3A3933] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24231F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFEF9]"
             >
               Explore AI Writer
               <ArrowUpRight aria-hidden="true" className="h-4 w-4" />

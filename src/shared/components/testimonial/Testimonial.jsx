@@ -165,7 +165,7 @@ export default function TestimonialCarousel() {
 
             <Link
               href="/dashboard/builder"
-              className="mt-5 inline-flex items-center justify-center border border-[#24231F] px-6 py-3 text-sm font-semibold text-[#24231F] transition-colors hover:bg-[#24231F] hover:text-[#FFFEF9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24231F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFEF9]"
+              className="mt-5 inline-flex items-center justify-center border  px-6 py-3 text-sm font-semibold  bg-[#24231F] text-[#FFFEF9] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#24231F] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFFEF9]"
             >
               Build My Resume <span className="ml-2">→</span>
             </Link>

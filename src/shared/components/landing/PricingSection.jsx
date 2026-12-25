@@ -54,12 +54,13 @@ export default function PricingSection() {
           </div>
 
           <div>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-4">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-5 divide-x-2 divide-[#EAE8E0] sm:grid-cols-4 ">
+              {" "}
               {resumeTemplateCatalog.map(tier => {
                 const price = Math.min(...tier.templates.map(template => template.priceDiscounted));
 
                 return (
-                  <div key={tier.tierName} className="border-t border-[#EAE8E0] pt-3">
+                  <div key={tier.tierName} className=" pt-3">
                     <p className="text-[10px] font-medium text-[#777970]">{tier.tierName}</p>
                     <p className="mt-1 font-serif text-xl text-[#24231F]">₹{price}</p>
                     <p className="mt-1 text-[10px] text-[#777970]">one-time</p>
