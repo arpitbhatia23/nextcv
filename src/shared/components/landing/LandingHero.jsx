@@ -16,7 +16,11 @@ import BuildButton from "./BuildButton";
 const portraitSrc = "/hero.png";
 const studioSteps = ["Start", "Template", "Basic info", "Experience", "Review"];
 
-const valuePoints = ["Free to build and edit", "One-time payment", "Downloads from ₹49"];
+const valuePoints = [
+  "Free to create, pay only when you need to pay",
+  "One-time payment",
+  "Downloads from ₹49",
+];
 
 function ResumeStudioPreview() {
   return (
@@ -159,15 +163,15 @@ export default function LandingHero() {
 
           <h1
             id="nextcv-hero-heading"
-            className="mt-5 max-w-[12ch] font-display text-[clamp(2.55rem,8vw,3.2rem)] leading-[1.04] tracking-[-0.046em] text-[#171714] sm:max-w-[14ch] lg:text-[clamp(2.75rem,4.1vw,3.8rem)]"
+            className="mt-5 max-w-[13ch] font-display text-[clamp(2.55rem,8vw,3.2rem)] leading-[1.04] tracking-[-0.046em] text-[#171714] sm:max-w-[14ch] lg:text-[clamp(2.75rem,4.1vw,3.3rem)]"
           >
-            Build an ATS-friendly resume with <span className="italic">AI.</span>
-            <span className="mt-2 block text-[#65625B]">Get ready for your next job.</span>
+            Build an ATS-Ready resume with in <span className="italic">Minutes.</span>
+            <span className="mt-2 block text-[#65625B] text-4xl">Land your next job.</span>
           </h1>
 
           <p className="mt-6 max-w-[46ch] text-base leading-7 text-[#5E5B54] sm:text-[17px] sm:leading-8">
-            Create a professional resume with AI-powered writing, modern templates and
-            job-description matching. Built for Indian freshers, students and professionals.
+            Match your resume to any job description with Al writing and proven templates. Built for
+            job seekers across India.
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -232,13 +236,6 @@ export default function LandingHero() {
             aria-hidden="true"
             className="relative isolate aspect-[1.02] overflow-hidden bg-[#FFFEFA] sm:aspect-[1.32] lg:aspect-[1.08] xl:aspect-[1.25]"
           >
-            {/* <span className="absolute inset-0 bg-[radial-gradient(ellipse_at_18%_78%,rgba(220,210,190,0.30)_0%,transparent_54%),radial-gradient(ellipse_at_88%_12%,rgba(220,210,255,0.48)_0%,transparent_48%),linear-gradient(135deg,rgba(255,255,255,0.98)_0%,rgba(250,247,239,0.82)_48%,rgba(245,240,255,0.72)_100%)]" />
-            <span className="absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(116,108,89,0.07)_1px,transparent_1px),linear-gradient(90deg,rgba(116,108,89,0.07)_1px,transparent_1px)] [background-size:36px_36px]" />
-            <span className="absolute -right-[8%] top-[10%] size-[48%] rounded-full bg-white/70 blur-[70px]" />
-            <span className="absolute -bottom-[12%] left-[4%] size-[44%] rounded-full bg-[#DCD0FF]/35 blur-[75px]" />
-            <span className="absolute left-[4%] top-[5%] h-px w-[24%] bg-[#C9C1B1]" />
-            <span className="absolute bottom-[5%] right-[4%] h-px w-[18%] bg-[#C9C1B1]" /> */}
-
             <div className="absolute left-[7%] top-[8%] w-[81%] sm:left-[9%] sm:top-[9%] sm:w-[72%] lg:w-[78%] xl:w-[72%]">
               <ResumeStudioPreview />
             </div>
@@ -255,7 +252,7 @@ export default function LandingHero() {
               />
             </div>
 
-            <div className="absolute bottom-[10%] right-[4%] z-20 w-[42%] max-w-[14rem] sm:bottom-[13%] sm:right-[5%] sm:w-[37%] lg:w-[42%] xl:w-[37%]">
+            <div className="absolute bottom-[10%] right-[4%] z-20 w-[42%] max-w-56 sm:bottom-[13%] sm:right-[5%] sm:w-[37%] lg:w-[42%] xl:w-[37%]">
               <ResumeScorePreview />
             </div>
           </div>

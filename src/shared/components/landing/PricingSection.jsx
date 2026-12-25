@@ -54,7 +54,7 @@ export default function PricingSection() {
           </div>
 
           <div>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-5 divide-x-2 divide-[#EAE8E0] sm:grid-cols-4 ">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-5 divide-x-2 divide-[#060606] sm:grid-cols-4 ">
               {" "}
               {resumeTemplateCatalog.map(tier => {
                 const price = Math.min(...tier.templates.map(template => template.priceDiscounted));
